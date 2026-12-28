@@ -1,0 +1,31 @@
+# Shared by both engines: fast maths on, everything private except wren_*.
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
+set(GGML_NATIVE OFF CACHE BOOL "" FORCE)
+set(GGML_OPENMP OFF CACHE BOOL "" FORCE)
+# Hand-tuned matrix kernels: noticeably faster pictures and prompt reading
+set(GGML_LLAMAFILE ON CACHE BOOL "" FORCE)
+set(WREN_ARM_ARCH "" CACHE STRING "-march value for ARM builds")
+if(WREN_ARM_ARCH)
+  set(GGML_CPU_ARM_ARCH "${WREN_ARM_ARCH}" CACHE STRING "" FORCE)
+endif()
+add_compile_options(-ffunction-sections -fdata-sections -fvisibility=hidden $<$<COMPILE_LANGUAGE:CXX>:-fvisibility-inlines-hidden>)
+
+function(wren_engine name src)
+  add_library(${name} SHARED ${src})
+  target_link_libraries(${name} PRIVATE ${ARGN})
+  if(APPLE)
+    target_link_options(${name} PRIVATE -Wl,-dead_strip -Wl,-exported_symbol,_wren_*)
+    if(IOS)
+      set_target_properties(${name} PROPERTIES FRAMEWORK ON MACOSX_FRAMEWORK_IDENTIFIER app.wren.${name}
+        XCODE_ATTRIBUTE_CODE_SIGNING_ALLOWED NO INSTALL_NAME_DIR "@rpath")
+    endif()
+  else()
+    target_link_options(${name} PRIVATE -Wl,--gc-sections -Wl,--exclude-libs,ALL -Wl,-z,max-page-size=16384
+      -Wl,--version-script=${CMAKE_CURRENT_LIST_DIR}/../exports.map -s)
+    if(ANDROID)
+      target_link_libraries(${name} PRIVATE log)
+    endif()
+  endif()
+endfunction()

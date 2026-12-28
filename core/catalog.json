@@ -1,0 +1,123 @@
+{
+  "starter": {
+    "id": "starter",
+    "name": "Starter",
+    "about": "Built in. Simple questions and small talk",
+    "repo": "LiquidAI/LFM2.5-230M-GGUF",
+    "file": "LFM2.5-230M-Q4_0.gguf",
+    "size": 149080928,
+    "min_ram": 0,
+    "engine": 1,
+    "licence": "LFM Open License 1.0",
+    "chat": {
+      "open": "<|im_start|>",
+      "close": "<|im_end|>\n",
+      "assistant": "assistant",
+      "prefill": "",
+      "temp": 0.3,
+      "top_p": 0.95,
+      "top_k": 40,
+      "presence": 0.0,
+      "ctx": 4096
+    }
+  },
+  "chat": [
+    {
+      "id": "light",
+      "name": "Smart chat",
+      "about": "Answers, writing, maths and PDFs",
+      "repo": "LiquidAI/LFM2.5-1.2B-Instruct-GGUF",
+      "file": "LFM2.5-1.2B-Instruct-Q4_0.gguf",
+      "size": 695751488,
+      "min_ram": 0,
+      "engine": 1,
+      "licence": "LFM Open License 1.0",
+      "chat": {
+        "open": "<|im_start|>",
+        "close": "<|im_end|>\n",
+        "assistant": "assistant",
+        "prefill": "",
+        "temp": 0.3,
+        "top_p": 0.95,
+        "top_k": 40,
+        "presence": 0.0,
+        "ctx": 8192
+      }
+    },
+    {
+      "id": "thinker",
+      "name": "Deep thinking",
+      "about": "Slower, but much better at hard questions",
+      "repo": "LiquidAI/LFM2.5-1.2B-Thinking-GGUF",
+      "file": "LFM2.5-1.2B-Thinking-Q4_0.gguf",
+      "size": 695755392,
+      "min_ram": 0,
+      "engine": 1,
+      "licence": "LFM Open License 1.0",
+      "chat": {
+        "open": "<|im_start|>",
+        "close": "<|im_end|>\n",
+        "assistant": "assistant",
+        "prefill": "",
+        "temp": 0.1,
+        "top_p": 0.95,
+        "top_k": 40,
+        "presence": 0.0,
+        "ctx": 8192
+      }
+    },
+    {
+      "id": "desi",
+      "name": "Hinglish chat",
+      "about": "Talks Hinglish, and knows more in English too",
+      "repo": "unsloth/Qwen3.5-2B-GGUF",
+      "file": "Qwen3.5-2B-Q4_0.gguf",
+      "size": 1214873856,
+      "min_ram": 0,
+      "engine": 1,
+      "licence": "Apache 2.0",
+      "chat": {
+        "open": "<|im_start|>",
+        "close": "<|im_end|>\n",
+        "assistant": "assistant",
+        "prefill": "<think>\n\n</think>\n\n",
+        "temp": 0.35,
+        "top_p": 0.9,
+        "top_k": 20,
+        "presence": 0.0,
+        "ctx": 4096
+      }
+    }
+  ],
+  "image": [
+    {
+      "id": "quick",
+      "name": "Pictures",
+      "about": "Makes and changes pictures",
+      "repo": "concedo/sdxs-512-tinySDdistilled-GGUF",
+      "file": "sdxs-512-tinySDdistilled_Q8_0.gguf",
+      "size": 682847200,
+      "min_ram": 0,
+      "engine": 1,
+      "licence": "OpenRAIL++",
+      "image": {
+        "steps": 1,
+        "cfg": 1.0,
+        "method": "",
+        "scheduler": ""
+      }
+    }
+  ],
+  "library": {
+    "id": "wikipedia",
+    "name": "Simple English Wikipedia",
+    "about": "For research without internet",
+    "repo": "datasets/ffatty/plain-text-wikipedia-simpleenglish",
+    "prefix": "data/",
+    "suffix": ".txt.gz",
+    "size": 155000000,
+    "licence": "CC BY-SA 4.0",
+    "core": 3,
+    "core_size": 72380518
+  }
+}

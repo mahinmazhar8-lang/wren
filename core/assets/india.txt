@@ -1,0 +1,60 @@
+# Indian freedom struggle | History | indian independence movement, freedom struggle, mahatma gandhi, revolt of 1857, bhagat singh, quit india
+- 1857 | sword ^ "Rani Lakshmibai" + flame "Revolt of 1857"
+- Satyagraha | walk ^ "Dandi March 1930" > salt "salt"
+- Heroes | user ^ "Bhagat Singh" + user ^ "Netaji Bose"
+- Azaadi | flag ^ "15 August 1947"
+# Constitution of India | Civics | constitution of india, indian constitution, fundamental rights, ambedkar
+- Dr. Ambedkar | user ^ "Dr. Ambedkar" > books "1950"
+- Rights | scale ^ "equality" + speakerphone "freedom"
+- Duties | flag ^ "respect the flag" + tree ^ "save nature"
+- Balance | building "Parliament" + building "Government" + gavel "Court"
+# Mughal Empire | History | mughal empire, mughals, akbar, shah jahan, babur, taj mahal
+- Babur 1526 | sword ^ "Panipat 1526"
+- Akbar | crown ^ "Akbar" + users "together"
+- Taj Mahal | building-castle ^ "Taj Mahal"
+- The end | crown ~ "1857"
+# Maurya Empire and Ashoka | History | maurya empire, ashoka, chandragupta maurya, kalinga war, chanakya
+- Chandragupta | crown ^ "Chandragupta" + books "Chanakya"
+- Kalinga | swords ! "Kalinga" > heart ^ "change"
+- Peace | peace ^ "peace"
+- Emblem | flag ^ "Ashoka Chakra"
+# Monsoon and rivers of India | Geography | monsoon, indian monsoon, rivers of india, ganga river
+- Hot land | sun ^ "hot land" > wind "sea wind"
+- June to September | cloud-rain ^ "75% of rain"
+- Himalaya | mountain ^ "Himalaya" > cloud-rain "rain"
+- Rivers | mountain "Himalaya" > ripple "Ganga"
+# ISRO and Chandrayaan | Science | isro, chandrayaan, mangalyaan, indian space programme, vikram sarabhai
+- ISRO | rocket ^ "ISRO 1969"
+- Mars | satellite "Aryabhata 1975" + rocket "Mars 2014"
+- Moon | rocket "Chandrayaan-3" > moon ^ "south pole"
+- Daily help | satellite ^ > cloud-rain "weather" + map "maps"
+# Green Revolution | Geography | green revolution, ms swaminathan, high yielding seeds
+- Problem | wheat ~ "not enough food"
+- New seeds | seedling "new seeds" + droplets "water" > wheat ^ "more wheat"
+- Punjab | wheat ^ "Punjab, Haryana"
+- Side effects | droplet ! "less groundwater"
+# UPI and online safety | Life skills | upi, online fraud, cyber safety, otp fraud
+- UPI | phone "scan" > coins ^ "paid"
+- PIN | lock ^ "PIN: only to pay"
+- OTP | message "OTP?" > lock ! "never share"
+- 1930 | phone ! "call 1930"
+# Board exam preparation | Study skills | board exam preparation, exam preparation, jee preparation, neet preparation, exam tips
+- NCERT | books ^ "NCERT first"
+- 50 + 10 | clock "50 min" > cup "10 min break"
+- Old papers | writing "10 years" > search "find mistakes"
+- Last week | bed ^ "sleep well"
+# Cricket rules | Sport | cricket rules, rules of cricket, lbw, how to play cricket
+- Two teams | users ^ "11 players" + users "11 players"
+- Over | ball-tennis "6 balls = 1 over"
+- Out | flag ! "OUT!"
+- Formats | clock "T20: 20 overs" + clock "ODI: 50 overs"
+# Festivals of India | Culture | festivals of india, indian festivals, diwali, holi, onam, pongal
+- Diwali, Holi | candle ^ "Diwali" + palette ^ "Holi"
+- Eid, Christmas | moon ^ "Eid" + star ^ "Christmas"
+- Harvest | wheat ^ "Pongal, Onam, Bihu"
+- Together | users ^ "sab saath"
+# Indian economy | Economics | indian economy, gst, rbi, union budget
+- Three parts | tractor "farm" + building-factory "factory" + bank "services"
+- GST | tag ^ "GST 2017"
+- RBI | bank ^ "RBI"
+- Budget | calendar "1 February" > coins "plan"

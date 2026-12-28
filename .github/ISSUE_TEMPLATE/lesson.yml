@@ -1,0 +1,9 @@
+name: New lesson
+description: Suggest a topic Wren should teach
+labels: [lesson]
+body:
+  - type: input
+    attributes: { label: "Topic and subject" }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: "Key points", description: "Three to five, in your own words" }

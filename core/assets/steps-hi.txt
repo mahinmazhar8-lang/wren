@@ -1,0 +1,306 @@
+Put {} back in: left side {}, right side {}. They match. | {1} wapas daalo: left side {2}, right side {3}. Dono barabar hain!
+Take {} away from both sides. | Dono taraf se {1} ghatao.
+Divide. | Divide karo.
+Put the numbers in. | Numbers daalo.
+Use the {}. | {1} lagao.
+Take the square root. | Square root nikalo.
+Start here. | Yahan se shuru karo.
+One mole is 6.022 × 10²³ particles. | Ek mole mein 6.022 × 10²³ particles hote hain.
+Now put in {} = {}. | Ab {1} = {2} daalo.
+Divide both sides by {}. | Dono taraf ko {1} se divide karo.
+Multiply both sides by {}. | Dono taraf ko {1} se multiply karo.
+Count the ones we want. | Jo chahiye unhe gino.
+{}% means {} out of 100. | {1}% matlab 100 mein se {2}.
+Add {} to both sides. | Dono taraf {1} jodo.
+Subtract {} from both sides. | Dono taraf se {1} ghatao.
+Take {} from both sides. | Dono taraf se {1} ghatao.
+Take away {} from both sides. | Dono taraf se {1} ghatao.
+{} is element number {}. | {1} ka atomic number {2} hai.
+{} is the difference between the two prices. | {1} dono daam ka farak hai.
+{} choices, then {}, and so on, {} times. | Pehle {1} choices, phir {2}, aise hi {3} baar.
+pH and pOH add up to 14. | pH aur pOH jodkar 14 hota hai.
+Write the square, then fix the number at the end. | Pehle square likho, phir aakhri number theek karo.
+Write the part over the whole. | Hisse ko upar aur poore ko neeche likho.
+Write the equations neatly. | Equations saaf saaf likho.
+Write it down. | Ise likh lo.
+Write it as brackets multiplied together. | Ise brackets ke guna mein likho.
+Write down what we know. | Jo pata hai woh likho.
+Write down the equation. | Equation likho.
+Work out the part under the root first. | Pehle root ke andar wala hissa nikalo.
+Work it out. | Hisaab lagao.
+What the letters mean. | Letters ka matlab.
+What is left over? | Kitna bacha?
+Use the simpler equation to write {} with {}. | Aasaan equation se {1} ko {2} mein likho.
+Use a² − b² = (a − b)(a + b). | a² − b² = (a − b)(a + b) lagao.
+Use Pythagoras. | Pythagoras lagao.
+Two numbers are in the middle, so go halfway between them. | Beech mein do number hain, toh unke beech ka number lo.
+Two dice can land in 6 × 6 ways. | Do dice 6 × 6 tareeke se gir sakte hain.
+Turn both sides upside down. | Dono taraf ko ulta karo.
+Try small numbers: {} = {} works, so factorise. | Chhote number try karo: {1} = {2} sahi baithta hai, toh factor karo.
+Try small numbers: {} = {} makes it 0. Divide it out and factorise. | Chhote number try karo: {1} = {2} par 0 aata hai. Use divide karke factor karo.
+Throw away any answer that makes a bottom 0. | Jis answer se neeche 0 aaye, use hata do.
+This is what we need to integrate. | Iska integration karna hai.
+This is one square minus another square. | Yeh ek square minus doosra square hai.
+Then take 100 of them. | Phir usse 100 se guna karo.
+The story starts with {}. | Kahani {1} se shuru hoti hai.
+Take the square root of both sides. | Dono taraf square root lo.
+Take the square root of both sides. Remember plus and minus. | Dono taraf square root lo. Plus aur minus dono yaad rakho.
+Take the natural log (ln) of both sides. | Dono taraf ln lo.
+Take the most of every prime that appears. | Har prime ka sabse bada power lo.
+Take the cube root of both sides. | Dono taraf cube root lo.
+Take the bottom away from the top. | Upar wale mein se neeche wala ghatao.
+Take the biggest piece that fits, again and again. | Baar baar sabse bada tukda nikalo jo fit ho.
+Take minus the log. | Log ka minus lo.
+Take each number from the next one. The jump is always the same. | Har number ko agle number mein se ghatao. Farak hamesha same hai.
+Take away {}, then divide by {}. | {1} ghatao, phir {2} se divide karo.
+Swap the sides so the bigger letter part is on the left. | Side badlo taaki letter wala bada hissa left mein aaye.
+Start with {}, then follow the story. | {1} se shuru karo, phir kahani ke saath chalo.
+Start with the function. | Function se shuru karo.
+Square each part and add. | Har hisse ka square karo aur jodo.
+Square both sides. | Dono taraf square karo.
+Solve for {}. | {1} nikalo.
+Slope = up ÷ across. | Slope = upar ÷ aage.
+Share it between {} {}. | Ise {1} {2} mein barabar baanto.
+Raise both sides to the power {}. | Dono taraf power {1} lagao.
+Put {} = {} back into an equation. | {1} = {2} ko equation mein wapas daalo.
+Put them in order and find the middle. | Line mein lagao aur beech wala dhundho.
+Put the parts together. | Hisson ko jodo.
+Put the letter on the left and the numbers on the right. | Letter ko left mein aur numbers ko right mein lao.
+Put that into the other equation. | Ab ise doosri equation mein daalo.
+Put in {} = {}. | {1} = {2} daalo.
+Put in the top limit, {}. | Upar wali limit {1} daalo.
+Put in the bottom limit, {}. | Neeche wali limit {1} daalo.
+Put everything with {} on the left and the rest on the right. | {1} wali cheezein left mein, baaki right mein.
+Pairs that add to {}: | Jodi jinka total {1} hai:
+One equation has a single letter. Solve it, then put it in the other. | Ek equation mein sirf ek letter hai. Pehle use solve karo, phir doosri mein daalo.
+Nothing breaks at {} = {}, so just put it in. | {1} = {2} par koi dikkat nahi, toh seedha daal do.
+No real number squared is negative. | Kisi bhi real number ka square negative nahi hota.
+Multiply {} times. | {1} baar multiply karo.
+Multiply the primes that ALL of them share. | Jo prime sab mein common hain unhe multiply karo.
+Multiply out the brackets and tidy up. | Brackets kholo aur saaf karo.
+Multiply every part of one bracket by every part of the other. | Ek bracket ke har hisse ko doosre ke har hisse se multiply karo.
+Multiply by {}. | {1} se multiply karo.
+Multiply by the amount at the start. | Shuru wali rakam se multiply karo.
+Multiply by 100. | 100 se multiply karo.
+Multiply both sides by the bottoms to clear the fractions. | Fraction hatane ke liye dono taraf neeche wale number se multiply karo.
+Multiply back. | Wapas multiply karo.
+Move everything to one side. | Sab kuch ek taraf lao.
+Move everything to one side, so the other side is 0. | Sab kuch ek taraf lao, taaki doosri taraf 0 ho.
+Make the {} parts the same size: multiply the first by {} and the second by {}. | {1} wale hisse barabar karo: pehli ko {2} se aur doosri ko {3} se multiply karo.
+Look at the next digit. 5 or more goes up, 4 or less stays. | Agla digit dekho. 5 ya zyada ho toh badhao, 4 ya kam ho toh rehne do.
+Look at the jumps. | Farak dekho.
+It never crosses 0, so it always has the same sign. | Yeh 0 ko kabhi cross nahi karta, isliye sign same rehta hai.
+It is negative, so there is no real root. | Yeh negative hai, isliye real root nahi hai.
+It doesn't factorise nicely, so use the formula {}. | Aasaani se factor nahi hota, toh formula lagao: {1}.
+Interest is what was added on top. | Upar se jo juda, wahi byaaj hai.
+If a product is 0, one of its parts must be 0. | Guna 0 hai, toh koi ek hissa 0 hoga.
+How many {}s fit in {}? | {2} mein kitne {1} aate hain?
+How far across, and how far up? | Kitna aage aur kitna upar?
+Halve the number in front of the letter (after dividing by the first number). | Letter ke aage wale number ko aadha karo.
+Get {}² on its own. | {1}² ko akela karo.
+Follow the story one step at a time. | Kahani ek ek step mein samjho.
+Find where it is exactly 0. | Dekho kahan yeh theek 0 hai.
+Find what one part is worth. | Ek hisse ki value nikalo.
+Find two numbers that multiply to {} and add to {}: {} and {}. | Do number dhundho jinka guna {1} ho aur jod {2} ho: {3} aur {4}.
+Find two numbers that multiply to {} and add to {}. | Do number dhundho jinka guna {1} ho aur jod {2} ho.
+Find the value of just one {}. | Pehle sirf ek {1} ki value nikalo.
+Find the number that shows up most. | Jo number sabse zyada baar aaya, wahi.
+Find the change. | Kitna badla, woh nikalo.
+Find pairs that multiply to it. | Aisi jodi dhundho jinka guna yahi ho.
+Find how far each number is from the mean, square it, and add them up. | Har number mean se kitna door hai, uska square karo aur sab jodo.
+Find 1% first. | Pehle 1% nikalo.
+Fill the shells from the lowest energy up: {} | Shells ko sabse kam energy se bharo: {1}
+Factorise the top and the bottom, then cancel what matches. | Upar neeche factor karo, phir same wale kaat do.
+Factorise the top and the bottom. | Upar aur neeche factor karo.
+Factorise. | Factor karo.
+Every part shares {}. Take it outside. | Har hisse mein {1} hai. Use bahar nikalo.
+Do the same for every place. | Har jagah yahi karo.
+Divide each part by the total and times 100. | Har hisse ko total se divide karke 100 se guna karo.
+Divide each number by the one before. It is always the same. | Har number ko pichhle se divide karo. Hamesha same aata hai.
+Divide by where it started, times 100. | Shuru wali value se divide karo, phir 100 se guna.
+Divide by the smallest prime that fits, {}. | Sabse chhote prime {1} se divide karo.
+Divide by how many there are ({}). | Kitne number hain ({1}), usse divide karo.
+Divide by {}. | {1} se divide karo.
+Differentiate {} ({}). | {1} ko differentiate karo ({2}).
+Integrate {} on its own ({}). | {1} ka alag se integration karo ({2}).
+Count the electrons in the last shell. | Aakhri shell ke electrons gino.
+Count the atoms. | Atoms gino.
+Count everything in the bag. | Bag mein sab kuch gino.
+Count each atom, left and right. | Left aur right mein har atom gino.
+Count again to check. | Check karne ke liye phir se gino.
+Compare the atoms on both sides. | Dono taraf ke atoms compare karo.
+Compare it with what was paid at the start. | Shuru mein jo diya tha usse compare karo.
+Choose the formula that has these letters. | Woh formula chuno jisme yeh letters hain.
+Change to standard units. | Standard unit mein badlo.
+Cancel what is the same. | Jo same hai use kaat do.
+Call them x and y. | Unhe x aur y maano.
+Call the number x and write the story as an equation. | Number ko x maano aur kahani ko equation mein likho.
+Break {} into primes. | {1} ko prime factors mein todo.
+Biggest take away smallest. | Sabse bada minus sabse chhota.
+Add up the masses of all the atoms. | Sab atoms ka mass jodo.
+Add them all up. | Sabko jodo.
+Add them up. | Sabko jodo.
+Brackets first. | Pehle bracket.
+Multiply. | Multiply karo.
+Add. | Jodo.
+Subtract. | Ghatao.
+A bit more than 3 times the distance across. | Diameter ka 3 guna se thoda zyada.
+A cube has six equal faces. | Cube ke 6 barabar chehre hote hain.
+A prime has exactly two factors: 1 and itself. | Prime ke sirf do factor hote hain: 1 aur woh khud.
+A triangle is half a rectangle. | Triangle, rectangle ka aadha hota hai.
+Across squared plus up squared, then square root. | Aage ka square plus upar ka square, phir square root.
+Add C, because any constant disappears when you differentiate. | C jodna mat bhoolo, kyunki differentiate karne par constant gaayab ho jaata hai.
+Add all the numbers. | Sab numbers jodo.
+Add the parts, find one part, multiply. | Hisse jodo, ek hissa nikalo, phir multiply karo.
+All the equations are true with these values. | In values se saari equations sahi baithti hain.
+Always compare with the cost price. | Hamesha cost price se compare karo.
+Always use kelvin for gases: °C + 273. | Gas ke liye hamesha kelvin: °C + 273.
+Area counts the squares inside. | Area matlab andar kitne square aate hain.
+Atoms are never made or lost, only moved around. | Atoms na bante hain na khatam hote hain, bas jagah badalte hain.
+Atoms can't appear or vanish. | Atoms na aa sakte hain na gaayab ho sakte hain.
+Average the two parallel sides, then times the height. | Do parallel sides ka average lo, phir height se guna karo.
+Average the x values and average the y values. | x values ka average lo aur y values ka average lo.
+Below 7 is acid, 7 is neutral, above 7 is a base. | 7 se neeche acid, 7 neutral, 7 se upar base.
+Brackets first, then powers, then × and ÷, then + and −. | Pehle bracket, phir power, phir × aur ÷, phir + aur −.
+Change divided by start, times 100. | Farak ÷ shuru ki value × 100.
+Circle area times height. | Circle ka area × height.
+Compound interest earns interest on the interest. | Compound interest mein byaaj par bhi byaaj milta hai.
+Cover the one you want in the triangle: distance on top, speed and time below. | Triangle mein jo chahiye use dhak do: distance upar, speed aur time neeche.
+Current is charge passing every second. | Current matlab har second kitna charge guzarta hai.
+Density tells how tightly the stuff is packed. | Density batati hai cheez kitni thoos bhari hai.
+Double the speed gives four times the energy. | Speed double, toh energy chaar guna.
+Equal groups? Multiply. | Barabar group? Multiply karo.
+Every atom has the same count on both sides. | Har atom dono taraf barabar hai.
+Every half-life, cut what is left in half. | Har half-life mein bacha hua aadha ho jaata hai.
+Factorising is un-multiplying. Multiply your brackets to check. | Factor karna ulta multiply hai. Check ke liye brackets multiply karo.
+Find 1%, then multiply by 100. | 1% nikalo, phir 100 se multiply karo.
+Find one first. Then you can find any number of them. | Pehle ek ki value nikalo, phir kitne bhi nikal lo.
+Five or more, raise the score. Four or less, let it rest. | 5 ya zyada toh badhao, 4 ya kam toh rehne do.
+Going away: take away. Coming in: add. | Gaya toh ghatao, aaya toh jodo.
+Going away: take away. | Gaya toh ghatao.
+Going to a smaller unit? Multiply. Going to a bigger unit? Divide. | Chhoti unit mein jaana hai toh multiply, badi mein toh divide.
+HCF: what they share. LCM: the first place their times tables meet. | HCF: jo dono mein common hai. LCM: jahan dono ke table pehli baar milte hain.
+Halve the diameter to get the radius, then πr². | Diameter ka aadha radius, phir πr².
+Heavier things need a bigger push. | Bhaari cheez ko bada dhakka chahiye.
+Higher and heavier means more stored energy. | Jitna uncha aur bhaari, utni zyada energy.
+How many more? Take the smaller from the bigger. | Kitna zyada? Bade mein se chhota ghatao.
+Integrating is the opposite of differentiating. Differentiate your answer: you should get the question back. | Integration ulta hai differentiation ka. Answer ko differentiate karo, sawaal wapas aa jaayega.
+It is just Pythagoras. | Yeh bas Pythagoras hai.
+Keep dividing by 2, 3, 5, 7… until you reach 1. | 2, 3, 5, 7 se divide karte raho jab tak 1 na aaye.
+Look up each atom on the periodic table and add. | Har atom ka mass periodic table mein dekho aur jodo.
+Make one letter disappear by adding or subtracting the equations. | Equations ko jodkar ya ghatakar ek letter gaayab karo.
+Mean: share equally. Median: the middle. Mode: the most common. | Mean: barabar baanto. Median: beech wala. Mode: jo sabse zyada aaye.
+More come in, so add. | Aur aaye, toh jodo.
+More hands, less time: multiply first, then divide. | Zyada log, kam time: pehle multiply, phir divide.
+Multiply top by top and bottom by bottom, then simplify. | Upar × upar, neeche × neeche, phir simplify.
+Percent means out of 100. 15% is 15 for every 100. | Percent matlab 100 mein se. 15% yaani har 100 par 15.
+Perimeter is the walk around the edge. | Perimeter matlab kinaare kinaare poora chakkar.
+Pi r squared. (No, pies are round.) | Pi r square. Bas itna yaad rakho!
+Power rule: bring the power down in front, then make the power one smaller. | Power ko aage lao, phir power ek kam kar do.
+Probability = the ways you want ÷ all the ways. | Probability = jo chahiye ÷ saare tareeke.
+Quadratic? Make one side 0, factorise, then set each bracket to 0. | Quadratic? Ek side 0 karo, factor karo, phir har bracket ko 0 rakho.
+Same jump every time: first + (n − 1) × jump. | Har baar same farak: pehla + (n − 1) × farak.
+Same signs push apart, opposite signs pull together. | Same charge door bhagaate hain, alag charge paas laate hain.
+Sharing equally means divide. | Barabar baantna matlab divide.
+Sharing equally? Divide. | Barabar baantna? Divide karo.
+Simple interest is the same every year. | Simple interest har saal same hota hai.
+Slope is up divided by across. | Slope = upar ÷ aage.
+Solve it like an equation, but flip the sign when you multiply or divide by a negative. | Equation ki tarah solve karo, par negative se multiply ya divide karo toh sign ulta kar do.
+Some go away, so take away. | Kuch chale gaye, toh ghatao.
+Square minus square always splits into (a − b)(a + b). | Square minus square hamesha (a − b)(a + b) banta hai.
+Square the two short sides, add, then square root. | Do chhoti sides ka square karo, jodo, phir square root.
+Start at the bigger number and count on. | Bade number se shuru karo aur aage gino.
+Start at the first number and count back. | Pehle number se peeche gino.
+The atomic number counts the protons. It is the element's ID card. | Atomic number protons ginta hai. Yahi element ka ID card hai.
+The same number in every group means multiply. | Har group mein same number, matlab multiply.
+Times means groups of. 3 × 4 is 3 groups of 4. | Guna matlab group. 3 × 4 yaani 4 ke 3 group.
+Turn the words into an equation, then solve it. | Shabdon ko equation banao, phir solve karo.
+Voltage pushes, resistance slows, current flows. | Voltage dhakka deta hai, resistance rokta hai, current behta hai.
+Volume counts the little cubes inside. | Volume matlab andar kitne chhote cube aate hain.
+Weight is gravity pulling on mass. On Earth multiply by 9.8. | Weight matlab mass par gravity ka khichaav. Dharti par 9.8 se guna karo.
+What is inside can be plus or minus. | Andar wali value plus ya minus ho sakti hai.
+Whatever you do to one side, do to the other side too. | Jo ek side karo, wahi doosri side bhi karo.
+While ice melts, the temperature stays still. | Baraf pighalte waqt temperature nahi badalta.
+Make the bottoms the same ({}): {} + {}. Then add the tops. | Neeche wale number same karo ({1}): {2} + {3}. Phir upar wale jodo.
+Make the bottoms the same ({}): {} − {}. Then subtract the tops. | Neeche wale number same karo ({1}): {2} − {3}. Phir upar wale ghatao.
+The bottoms match, so just add the tops. | Neeche same hai, toh bas upar wale jodo.
+The bottoms match, so just subtract the tops. | Neeche same hai, toh bas upar wale ghatao.
+Dividing by a fraction? Flip it and multiply: {}. | Fraction se divide? Use ulta karo aur multiply karo: {1}.
+Make it negative. | Ise minus kar do.
+1 {} is {}, so multiply. | 1 {1} = {2}, isliye multiply karo.
+1 {} is {}, so divide. | 1 {1} = {2}, isliye divide karo.
+A sharp heel presses harder than a flat shoe. | Heel wala joota flat joote se zyada zor se dabta hai.
+A strong acid splits up completely. | Strong acid poora toot jaata hai.
+A strong base splits up completely. | Strong base poora toot jaata hai.
+Add the parts that are alike. | Ek jaise parts ko jodo.
+Add the parts. | Parts ko jodo.
+Add them and {} disappears. | Dono ko jodo, {1} gaayab ho jaayega.
+Subtract them and {} disappears. | Dono ko ghatao, {1} gaayab ho jaayega.
+All letters factorial, divided by the factorial of each repeat. | Saare letters ka factorial, divide har repeat hone wale letter ka factorial.
+Ask: {} to what power gives that? Take logs. | Socho: {1} ki kaunsi power se yeh aata hai? Log lo.
+At infinity only the biggest powers matter. | Infinity par sirf sabse badi power matter karti hai.
+Both equations are true with {} and {}. | {1} aur {2} se dono equations sahi hain.
+Both top and bottom go to 0, so differentiate each one (L'Hôpital's rule). | Upar aur neeche dono 0 ho jaate hain, isliye dono ko alag alag differentiate karo (L'Hôpital's rule).
+Call the first number x. The next ones follow on. | Pehle number ko x maano. Baaki uske baad aate hain.
+Call the first one x and build the others from it. | Pehle ko x maano aur baaki usi se banao.
+Coming in: add. | Aa raha hai: jodo.
+Differentiating {} gives back {}. | {1} ko differentiate karo toh wapas {2} milta hai.
+Each toss has 2 results, so {} tosses have {} results. | Har toss mein 2 result hote hain, toh {1} toss mein {2} result.
+Factors come in pairs. | Factors jodi mein aate hain.
+Find the last number, number {}. | Aakhri number nikalo, yaani number {1}.
+Find the whole job: {} men for {} days. | Poora kaam nikalo: {1} log, {2} din.
+Find the whole job: {}. | Poora kaam nikalo: {1}.
+Find the zeros, then sketch the curve to see where it is above or below 0. | Pehle zeros nikalo, phir curve banao aur dekho kahan 0 se upar ya neeche hai.
+First plus last, times how many, divided by 2. | Pehla plus aakhri, guna kitne number hain, divide 2.
+For 2×2: ad − bc. | 2×2 ke liye: ad − bc.
+Four thirds pi r cubed. | Four by three pi r cube.
+Go along the top row. Each number times the smaller determinant left when you cover its row and column, with signs + − +. | Upar wali row par chalo. Har number ko uske chhote determinant se multiply karo, sign + − + rakho.
+Grams = moles × molar mass. | Gram = moles × molar mass.
+Halve it that many times. | Utni baar aadha karo.
+If the jumps change, look at the jumps of the jumps. | Jump badalte rahein toh jumps ke jumps dekho.
+Keep halving and write down the remainders. | 2 se divide karte raho aur remainder likhte jao.
+Look only at the highest power on top and on the bottom. The rest becomes tiny. | Upar aur neeche sirf sabse badi power dekho. Baaki sab bahut chhota ho jaata hai.
+More stuff, or more degrees, needs more heat. | Zyada cheez ya zyada degree, toh zyada heat.
+Multiply down the slope, then take away the other slope: ad − bc. | Ek tirchhi line multiply karo, phir doosri ghatao: ad − bc.
+Multiply matching parts and add. | Same jagah wale parts multiply karo aur jodo.
+New speed = old speed + (speed gained each second × seconds). | Nayi speed = purani speed + (har second badhi speed × seconds).
+Only add things that are alike: x with x, x² with x². | Sirf ek jaisi cheezein jodo: x ke saath x, x² ke saath x².
+Order doesn't matter? Multiply the choices, then divide by the repeats. | Order matter nahi karta? Choices multiply karo, phir repeats se divide karo.
+Put each y back to get x. | Har y wapas daalo, x mil jaayega.
+Put each x back to get y. | Har x wapas daalo, y mil jaayega.
+Put numbers in front until every atom matches. Never change the small numbers. | Aage number lagao jab tak har atom barabar na ho. Chhote number kabhi mat badlo.
+Put one point into y = mx + c to find c. | c nikalne ke liye ek point y = mx + c mein daalo.
+Putting in {} gives 0/0 or something undefined, so we can't stop there. | {1} daalne par 0/0 ya undefined aata hai, isliye yahan nahi ruk sakte.
+Read the remainders from the bottom up. | Remainders ko neeche se upar padho.
+Remainder is what is left when you can't share any more. | Baantne ke baad jo bach jaaye, wahi remainder hai.
+Remove one letter at a time until only one is left. | Ek ek karke letter hatao jab tak sirf ek na bache.
+Replace one letter so only one is left. | Ek letter ko badal do taaki sirf ek bache.
+Same power, so divide the numbers in front. | Power same hai, toh aage wale numbers divide karo.
+Same times every step: first × r^(n − 1). | Har step par same number se multiply: pehla × r^(n − 1).
+Some repeat ({}), so divide by their factorials. | Kuch letters repeat hote hain ({1}), isliye unke factorial se divide karo.
+Speed = waves each second × length of a wave. | Speed = har second ki waves × ek wave ki length.
+Sum = how many ÷ 2 × (first + last). | Total = kitne number ÷ 2 × (pehla + aakhri).
+Sum of the diagonal, determinant, then a quadratic. | Diagonal ka total, determinant, phir ek quadratic.
+Swap the corners, change the signs of the other two, divide by the determinant. | Kone badlo, baaki do ke sign badlo, phir determinant se divide karo.
+Swap, change signs, divide by the determinant. | Badlo, sign palto, determinant se divide karo.
+Take it away. | Ise ghatao.
+The curve opens upwards, so between these it is negative. | Curve upar khulta hai, isliye inke beech mein negative hai.
+The curve opens upwards, so outside these it is positive. | Curve upar khulta hai, isliye inke bahar positive hai.
+The jumps grow by {} each time, so the next jump is {}. | Jump har baar {1} se badhta hai, toh agla jump {2} hai.
+The matrix: | Matrix yeh hai:
+The order doesn't matter, so divide by {}. | Order matter nahi karta, isliye {1} se divide karo.
+There are {} letters. | {1} letters hain.
+Top limit minus bottom limit gives the area under the curve. | Upar wali limit minus neeche wali limit, yahi curve ke neeche ka area hai.
+Try dividing by every prime up to {}. None fits. | {1} tak har prime se divide karke dekho. Koi nahi jaata.
+Try putting the number in first. If you get 0/0, simplify and try again. | Pehle number daalkar dekho. 0/0 aaye toh simplify karke phir try karo.
+Undo ln: make both sides a power of e. | ln hatao: dono taraf ko e ki power banao.
+Undo the log: make both sides a power of {}. | Log hatao: dono taraf ko {1} ki power banao.
+Use integration by parts. | Integration by parts lagao.
+Use inverse {}. Between 0° and 360° there can be two answers. | Inverse {1} lagao. 0° aur 360° ke beech do answer ho sakte hain.
+Use one equation to remove {} from the others. | Ek equation se baaki mein se {1} hatao.
+Use this one when the final speed isn't mentioned. | Yeh tab lagao jab final speed na di ho.
+Use this one when time isn't mentioned. | Yeh tab lagao jab time na diya ho.
+Use λ² − (sum of the main diagonal)·λ + determinant = 0. | λ² − (main diagonal ka total)·λ + determinant = 0 lagao.
+Use: first number + (n − 1) × jump. | Lagao: pehla number + (n − 1) × jump.
+Water freezes at 0 °C = 32 °F and boils at 100 °C = 212 °F. | Paani 0 °C = 32 °F par jamta hai aur 100 °C = 212 °F par ubalta hai.
+Work out the power: {}. | Power nikalo: {1}.

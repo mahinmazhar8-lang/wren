@@ -1,0 +1,89 @@
+<p align="center"><img src="docs/images/banner.png" alt="Wren, the Hinglish tutor that lives on your phone and works without internet"></p>
+
+<p align="center">
+  <a href="../../releases/latest/download/Wren.apk"><b>Download for Android</b></a> &nbsp;·&nbsp;
+  <a href="#watch-a-lesson">Watch a lesson</a> &nbsp;·&nbsp;
+  <a href="#what-you-can-type">What it can do</a> &nbsp;·&nbsp;
+  <a href="docs/BUILDING.md">Build it yourself</a>
+</p>
+
+<p align="center">
+  <a href="../../releases/latest"><img alt="Latest version" src="https://img.shields.io/github/v/release/mahinmazhar8-lang/wren?label=version&color=0f6157"></a>
+  <img alt="Android 9 or newer" src="https://img.shields.io/badge/Android-9%2B-0f6157">
+  <img alt="Works offline" src="https://img.shields.io/badge/works-offline-0f6157">
+  <a href="../../actions/workflows/test.yml"><img alt="Tests" src="https://github.com/mahinmazhar8-lang/wren/actions/workflows/test.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-0f6157"></a>
+</p>
+
+Wren is a private tutor for school students in India. It solves maths and science step by step, explains lessons in Hinglish, and draws whiteboard videos with a teacher's voice. Chats stay on the phone.
+
+## Watch a lesson
+
+Wren draws each of these on the phone, live, while she talks. Tap one to play it with sound.
+
+| Class 12: area under a curve | Class 12: matrices | Pythagoras | Photosynthesis |
+| :---: | :---: | :---: | :---: |
+| [![Definite integrals lesson](docs/images/definite-integrals.gif)](docs/videos/definite-integrals.mp4) | [![Matrices and determinants lesson](docs/images/matrices-and-determinants.gif)](docs/videos/matrices-and-determinants.mp4) | [![Pythagoras lesson](docs/images/pythagoras.gif)](docs/videos/pythagoras.mp4) | [![Photosynthesis lesson](docs/images/photosynthesis.gif)](docs/videos/photosynthesis.mp4) |
+
+The voice is an AI voice, and the app says so. The previews above run at triple speed.
+
+## Inside the app
+
+| Class 12 maths, step by step | Lessons with a little teasing | Handwritten notes | Quizzes |
+| :---: | :---: | :---: | :---: |
+| ![A definite integral solved in Hinglish](docs/images/class12.png) | ![Gravity explained in Hinglish](docs/images/chat.png) | ![Handwritten notes on the solar system](docs/images/notes.png) | ![A fractions quiz with the answer explained](docs/images/quiz.png) |
+
+## What you can type
+
+| Type this | You get |
+| --- | --- |
+| `x² − 5x + 6 = 0 solve karo`, `integrate x^2 from 0 to 3` | The answer, every step, and a check |
+| `Photosynthesis par video banao` | A one-minute whiteboard video with a voice |
+| `Gravity caveman ki tarah samjhao` | The same idea in very simple words |
+| `Solar system par notes banao` | Handwritten notebook pages, as pictures and PDF |
+| `Climate change par presentation banao` | A PowerPoint file, with photos when you are online |
+| `Fractions par quiz lo` | Five questions, marked at once |
+| `draw a lighthouse at sunset` | A picture in the style you choose (needs the upgrade) |
+
+Plain English works too. You can also talk to it, or photograph a printed question.
+
+- **No waiting for videos.** You can start watching when 40% is ready, keep chatting, or leave the app. A notification tells you when the video is finished.
+- **Temporary chat.** Tap the ghost at the top of a new chat to ask something private. The chat is erased when you leave it.
+- **Your size.** One slider changes the text everywhere, with the same seven sizes as an iPhone.
+
+## Install
+
+1. Download **[Wren.apk](../../releases/latest/download/Wren.apk)** (about 191 MB, Android 9 or newer, 64-bit).
+2. Open it and allow installing from your browser when Android asks.
+3. The first time you ask for a video, the chat offers Wren's voice: one 39 MB download, then it works offline.
+
+| | Built in | Upgrade (1.45 GB) | Deep thinking (0.7 GB more) |
+| --- | --- | --- | --- |
+| School maths, physics, chemistry | Exact solver | Exact solver | Exact solver |
+| Lessons | 97 in English, 109 in Hinglish | Any topic | Any topic |
+| Encyclopedia | 10,000 short articles | Simple English Wikipedia | Simple English Wikipedia |
+| Pictures, your own files | No | Yes | Yes |
+| University questions | No | Some | Better, and slower |
+
+**Limits.** Answers marked "Worked out exactly" come from a solver, not from AI. Anything else can be wrong, so check what matters. Wren's recorded voice covers the built-in Hinglish lessons; other answers use the phone's own voice. The voice for English lessons is a separate download (0.5 GB), and open Hinglish questions need the optional Hinglish chat model (1.2 GB).
+
+## How it is put together
+
+| Folder | What it holds |
+| --- | --- |
+| `core/` | Everything the app does, in Rust: chats, downloads, library search, research, choosing engines |
+| `core/assets/lessons.txt` | The lessons. Plain text: see [adding a lesson](docs/LESSONS.md) |
+| `core/catalog.json` | The starter and what the upgrade downloads |
+| `starter/` | The built-in chat model (fetched by `scripts/fetch-engines.sh`, not kept in the source) |
+| `src-tauri/gen/android/admob.properties` | Your AdMob IDs |
+| `ui/ads/` | Your own ads, if you ever sell them yourself (empty now) |
+| `native/` | Small C++ bridges to [llama.cpp](https://github.com/ggml-org/llama.cpp) and [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp) |
+| `ui/` | The interface: plain HTML, CSS and JavaScript |
+| `src-tauri/` | The app shell ([Tauri](https://tauri.app)) and the Android project |
+| `devserver/` | Runs the real app in a desktop browser |
+
+Guides: [building](docs/BUILDING.md) · [adding a lesson](docs/LESSONS.md) · [ads](docs/ADS.md) · [releasing](docs/RELEASING.md) · [contributing](CONTRIBUTING.md) · [privacy](PRIVACY.md)
+
+## Licences
+
+Wren's code is under the [MIT licence](LICENSE). The models have their own: LFM2.5 (LFM Open License 1.0, free for companies under 10 million US dollars in yearly revenue) and the picture model (OpenRAIL++). The voice was made with Chatterbox (MIT) from a VCTK recording (CC BY 4.0). Every other part is listed in [licences.txt](ui/licences.txt).

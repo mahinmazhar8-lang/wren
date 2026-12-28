@@ -1,0 +1,12 @@
+target/
+engines/
+node_modules/
+src-tauri/gen/schemas/
+src-tauri/gen/android/app/src/main/jniLibs/
+src-tauri/gen/android/keystore.properties
+*.keystore
+*.jks
+.DS_Store
+*.apk
+starter/
+src-tauri/gen/android/app/src/main/assets/starter.gguf

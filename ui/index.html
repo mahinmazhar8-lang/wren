@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Wren</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app"></div>
+<div id="layer"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<input id="photo" type="file" hidden accept="image/*">
+<input id="camera" type="file" hidden accept="image/*" capture="environment">
+<input id="file" type="file" hidden accept=".txt,.md,.csv,.json,.html,.htm,.pdf,.docx,.log,.xml,text/*,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+<script src="bridge.js"></script>
+<script src="markdown.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

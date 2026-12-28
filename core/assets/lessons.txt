@@ -1,0 +1,1037 @@
+# Photosynthesis | Biology | how plants make food, chlorophyll, why are leaves green
+h: Plants cook their own lunch out of light, air and water. | Plants make their own food. No shopping needed!
+- Catch light | Leaves hold a green chemical called chlorophyll that catches sunlight. | A leaf is like a tiny solar panel. | sun "sunlight" > leaf ^ "leaf"
+- Take in | Carbon dioxide comes in through tiny holes in the leaf, and water comes up from the roots. | The leaf breathes in air and drinks water with its roots. | cloud "carbon dioxide" + droplets "water" > plant "plant"
+- Make sugar | Light energy joins them into glucose, a sugar the plant uses to live and grow. | Mix sun, air and water, and out comes sugar! | =6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂
+- Give oxygen | Oxygen is left over, so the plant lets it out. We breathe it. | The plant gives away oxygen. We breathe it. Thank you, plant! | plant ^ "plant" > wind "oxygen" > lungs "you"
+j: Why did the plant do so well at school? It had a sunny attitude.
+r: Light + water + carbon dioxide → sugar + oxygen.
+q: Which gas do plants give out in photosynthesis? | Oxygen | Carbon dioxide | Nitrogen | Oxygen is left over when water is split.
+q: What catches the light? | Chlorophyll | Roots | Glucose | Chlorophyll is the green stuff in leaves.
+
+# Cells | Biology | cell, plant cell, animal cell, nucleus, organelles, mitochondria
+h: Every living thing is built from tiny rooms called cells. | You are made of tiny, tiny blocks called cells.
+- Building blocks | All living things are made of cells. Your body has about 37 trillion of them. | Like a house made of bricks, you are made of cells. | building "house" > circles "cells" > user ^ "you"
+- The boss | The nucleus holds DNA and controls what the cell does. | The nucleus is the boss of the cell. | blob:#f6c177 ^ "nucleus: the boss"
+- The power station | Mitochondria release energy from food by respiration. | Mitochondria make power, like a tiny battery. | apple "food" > battery "mitochondria" > bolt "energy"
+- Plant extras | Plant cells also have a cell wall, chloroplasts and a large vacuole. | Plant cells have a strong wall and green parts for making food. | wall "cell wall" + leaf "chloroplast" + droplet "vacuole"
+j: Why did the cell go to jail? No reason. It just liked being behind a cell wall.
+r: Nucleus = boss, mitochondria = power, membrane = door.
+q: Which part controls the cell? | Nucleus | Cell wall | Vacuole | The nucleus holds the DNA, the instructions.
+q: Which part is only in plant cells? | Chloroplast | Nucleus | Cell membrane | Animal cells can't make their own food.
+
+# Digestion | Biology | digestive system, stomach, how food is digested, intestine
+h: Your body turns a sandwich into you. It takes about a day or two. | Food goes on a long slide inside you!
+- Mouth | Teeth cut the food and saliva starts breaking down starch. | Chew, chew, chew. Spit makes it soft. | bread "food" > dental "teeth" > droplet "saliva"
+- Stomach | Strong acid and enzymes break protein down while the muscles churn. | The stomach is a mixing bag full of sour juice. | meat "food" > blob:#e9a6a1 ! "stomach"
+- Small intestine | Tiny finger shapes called villi pass food into the blood. | The good parts jump into your blood. | curly-loop "small intestine" > droplet:red "blood" > muscle-bicep "body"
+- Large intestine | Water is taken back, and the waste leaves the body. | The last part takes the water. The rest goes... to the toilet! | droplets "water back" + poo "bye bye"
+j: What did the stomach say to the pizza? "I'll break you down."
+r: Mouth → stomach → small intestine → large intestine → out.
+q: Where does most food pass into the blood? | Small intestine | Stomach | Mouth | Its villi give a huge surface.
+q: What does stomach acid mainly help break down? | Protein | Water | Vitamins | Acid also kills many germs.
+
+# Heart and blood | Biology | heart, circulatory system, blood circulation, how does the heart work, blood
+h: Your heart beats about 100,000 times a day without being told. | Your heart is a pump. Boom, boom, boom!
+- A double pump | The right side sends blood to the lungs. The left side sends it round the body. | One side pumps to the lungs, one side pumps to you. | lungs "lungs" > heart ^ "heart" > user "body"
+- The pipes | Arteries carry blood away from the heart, veins bring it back, and capillaries reach every cell. | Blood runs in tubes, like roads all over your body. | heart "heart" > road "arteries" > user "body" > road "veins"
+- The delivery | Red cells carry oxygen, white cells fight germs, platelets stop bleeding. | Red ones bring air, white ones fight germs. | circle:red "red: oxygen" + shield "white: defence" + bandage "platelets: plug"
+j: Why was the heart so popular? It never missed a beat.
+r: Arteries go Away from the heart.
+q: Which vessels carry blood away from the heart? | Arteries | Veins | Nerves | A for arteries, A for away.
+q: What do red blood cells carry? | Oxygen | Germs | Bones | Haemoglobin inside them holds the oxygen.
+
+# Breathing | Biology | lungs, respiration, respiratory system, why do we breathe
+h: You take about 20,000 breaths a day, mostly without noticing. | Breathe in... breathe out!
+- In | A muscle called the diaphragm moves down, the chest gets bigger and air rushes in. | Your tummy muscle pulls down, and air whooshes in. | wind "air" > lungs ^ "lungs"
+- Swap | In tiny air sacs called alveoli, oxygen goes into the blood and carbon dioxide comes out. | Lungs swap good air for used air. | lungs "alveoli" > droplet:red "blood"
+- Use | Cells use oxygen to release energy from food. That is respiration. | Oxygen helps you run and play. | apple "food" + wind "oxygen" > bolt "energy"
+j: I was going to tell a joke about lungs, but it takes my breath away.
+r: Oxygen in, carbon dioxide out.
+q: Where does oxygen enter the blood? | Alveoli | Stomach | Heart | Alveoli are the tiny air sacs in the lungs.
+q: Which muscle pulls air in? | Diaphragm | Biceps | Tongue | It moves down when you breathe in.
+
+# Evolution | Biology | natural selection, darwin, theory of evolution, adaptation
+h: Small differences plus a very long time can turn one kind of animal into many. | Animals change, very, very slowly.
+- Differences | Members of a species are not all the same, and many differences are passed on through genes. | Baby animals are a little different from each other. | butterfly "light" + butterfly:#333 "dark"
+- Survival | Those that fit their surroundings better survive more often and have more young. | The one that hides best doesn't get eaten. | feather "bird" > butterfly ! "spotted!"
+- Many generations | Helpful features become common. Over a very long time new species can form. | After a very long time, a new kind of animal appears! | egg > feather > dragon "many years"
+j: Why did the dinosaur not cross the road? Roads hadn't evolved yet.
+r: Vary, survive, pass it on, repeat.
+q: Who is famous for the idea of natural selection? | Charles Darwin | Isaac Newton | Marie Curie | Alfred Russel Wallace had the same idea at about the same time.
+q: What passes features to the young? | Genes | Weather | Food | Genes are copied from the parents.
+
+# DNA and genes | Biology | dna, genes, genetics, heredity, chromosomes, inheritance, punnett
+h: Inside almost every cell is a recipe book for building you. | You have a tiny recipe book inside you!
+- The recipe | DNA is a long twisted ladder that stores instructions. | DNA is a secret code that says how to make you. | dna ^ "DNA"
+- Genes | A gene is one stretch of DNA, often the recipe for one protein. | One gene is one recipe, like curly hair. | dna "DNA" > book "gene" > user "you"
+- Half and half | You get 23 chromosomes from each parent, 46 in all. | Half from mum, half from dad. | woman "23" + man "23" > baby-carriage ^ "46"
+- Strong and hidden | A dominant gene shows even with one copy. A recessive gene needs two. | Some genes shout, some genes whisper. | =Bb × Bb → 3 show B, 1 shows b
+j: What do you call a DNA joke? A gene-ius one.
+r: DNA → gene → protein → feature.
+q: How many chromosomes are in most human cells? | 46 | 23 | 92 | 23 pairs, one of each pair from each parent.
+q: A recessive feature shows when you have… | Two copies | One copy | No copies | One dominant copy would hide it.
+
+# Food chains | Biology | food chain, food web, ecosystem, producers and consumers, ecology
+h: Everything eats something, and it all starts with the sun. | Who eats who?
+- Producers | Plants make food from sunlight, so they start the chain. | Plants eat sunshine. | sun "sun" > plant ^ "grass"
+- Consumers | Herbivores eat plants. Carnivores eat animals. | The deer eats grass. The big cat eats the deer. | plant "grass" > deer "deer" > cat "tiger"
+- Energy is lost | Only about 10% of the energy passes on at each step, so chains are short. | Each time, only a little bit of energy moves on. | battery "100%" > battery-2 "10%" > battery-1 "1%"
+- Recyclers | Decomposers such as fungi and bacteria turn dead things back into nutrients. | Mushrooms clean up. | leaf ~ "dead leaf" > mushroom ^ "fungi" > plant "new plant"
+j: Why don't food chains ever argue? Someone always gets eaten.
+r: Arrows show where the energy goes.
+q: What starts almost every food chain? | A plant | A lion | A mushroom | Plants make food from sunlight.
+q: About how much energy passes to the next level? | 10% | 50% | 100% | The rest is used or lost as heat.
+
+# Germs and immunity | Health | immune system, vaccines, bacteria, virus, how do vaccines work, infection
+h: Your body has an army, and vaccines are its training camp. | You have tiny soldiers inside you!
+- The enemy | Bacteria are tiny living cells. Viruses are smaller and must get inside your cells to copy themselves. | Germs are tiny things that make you sick. | bug ! "bacteria" + virus ! "virus"
+- The army | White blood cells eat germs or make antibodies that stick to them. | White cells catch germs. Gotcha! | shield ^ "white cell" > virus ! "germ"
+- Training | A vaccine shows your body a harmless piece of the germ, so it remembers. | A vaccine is practice for your soldiers. | vaccine "vaccine" > brain ^ "body remembers" > shield "safe"
+- Stop the spread | Washing hands with soap for 20 seconds removes many germs. Antibiotics work on bacteria, not on viruses. | Wash, wash, wash your hands! | droplets "soap and water" > hand-stop ^ "clean hands"
+j: What do germs and bad jokes have in common? They both spread.
+r: Antibiotics fight bacteria, not viruses.
+q: Which of these do antibiotics not work on? | Viruses | Bacteria | Some infected cuts | A cold is a virus, so antibiotics don't help.
+q: What does a vaccine train? | The immune system | The heart | The bones | It learns to recognise the germ.
+
+# The skeleton | Biology | bones, skeletal system, human skeleton, muscles, joints
+h: Babies have about 300 bones. Adults have 206. Nothing is stolen: some join together. | Without bones, you would be a puddle!
+- What bones do | They hold you up, protect soft organs, and make blood cells in the marrow. | Bones hold you up and guard your soft parts. | skull "skull" > brain "keeps brain safe"
+- Joints | Bones meet at joints. Ligaments tie bone to bone. | Knees and elbows let you bend. | bone + bone > run "bend and run"
+- Muscles | Muscles only pull, so they work in pairs. Tendons tie them to bone. | Muscles pull bones. Heave! | muscle-bicep ^ "pull" > bone "bone moves"
+j: Why didn't the skeleton go to the party? It had no body to go with.
+r: Muscles pull, never push.
+q: How many bones does an adult have? | 206 | 300 | 106 | Some baby bones join as you grow.
+q: What ties muscle to bone? | Tendons | Ligaments | Skin | Ligaments tie bone to bone.
+
+# The brain | Biology | brain, nervous system, neurons, how does the brain work, nerves
+h: Your brain uses about 20% of your energy and weighs less than a bag of flour or two. | Your brain is the captain!
+- Main parts | The cerebrum thinks, the cerebellum balances, the brain stem runs breathing and heartbeat. | One part thinks, one part balances, one part keeps you breathing. | brain ^ "think" + yoga "balance" + heartbeat "heartbeat"
+- Messages | Nerve cells called neurons send electrical signals at up to about 120 metres per second. | Your brain sends super fast messages. | brain "brain" > bolt "signal" > hand-stop "hand"
+- Reflexes | A reflex goes through the spinal cord first, so you react before you think. | Hot! Your hand jumps back before you say ouch. | flame "hot!" > hand-stop ! "ouch" 
+j: My brain is like a browser: 19 tabs open and I don't know where the music is coming from.
+r: Cerebrum thinks, cerebellum balances, stem survives.
+q: Which part controls balance? | Cerebellum | Cerebrum | Skull | It sits at the back, low down.
+q: Why are reflexes so fast? | They go through the spinal cord | They go through the stomach | They wait for thinking | The brain hears about it afterwards.
+
+# Classification of living things | Biology | animal groups, vertebrates, mammals, kingdoms, reptiles, amphibians, classification
+h: There are millions of species, so scientists sort them into boxes. | Let's sort the animals!
+- With a backbone | Vertebrates are mammals, birds, reptiles, amphibians and fish. | Some animals have a back bone, like you. | dog "mammal" + feather "bird" + fish "fish"
+- Without | Invertebrates are most animals: insects, spiders, worms and more. | Some have no bones at all. Wobbly! | butterfly "insect" + spider "spider" + snail "snail"
+- Mammals | Mammals have hair and feed their babies milk. | Mammals are furry and give milk. | cat "fur" + milk "milk"
+j: What do you call an alligator in a vest? An investigator.
+r: Mammals, Birds, Reptiles, Amphibians, Fish: the five with a backbone.
+q: Which one is a mammal? | Whale | Shark | Frog | Whales breathe air and feed babies milk.
+q: What makes a vertebrate? | A backbone | Feathers | Wings | Vertebrae are the bones of the spine.
+
+# Atoms | Chemistry | atom, structure of the atom, protons neutrons electrons, what is an atom
+h: Everything you can touch is made of atoms, and atoms are mostly empty space. | Everything is made of teeny tiny balls.
+- The middle | The nucleus has protons (positive) and neutrons (no charge). | In the middle are heavy balls, stuck together. | blob:#e07a5f ^ "protons +" + blob:#aab7b8 "neutrons 0"
+- The outside | Electrons (negative) move around the nucleus in shells: 2, then 8, then 8. | Tiny electrons zoom around the outside. Zoom! | atom "electrons −"
+- The ID card | The number of protons decides which element it is. | One proton is hydrogen. Eight is oxygen. | =1 proton: H    8 protons: O
+j: Never trust an atom. They make up everything.
+r: Protons decide what it is, electrons decide how it behaves.
+q: Which particle has a negative charge? | Electron | Proton | Neutron | Protons are positive, neutrons have no charge.
+q: What decides which element an atom is? | Number of protons | Its colour | Its size | That is the atomic number.
+
+# The periodic table | Chemistry | periodic table, groups and periods, elements, noble gases, metals and non-metals
+h: One chart holds every ingredient in the universe. | A big chart of everything!
+- Rows and columns | Rows are periods. Columns are groups, and elements in a group behave alike. | Friends sit in the same column. | grid-dots "118 elements"
+- Metals | Most elements are metals: shiny, bendy, and good at carrying heat and electricity. | Metals are shiny and strong. | coin "gold" + weight "iron" + bolt "carries electricity"
+- Group 1 and 7 | Group 1 metals react easily. Group 7, the halogens, also react easily. Together they make salts. | Sodium and chlorine make salt for your chips! | blob:#f2cc60 ^ "sodium" + blob:#9bd18b ^ "chlorine" > salt "salt"
+- Noble gases | Group 18 have full outer shells, so they hardly react. | These ones like to be alone. | balloon "helium" + bulb "neon"
+j: I would tell a noble gas joke, but there would be no reaction.
+r: Same column, same behaviour.
+q: Which group hardly reacts? | Noble gases | Alkali metals | Halogens | Their outer shell is full.
+q: Rows in the periodic table are called… | Periods | Groups | Shells | Columns are groups.
+
+# Chemical bonds | Chemistry | bonding, ionic bond, covalent bond, metallic bond, ionic and covalent
+h: Atoms want a full outer shell, and they will trade or share to get it. | Atoms hold hands!
+- Ionic | A metal gives electrons to a non-metal. The opposite charges then attract. | One gives, one takes, and they stick. | blob:#f2cc60 ^ "Na gives" > blob:#9bd18b ^ "Cl takes" > salt "NaCl"
+- Covalent | Two non-metals share pairs of electrons. | They share their toys. | blob:#8ecae6 ^ "H" + blob:#e07a5f ^ "O" + blob:#8ecae6 ^ "H"
+- Metallic | Metal atoms share a sea of free electrons, so metals conduct and bend. | Lots of atoms swimming in one pool. | circles "metal" > bolt "conducts"
+j: Two atoms walk along. One says "I lost an electron!" "Are you sure?" "Yes, I'm positive."
+r: Metal + non-metal gives. Non-metal + non-metal shares.
+q: In an ionic bond, electrons are… | Transferred | Shared | Destroyed | The charges then attract.
+q: Which bond is in water? | Covalent | Ionic | Metallic | Hydrogen and oxygen share electrons.
+
+# Acids and bases | Chemistry | acid, base, alkali, ph scale, neutralisation, acids and alkalis
+h: Lemon juice and soap are on opposite sides of the same ruler. | Sour things and soapy things!
+- Acids | Acids release hydrogen ions (H⁺) in water. Lemon juice and vinegar are weak acids. | Acids taste sour, like lemon. | lemon ! "acid: pH below 7"
+- Bases | Bases neutralise acids. Those that dissolve are alkalis and give OH⁻ ions. Soap is mild. | Soap is a base. It feels slippery. | bubble "base: pH above 7"
+- The pH scale | pH runs from about 0 to 14. Seven is neutral, like pure water. | A ruler from sour to soapy. | lemon "1" > droplet "7" > bubble "14"
+- Neutralisation | Acid plus base makes salt and water. | Mix them and they calm down. | =acid + base → salt + water
+j: What do you do with a sick chemist? If you can't helium, and you can't curium, you barium.
+r: Below 7 acid, 7 neutral, above 7 base.
+q: What is the pH of pure water? | 7 | 0 | 14 | It is exactly in the middle: neutral.
+q: Acid + base makes… | Salt and water | Sugar | Oxygen only | This is neutralisation.
+
+# States of matter | Chemistry | solid liquid gas, states of matter, melting, boiling, evaporation, particles
+h: Ice, water and steam are the same stuff with different dance moves. | Ice, water, steam: all water!
+- Solid | Particles are packed tightly and only wobble in place. | They stand still and hug. | cube ^ "ice" 
+- Liquid | Particles stay close but slide past each other. | They walk around. | droplet ^ "water"
+- Gas | Particles fly around far apart. | They run everywhere! | cloud ^ "steam"
+- Changing | Heating melts and boils. Cooling condenses and freezes. The mass stays the same. | Make it hot, it melts. Make it cold, it freezes. | cube "0 °C" > droplet "100 °C" > cloud "steam"
+j: What did the ice say to the water? "I was you before it was cool."
+r: Heat makes particles move more.
+q: In which state are particles furthest apart? | Gas | Liquid | Solid | Gas particles fly freely.
+q: Gas turning to liquid is called… | Condensation | Melting | Freezing | Like drops on a cold window.
+
+# Chemical reactions | Chemistry | chemical reaction, types of reactions, rusting, combustion, burning, oxidation, redox
+h: In a reaction, atoms change partners. None are made or lost. | Mix things, get something new!
+- New stuff | Reactants turn into products with new properties. | Old things go in, new things come out. | flask "reactants" > flame "react" > sparkles "products"
+- Burning | Combustion is a fast reaction with oxygen that gives heat and light. | Fire needs wood, air and heat. | wood "fuel" + wind "oxygen" > campfire "heat + light"
+- Rusting | Iron, oxygen and water slowly make iron oxide. | Leave a bike in the rain and it goes brown. | bike "iron" + cloud-rain "water + air" > bike ~ "rust"
+- Going faster | Heat, more concentration, more surface and catalysts speed reactions up. | Hotter is faster! | flame "heat" > rocket "faster"
+j: Why are chemists good at solving problems? They have all the solutions.
+r: Atoms in = atoms out.
+q: What three things does rusting need? | Iron, oxygen and water | Iron, light and salt | Gold, air and heat | Keep one away and it can't rust.
+q: A catalyst… | Speeds up a reaction and is not used up | Slows it and vanishes | Is a type of acid | That's why it can be used again and again.
+
+# Forces | Physics | force, newton's laws, laws of motion, newton first law, newton second law, newton third law, inertia, friction
+h: Three short laws explain footballs, cars and rockets. | Push and pull!
+- First law | Things keep still or keep moving at the same speed until a force acts. | A ball stays still until you kick it. | ball-football "still" > shoe "kick" > ball-football "moves"
+- Second law | Force = mass × acceleration. Heavier things need more push. | Heavy box, big push! | person > box "heavy" 
+- Third law | Every push gets an equal push back. | You push the wall, the wall pushes you. | rocket ^ "up" > flame "gas down"
+- Friction | Friction acts against sliding. It slows things but also lets you walk. | Rough floor: stop. Ice: wheee! | shoe "grip" + ice-skating ! "slip"
+j: Newton's fourth law: a phone in motion stays in motion until it hits the floor, face down.
+r: F = m × a.
+q: Which law explains a rocket? | Third | First | Second | Gas goes down, rocket goes up.
+q: What is the unit of force? | Newton | Joule | Watt | About the weight of a small apple.
+
+# Gravity | Physics | gravity, why do things fall, weight and mass, gravitation
+h: Gravity is why you come back down after you jump. | Earth is always hugging you!
+- It pulls | Everything with mass pulls everything else. Bigger mass, stronger pull. | Big Earth pulls little you. | apple > arrow-down "pull" > world ^ "Earth"
+- All fall alike | Without air, a feather and a hammer fall together at 9.8 m/s². | With no air, big and small things fall the same. | feather + hammer > arrow-down "same time"
+- Mass and weight | Mass is how much stuff you are. Weight is the pull on it. On the Moon you weigh about one sixth. | On the Moon you can jump super high! | user "Earth" + moon ^ "Moon: 1/6 weight"
+- Orbits | The Moon keeps falling towards Earth but also moves sideways, so it goes round. | The Moon falls and misses, again and again! | moon > world > orbit "orbit"
+j: Gravity is a very serious subject. It keeps pulling me down.
+r: Mass stays the same everywhere. Weight changes.
+q: On the Moon, your mass is… | The same | One sixth | Zero | Only your weight changes.
+q: What gives stronger gravity? | More mass | More colour | More noise | It also gets stronger when closer.
+
+# Energy | Physics | energy, types of energy, conservation of energy, kinetic and potential energy, forms of energy
+h: Energy is never made or lost. It only changes clothes. | Energy makes things go!
+- Moving and stored | Kinetic energy is moving. Potential energy is stored, like at the top of a slide. | Top of the slide: ready! Going down: wheee! | stairs "stored" > run ^ "moving"
+- It changes form | Food becomes movement and heat. A battery becomes light. | Eat an apple, run around! | apple "food" > run "movement" > flame "heat"
+- Never lost | The total stays the same. Some always spreads out as heat. | It never goes away. It hides as warm. | battery > bulb ^ "light + heat"
+j: I have lots of potential energy. I just haven't used it yet.
+r: Energy changes form but the total never changes.
+q: A book on a high shelf has… | Potential energy | Sound energy | No energy | It could fall.
+q: Energy can be… | Changed from one form to another | Created from nothing | Destroyed | This is conservation of energy.
+
+# Electricity | Physics | electric circuit, current voltage resistance, ohm's law, circuits, series and parallel
+h: Electricity is tiny charges marching round a loop. | Electricity runs around a track!
+- Current | Current is charge flowing, measured in amps. It needs a complete loop. | Close the loop and the lamp shines! | battery > plug > bulb ^ "loop closed"
+- Voltage | Voltage is the push from the battery, measured in volts. | The battery pushes. | battery ^ "push: volts"
+- Resistance | Resistance makes it harder to flow, measured in ohms. V = I × R. | A thin road slows the cars. | road "wide: easy" + fence "narrow: hard"
+- Series or parallel | In series there is one path: one lamp breaks, all go out. In parallel each lamp has its own path. | Homes use many paths, so one lamp can break and others stay on. | bulb + bulb ~ "series" 
+- Stay safe | Never touch sockets, and keep water away. | Never poke a plug hole! | plug ! "danger" + droplet-off "keep dry"
+j: Why was the electron always late? It took the path of least resistance.
+r: V = I × R.
+q: What pushes current around a circuit? | Voltage | Resistance | Friction | The battery supplies it.
+q: Homes are wired in… | Parallel | Series | Circles only | So each device works on its own.
+
+# Magnets | Physics | magnetism, magnet, magnetic field, electromagnet
+h: Magnets can push and pull without touching. | Magic? No, magnets!
+- Two poles | Every magnet has a north and a south pole. | One end is N, one end is S. | magnet "N and S"
+- Attract, repel | Opposite poles attract. Same poles repel. | Different ends hug. Same ends say go away! | magnet ^ "N–S hug" + magnet ! "N–N no!"
+- Earth | Earth acts like a giant magnet, so a compass points roughly north. | A compass always knows north. | world "Earth" > compass ^ "north"
+- Electromagnets | A coil with current becomes a magnet you can switch off. | Electricity can make a magnet. | battery > magnet "on / off"
+j: Magnets: you either find them attractive, or you don't.
+r: Opposites attract.
+q: Two north poles will… | Repel | Attract | Do nothing | Same poles push apart.
+q: Which metal does a magnet pull? | Iron | Gold | Copper | Iron, nickel and cobalt are magnetic.
+
+# Light | Physics | light, reflection, refraction, colours, rainbow, why is the sky blue, how does a rainbow form
+h: Light is the fastest thing there is: 300,000 km every second. | Light is super fast!
+- Reflection | Light bounces off a mirror at the same angle it came in. | Light bounces like a ball. | sun > square "bounce" > eye ^ "you see"
+- Refraction | Light bends when it goes into water or glass because it changes speed. | A straw in water looks broken. | glass-full "looks bent"
+- Colours | White light is a mix of colours. A prism or raindrops spread them out. | Rain and sun make a rainbow! | sun > prism "raindrop" > rainbow ^ "rainbow"
+- Blue sky | Air scatters blue light more than red, so blue comes from everywhere. | Air throws blue around the sky. | sun > cloud "air scatters blue" > eye "blue sky"
+j: What did the light say to the mirror? "Let me reflect on that."
+r: Bounce is reflection, bend is refraction.
+q: Why is the sky blue? | Air scatters blue light most | The sea paints it | Space is blue | Shorter waves scatter more.
+q: Light bending in water is… | Refraction | Reflection | Rotation | It slows down in water.
+
+# Sound | Physics | sound, sound waves, how do we hear, pitch and loudness, echo
+h: Every sound starts with something shaking. | Shake makes sound!
+- Vibration | A shaking object pushes the air back and forth. | A drum shakes, and air shakes too. | bell "shake" > wave-sine "wave" > ear ^ "hear"
+- Speed | Sound moves about 340 m/s in air, and faster in water and steel. It can't travel through empty space. | In space, nobody hears you sing. | wind "air 340" + droplets "water 1500" + rocket ~ "space: silence"
+- Pitch and loudness | Fast shaking is a high note. Big shaking is loud. | Mouse: eek, high! Lion: roar, low! | mouse "high" + cat "low"
+j: Why did the sound wave go to school? To improve its frequency.
+r: Fast = high, big = loud.
+q: Sound can't travel through… | Empty space | Water | Steel | It needs something to shake.
+q: A higher frequency gives a… | Higher note | Louder note | Slower wave | Frequency is pitch.
+
+# The solar system | Astronomy | solar system, planets, order of the planets, sun and planets, mars, jupiter, saturn
+h: One star, eight planets, and you are on the third one. | Eight planets go round the Sun!
+- The Sun | The Sun holds about 99.8% of all the mass here, so its gravity keeps everything in orbit. | The Sun is the big boss in the middle. | sun ^ "the Sun"
+- Rocky four | Mercury, Venus, Earth and Mars are small and rocky. | Four small, rocky ones. | circle:#b8a48f "Mercury" + circle:#e8c27a "Venus" + world ^ "Earth" + circle:#d0603a "Mars"
+- Big four | Jupiter and Saturn are gas giants. Uranus and Neptune are ice giants. | Four huge ones. Saturn has rings! | circle:#d9a066 "Jupiter" + planet ^ "Saturn" + circle:#9bd8dd "Uranus" + circle:#4a74d9 "Neptune"
+- Pluto | Pluto is a dwarf planet since 2006. | Poor Pluto. Too small! | circle:#c9b8a8 ~ "dwarf planet"
+j: How does the Moon cut its hair? Eclipse it.
+r: My Very Eager Monkey Just Sat Upon Nuts: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.
+q: Which planet is largest? | Jupiter | Earth | Saturn | More than 1,300 Earths would fit inside.
+q: Which planet is closest to the Sun? | Mercury | Venus | Mars | Venus is second, but hotter.
+
+# Day, night and seasons | Astronomy | seasons, day and night, why do we have seasons, earth rotation, tilt
+h: Winter is not because the Sun is far away. It is because Earth leans. | Why is it dark at night?
+- Day and night | Earth spins once in about 24 hours. The side facing the Sun has day. | Earth turns around. Sun side: day. Other side: night. | sun > world ^ "day" > moon "night"
+- A year | Earth goes round the Sun in about 365¼ days. | One trip around the Sun is one birthday! | world > orbit "365 days" > cake "one year"
+- The tilt | Earth is tilted by about 23.5°. The half leaning towards the Sun gets summer. | Earth leans. Lean to the Sun: summer. | sun > beach "leaning in: summer" + snowman "leaning away: winter"
+j: What is the Moon's favourite season? It doesn't matter, it just goes through phases.
+r: Spin makes days, tilt makes seasons.
+q: What causes seasons? | Earth's tilt | Distance to the Sun | The Moon | When it is summer in the north, it is winter in the south.
+q: How long does one spin take? | About 24 hours | About 365 days | About 30 days | That is a day.
+
+# Stars and black holes | Astronomy | stars, black hole, life of a star, big bang, universe, galaxy, supernova
+h: Every star is a giant ball of hot gas, and some end very dramatically. | Stars are far away suns!
+- Birth | Gravity pulls gas and dust together until hydrogen starts to fuse into helium. | Gas hugs itself so tightly that it lights up. | cloud "gas" > star ^ "star is born"
+- Life | Our Sun is about halfway through a life of around 10 billion years. | Our Sun is middle-aged! | sun ^ "4.6 billion years old"
+- End | Small stars fade into white dwarfs. Huge ones explode as supernovas. | Big stars go BOOM! | star:red "giant" > starburst ! "supernova"
+- Black hole | If the core left behind is heavy enough, its gravity traps even light. | So strong that even light can't run away. | whirl ! "black hole"
+- The Big Bang | The universe has been spreading out for about 13.8 billion years. | Once everything was tiny. Then it grew and grew. | point > galaxy "13.8 billion years"
+j: I'm reading a book about black holes. I can't put it down, it keeps pulling me in.
+r: Stars shine by fusing hydrogen into helium.
+q: What powers a star? | Nuclear fusion | Burning wood | Electricity | Hydrogen turns into helium.
+q: What can escape from inside a black hole's horizon? | Nothing we know of | Light | Rockets | Not even light.
+
+# Volcanoes and earthquakes | Earth science | volcano, earthquake, plate tectonics, tectonic plates, tsunami, why do volcanoes erupt
+h: The ground under you is moving, about as fast as your fingernails grow. | The ground is a big broken puzzle!
+- Plates | Earth's crust is split into plates that float on hot, slowly moving rock. | Earth has a cracked shell, like an egg. | egg-cracked "crust" > puzzle "plates"
+- Earthquakes | Plates stick, then slip suddenly. The shaking spreads as waves. | They get stuck, then... JUMP! | building ! "shake shake"
+- Volcanoes | Melted rock called magma rises and comes out as lava. | Hot rock soup comes out of the mountain. | flame "magma" > volcano ! "BOOM"
+- Tsunamis | An undersea quake can push up a huge wave. Go to high ground at once. | Big wave coming? Run up the hill! | wave-sine > ripple ! "tsunami" > mountain "go high"
+j: What did the volcano say to its wife? "I lava you."
+r: Under the ground it is magma, outside it is lava.
+q: What causes most earthquakes? | Plates slipping | Heavy rain | The Moon falling | The stored energy comes out at once.
+q: Melted rock inside Earth is called… | Magma | Lava | Ash | It is lava once it is outside.
+
+# The water cycle | Geography | water cycle, rain, evaporation, clouds, how does rain form, precipitation
+h: The water you drink today may once have been drunk by a dinosaur. | Water goes round and round!
+- Up | The Sun warms water, and it evaporates into the air. | The Sun lifts water up into the sky. | sun > droplets "sea" > arrow-up "evaporates"
+- Clouds | High up it cools and condenses into tiny drops: clouds. | It gets cold and makes a fluffy cloud. | cloud ^ "condenses"
+- Down | The drops join, get heavy, and fall as rain or snow. | Too heavy! Down it comes. | cloud-rain "precipitation" > mountain
+- Back | It runs down rivers or soaks into the ground, then back to the sea. | It runs back to the sea, and again! | mountain > ripple "river" > ship "sea"
+j: What does a cloud wear under its raincoat? Thunderwear.
+r: Evaporate, condense, rain, collect.
+q: Water turning into vapour is… | Evaporation | Condensation | Precipitation | Heat makes it happen.
+q: What are clouds made of? | Tiny water drops or ice | Cotton | Smoke | They formed by condensation.
+
+# Climate change | Environment | climate change, global warming, greenhouse effect, greenhouse gases, carbon footprint
+h: Earth has a blanket of gases. We are making it thicker. | Earth has a fever.
+- The blanket | Greenhouse gases such as carbon dioxide trap some heat. Without them Earth would be frozen. | Air is a blanket for Earth. | sun > world ^ "cosy"
+- Too thick | Burning coal, oil and gas adds carbon dioxide, and cutting forests removes less of it. | Cars and factories make the blanket too thick. | car + building-factory > cloud ! "CO₂" > world ! "too hot"
+- What happens | Ice melts, seas rise, and heat waves, floods and droughts get worse. | Ice melts. Polar bear is sad. | iceberg ~ "melting" + flood ! "floods" + cactus "drought"
+- What helps | Clean energy, less waste, trees, and public transport. | Plant trees, ride bikes, turn off lights! | windmill ^ "wind" + solar-panel "sun" + tree ^ "trees" + bike "bike"
+j: Why did the ice cap break up? It couldn't take the heat.
+r: Less burning, more trees, less waste.
+q: Which is a greenhouse gas? | Carbon dioxide | Oxygen | Helium | Methane is another.
+q: What adds the most carbon dioxide? | Burning fossil fuels | Planting trees | Swimming | Coal, oil and gas.
+
+# Continents and oceans | Geography | continents, oceans, seven continents, world map, countries
+h: Seven continents, five oceans, one planet. | Let's go around the world!
+- Continents | Asia, Africa, North America, South America, Antarctica, Europe, and Australia (Oceania). Asia is the largest. | Seven big lands. | world ^ "7 continents"
+- Oceans | Pacific, Atlantic, Indian, Southern and Arctic. Water covers about 71% of Earth. | Five big seas. Most of Earth is wet! | ripple "5 oceans" > fish ^
+- Moving lands | They were once one big land called Pangaea and are still drifting. | Long ago it was one giant land. | puzzle "Pangaea" > map "today"
+j: What is the smartest continent? Asia. It has four A's and one "I"... wait, let me count again.
+r: The Pacific is the largest ocean, Asia the largest continent.
+q: Which is the largest ocean? | Pacific | Atlantic | Arctic | It is bigger than all the land put together.
+q: How many continents are usually taught? | 7 | 5 | 12 | Some countries teach 6 by joining some.
+
+# Maps and directions | Geography | map skills, latitude and longitude, compass directions, scale of a map, time zones
+h: A map is the world, folded to fit in your pocket. | Find the treasure!
+- Directions | North, East, South, West, clockwise. | Never Eat Soggy Waffles! | compass ^ "N E S W"
+- Grid | Latitude lines run flat and measure north or south. Longitude lines run up and down and measure east or west. | Flat lines and tall lines make a net on Earth. | world "latitude: flat, longitude: tall"
+- Scale | On a 1:50,000 map, 1 cm is 500 m in real life. | One little step on the map is a big walk. | map "1 cm" > walk "500 m"
+- Time | Earth turns 15° every hour, so there are 24 main time zones. | When you have breakfast, somebody else is asleep. | clock > world "15° = 1 hour"
+j: Why was the map always calm? It knew where it stood.
+r: LATitude is FLATitude.
+q: Which lines measure north and south? | Latitude | Longitude | Borders | The equator is 0° latitude.
+q: How many degrees does Earth turn in an hour? | 15° | 24° | 90° | 360 ÷ 24 = 15.
+
+# Rocks and soil | Earth science | rock cycle, types of rocks, igneous sedimentary metamorphic, layers of the earth, soil
+h: Rocks look lazy, but they are always slowly changing. | Rocks are very, very old!
+- Igneous | Made when melted rock cools, like granite and basalt. | Fire rock! | volcano > diamond "igneous"
+- Sedimentary | Made from layers of sand and mud pressed together. Fossils live here. | Sandwich rock! | stack "layers" > bone "fossil"
+- Metamorphic | Made when heat and pressure change a rock: limestone becomes marble. | Squeezed rock! | flame + weight "squeeze" > diamond ^ "marble"
+- Inside Earth | Crust, mantle, liquid outer core, solid inner core. | Like a peach: skin, soft part, stone. | cherry "crust, mantle, core"
+j: Geologists never take anything for granite.
+r: Fire, layers, squeeze.
+q: Which rock holds most fossils? | Sedimentary | Igneous | Metamorphic | Heat would destroy them in the others.
+q: Marble is made from… | Limestone | Sand | Granite | It is metamorphic.
+
+# Weather | Geography | weather, climate, wind, lightning, thunder, storm, hurricane, tornado
+h: Weather is today's mood. Climate is the personality. | Is it sunny or rainy?
+- Weather or climate | Weather is what happens now. Climate is the usual pattern over about 30 years. | Weather is today. Climate is always. | sun "today" + calendar "30 years"
+- Wind | The Sun heats places unevenly, and air moves from high to low pressure. | Air runs from full places to empty places. | sun > wind "wind"
+- Lightning | Ice bumping in a cloud builds up charge, then a giant spark jumps. Thunder is the air exploding with heat. | Clouds rub and ZAP! Then boom. | cloud-storm ! "charge" > bolt "zap"
+- Stay safe | Go indoors in thunder. Never shelter under a lone tree. | Thunder? Go inside! | bolt > home ^ "inside"
+j: What is a tornado's favourite game? Twister.
+r: Count seconds after the flash: every 3 seconds is about 1 km.
+q: Climate is measured over about… | 30 years | 1 day | 1 week | Weather is the short one.
+q: What makes thunder? | Air heated suddenly by lightning | Clouds clapping | Rain hitting roofs | The air expands very fast.
+
+# Fractions | Maths | fractions, what is a fraction, numerator denominator, adding fractions, equivalent fractions
+h: A fraction is just a fair way to share a pizza. | Pizza time!
+- What it means | The bottom says how many equal slices. The top says how many you have. | Cut in 4. Eat 3. That is three quarters! | pie:3/4 "3 of 4 slices"
+- Same size | 1/2 and 2/4 are equal. Multiply top and bottom by the same number. | One big half is two small quarters. | pie:1/2 "1/2" + pie:2/4 "2/4"
+- Adding | Make the bottoms the same, then add only the tops. | Same size slices first! | =1/2 + 1/4 = 2/4 + 1/4 = 3/4
+- Multiplying and dividing | Times: top × top, bottom × bottom. Divide: flip the second one and multiply. | Dividing? Flip it! | =2/3 ÷ 4/5 = 2/3 × 5/4 = 5/6
+j: Why did the fraction worry about marrying the decimal? It would have to convert.
+r: Bottom = slices, top = mine.
+q: Which is the same as 1/2? | 3/6 | 2/3 | 1/4 | 3 is half of 6.
+q: 1/4 + 2/4 = ? | 3/4 | 3/8 | 2/16 | Same bottoms, so add the tops.
+
+# Multiplication | Maths | times tables, multiplication, what is multiplication, how to multiply
+h: Multiplying is adding in a hurry. | Lots of groups!
+- Groups | 3 × 4 means 3 groups of 4. | Three bags. Four apples in each. | count:3*4:apple
+- Any order | 3 × 4 = 4 × 3, so you only need to learn half of the table. | Turn it round, same answer! | =3 × 4 = 4 × 3 = 12
+- Tricks | × 10: move one place. × 5: half of × 10. × 9: × 10 take away one group. | Nines trick: 9 × 7 is 70 take away 7. | =9 × 7 = 70 − 7 = 63
+j: Why was 6 afraid of 7? Because 7, 8, 9!
+r: Times means "groups of".
+q: 9 × 6 = ? | 54 | 56 | 45 | 60 − 6 = 54.
+q: 4 groups of 5 is… | 20 | 9 | 45 | 5 + 5 + 5 + 5.
+
+# Algebra | Maths | algebra, what is algebra, variables, equations basics, how to solve equations, solve for x
+h: Algebra is a mystery game: x is a number hiding behind a letter. | Find the hidden number!
+- The letter | A letter stands for a number you don't know yet. | x is a box with a number inside. | gift "x = ?"
+- Keep the balance | An equation is a scale. Do the same to both sides. | Take one from this side, take one from that side. | scale ^ "both sides equal"
+- Undo it | Undo + with −, and × with ÷, until x is alone. | Go backwards! | =2x + 3 = 7 → 2x = 4 → x = 2
+j: Dear Algebra, stop asking us to find your x. She's not coming back. Don't ask y.
+r: Whatever you do to one side, do to the other.
+q: If x + 5 = 9, x = ? | 4 | 14 | 5 | Take 5 from both sides.
+q: If 3x = 12, x = ? | 4 | 9 | 36 | Divide both sides by 3.
+
+# Quadratic equations | Maths | quadratic, quadratic formula, parabola, how to solve quadratic equations, quadratics
+h: Throw a ball and it draws a quadratic in the air. | The ball goes up, then down!
+- The shape | ax² + bx + c = 0 draws a U-shaped curve called a parabola. | It looks like a smile, or a sad mouth. | plot:x^2-4 "parabola"
+- What the answers mean | The solutions are where the curve crosses the line, so there can be 0, 1 or 2. | Where does the smile touch the floor? | =x² − 4 = 0 → x = −2 or 2
+- Factorise first | Find two numbers that multiply to c and add to b. | Find two friends: they times to 6 and add to 5. Two and three! | =x² + 5x + 6 = (x + 2)(x + 3)
+- The formula always works | x = (−b ± √(b² − 4ac)) / 2a | When stuck, use the magic formula. | =x = (−b ± √(b² − 4ac)) / 2a
+j: Why was the parabola so happy? It had a positive a.
+r: Make one side 0, factorise, set each bracket to 0.
+q: Solve x² = 9 | 3 and −3 | 3 only | 81 | (−3)² is also 9.
+q: If b² − 4ac is negative there are… | No real solutions | Two solutions | One solution | You can't take a real root of a negative.
+
+# Pythagoras | Maths | pythagoras theorem, pythagorean theorem, right triangle, hypotenuse
+h: A 2,500-year-old trick that builders still use every day. | A trick for triangles!
+- The rule | In a right triangle the two short sides squared add up to the long side squared. | Two small squares make one big square. | shape:triangle:3,4,5 
+- Find the long side | Square both short sides, add, take the square root. | 9 and 16 make 25. That is 5 times 5! | =3² + 4² = 9 + 16 = 25 → c = 5
+- Find a short side | Subtract instead of adding. | Take away this time. | =13² − 5² = 169 − 25 = 144 → 12
+j: What did the triangle say to the circle? "You're pointless."
+r: a² + b² = c², where c is the longest side.
+q: Sides 6 and 8. The longest is… | 10 | 14 | 12 | 36 + 64 = 100.
+q: It only works for… | Right-angled triangles | Every triangle | Circles | It needs a 90° corner.
+
+# Trigonometry | Maths | trigonometry, sin cos tan, sohcahtoa, sine cosine tangent
+h: Measure a tree without climbing it. That is trigonometry. | How tall is the tree? No climbing!
+- Three sides | From your angle: opposite is across, adjacent is beside, hypotenuse is the longest. | Across, beside, and the long one. | shape:triangle:adjacent,opposite,hypotenuse
+- Three ratios | sin = opposite/hypotenuse, cos = adjacent/hypotenuse, tan = opposite/adjacent. | SOH CAH TOA! Say it like a magic word. | =SOH  CAH  TOA
+- Use it | Stand 10 m from a tree and look up at 45°: height = 10 × tan 45° = 10 m. | Look up, do the trick, know the height. | user "10 m" > tree ^ "10 × tan 45° = 10 m"
+j: Why did the student wear glasses in maths? It improves di-vision. Trig needed a tan.
+r: SOH CAH TOA.
+q: tan = ? | opposite ÷ adjacent | adjacent ÷ hypotenuse | opposite ÷ hypotenuse | TOA.
+q: sin 30° = ? | 1/2 | 1 | √3/2 | One of the values worth knowing.
+
+# Calculus | Maths | what is calculus, derivative meaning, differentiation meaning, integration meaning, what is a derivative, what is an integral
+h: Calculus answers two questions: how fast is it changing, and how much is there in total? | How fast? How much?
+- Derivative | It is the slope at one exact point: how fast something changes right now. | It is the number on the speedometer. | gauge ^ "speed now"
+- Power rule | Bring the power down, then make it one smaller. | The little number jumps down in front! | =d/dx xⁿ = n·xⁿ⁻¹    x³ → 3x²
+- Integral | It adds up endlessly many thin slices, giving the area under a curve. | Cut it into tiny slices and add them up, like bread. | bread "slices" > plot:x^2 "area"
+- Opposites | Differentiating and integrating undo each other. | One goes there, one comes back. | =x² → 2x → x² + C
+j: Why don't calculus students throw parties? They don't know their limits.
+r: Derivative = slope. Integral = area.
+q: The derivative of x² is… | 2x | x | x³/3 | Power down, one smaller.
+q: An integral gives the… | Area under a curve | Slope | Highest point | It adds up thin slices.
+
+# Definite integrals | Maths | definite integral, area under a curve, class 12 integration, application of integrals, integration problem, class 12 maths
+h: A real Class 12 problem: find the area under y = x² from 0 to 3. | How big is a shape with a curvy side?
+- The question | We want the space between the curve and the x-axis, from x = 0 to x = 3. | Colour under the curve. How much colour? | plot:x^2 "y = x²"
+- Integrate | Make the power one bigger, then divide by the new power. | The little number grows by one! | =∫ x² dx = x³/3
+- Put in the limits | Put in 3 and you get 9. Put in 0 and you get 0. | Try the end, then try the start. | =3³/3 = 9,   0³/3 = 0
+- The answer | Top minus bottom: 9 minus 0 is 9 square units. | Take the start away from the end. | =Area = 9 − 0 = 9
+r: Integrate, put in the limits, top minus bottom.
+q: Integral of 3x² from 0 to 2? | 8 | 6 | 12 | x³ at 2 is 8, and at 0 it is 0.
+q: What happens to + C here? | It cancels | It doubles | It becomes 1 | It is in both parts, so it goes away.
+
+# Matrices and determinants | Maths | matrix, determinant, inverse of a matrix, cramer's rule, class 12 matrices, solve by matrices
+h: A Class 12 favourite: solve two equations with one small box of numbers. | Numbers can live in a box!
+- The question | We have to find x and y. | Two secret numbers are hiding. | =2x + 3y = 8,   x + 4y = 9
+- Determinant | Multiply down one diagonal, then take away the other diagonal. That gives 5. | Cross, cross, take away. | =2 × 4 − 3 × 1 = 5
+- Find x | Put 8 and 9 in place of the x numbers. The new determinant is 5, so x is 5 by 5, which is 1. | Swap a column and do it again. | =x = (8 × 4 − 3 × 9)/5 = 5/5 = 1
+- Find y | Do the same for y. The new determinant is 10, so y is 10 by 5, which is 2. | One more swap! | =y = (2 × 9 − 8 × 1)/5 = 10/5 = 2
+r: Determinant = ad − bc. If it is 0, there is no inverse.
+q: Rows 3, 1 and 2, 4. Determinant? | 10 | 14 | 5 | 3 × 4 − 1 × 2 = 10.
+q: If the determinant is 0? | There is no inverse | The inverse is 0 | The inverse is 1 | You can't divide by 0.
+
+# Statistics and averages | Maths | mean median mode, averages, statistics, average meaning, range, standard deviation meaning
+h: One number that speaks for the whole class. | What is normal?
+- Mean | Add everything and divide by how many. | Share all the sweets equally. | candy "2, 4, 6" > =12 ÷ 3 = 4
+- Median | Put them in order and take the middle one. | Line up. Who is in the middle? | users "line up: the middle one"
+- Mode and range | Mode is the most common. Range is biggest minus smallest. | Which one do we see the most? | shoe "most common size"
+- Watch out | One very big number pulls the mean but not the median. | One giant in the room makes the average look tall! | user + user + building ! "one giant"
+j: A statistician can have his head in an oven and his feet in ice and say: on average I feel fine.
+r: Mean = share, median = middle, mode = most.
+q: Median of 3, 9, 5 | 5 | 9 | 5.7 | In order: 3, 5, 9.
+q: Which is pulled most by one huge value? | Mean | Median | Mode | It uses every value's size.
+
+# Probability | Maths | probability, chance, what is probability
+h: Probability turns "maybe" into a number. | Will it happen?
+- From 0 to 1 | 0 is impossible, 1 is certain, 1/2 is fifty-fifty. | Never... maybe... always! | circle-x "0: never" > coin "1/2" > sun ^ "1: always"
+- Work it out | Ways you want ÷ all possible ways. | One six on a dice with six sides: one out of six. | dice ^ "1/6"
+- And, or | Both happening: multiply (if they don't affect each other). Either one: add (if they can't happen together). | Two sixes in a row is very hard! | =1/6 × 1/6 = 1/36
+j: What are the chances this joke is funny? 50/50. It is or it isn't. (That is not how probability works.)
+r: Want ÷ all.
+q: Chance of heads on a fair coin | 1/2 | 1/4 | 1 | One of two sides.
+q: Chance of two heads in a row | 1/4 | 1/2 | 1/8 | 1/2 × 1/2.
+
+# Percentages | Maths | percentages, percent meaning, how to find a percentage
+h: Percent means "out of 100". That is the whole secret. | Out of one hundred!
+- Meaning | 25% = 25/100 = 1/4 = 0.25. | One quarter of the pizza. | pie:1/4 "25%"
+- The 10% trick | For 10% move one place: 10% of 80 is 8. Then build: 5% is half of it, 20% is double. | Ten percent is easy. Then add up. | =15% of 80 = 8 + 4 = 12
+- Up and down | 20% off means you pay 80%. | 20% off! You pay the rest. | tag "20% off" > wallet ^ "pay 80%"
+j: 5 out of 4 people struggle with percentages.
+r: Find 10% first, then build.
+q: 10% of 250 | 25 | 2.5 | 50 | Move one place.
+q: A 50 item at 20% off costs | 40 | 30 | 45 | 20% of 50 is 10.
+
+# Shapes and angles | Maths | shapes, angles, triangles, polygons, geometry basics, types of angles, 2d and 3d shapes
+h: Shapes are everywhere: pizza slices, windows, footballs. | Find the shapes!
+- Angles | Acute is under 90°, right is 90°, obtuse is between 90° and 180°. | Small corner, square corner, wide corner. | angle "acute, right, obtuse"
+- Triangles | The three angles always add up to 180°. | Three corners make a straight line. | triangle ^ "180° in total"
+- More sides | Four sides add up to 360°. For any shape: (sides − 2) × 180°. | Square has four equal sides. | square "360°" + hexagon "720°"
+- 3D | Cubes, spheres, cylinders and cones have volume. | Ball, box, can, ice cream! | sphere "sphere" + cube "cube" + cylinder "cylinder" + cone "cone"
+j: Why is the obtuse triangle always upset? It is never right.
+r: Triangle 180°, four sides 360°.
+q: Two angles are 50° and 60°. The third is | 70° | 80° | 110° | 180 − 110.
+q: An angle of 120° is | Obtuse | Acute | Right | Bigger than 90°.
+
+# Counting and numbers | Maths | counting, place value, numbers for kids, even and odd, addition for kids, subtraction for kids
+h: Ten little symbols can write every number there is. | One, two, three, go!
+- Place value | In 352 the 3 is 300, the 5 is 50, the 2 is 2. | Big house, middle house, little house. | =352 = 300 + 50 + 2
+- Adding | Start at the bigger number and count on. | Put them together! | count:3+2:apple
+- Taking away | Start at the first number and count back. | Some go away. Bye bye! | count:5-2:balloon
+- Even and odd | Even numbers make pairs. Odd ones leave one alone. | Everybody has a friend? Even! | user + user ^ "even" 
+j: What did zero say to eight? "Nice belt!"
+r: Add: count on. Take away: count back.
+q: In 482, the 8 is worth | 80 | 8 | 800 | It is in the tens place.
+q: Which is odd? | 7 | 8 | 10 | One is left without a partner.
+
+# Ancient Egypt | History | ancient egypt, pyramids, pharaohs, mummies, egyptians, cleopatra
+h: They built the tallest building on Earth, and it held the record for about 3,800 years. | Pyramids and mummies!
+- The Nile | The river flooded every year and left rich soil, so farming worked in a desert. | A big river gave food. | ripple "Nile" > wheat ^ "food"
+- Pharaohs and pyramids | Pharaohs ruled like god-kings. The Great Pyramid was built around 2560 BCE as a tomb for Khufu. | The king was called Pharaoh. His tomb was a giant triangle. | crown ^ "pharaoh" > pyramid "tomb"
+- Mummies | They dried and wrapped bodies because they believed in life after death. | They wrapped him like a present. | bandage "wrap" > ghost "mummy"
+- Hieroglyphs | Picture writing was finally read in 1822, thanks to the Rosetta Stone. | They wrote with pictures. Like emoji! | eye + feather + ankh "picture writing"
+j: Why was the mummy so tense? He was all wound up.
+r: Nile gives food, pharaoh rules, pyramid is a tomb.
+q: Pyramids were mainly built as | Tombs | Schools | Markets | For pharaohs.
+q: Which river made Egypt possible? | Nile | Amazon | Ganges | It flooded and left good soil.
+
+# Ancient Greece and Rome | History | ancient greece, ancient rome, roman empire, greeks, romans, julius caesar, democracy origin
+h: Greece gave us democracy and the Olympics. Rome gave us roads and concrete baths. | Heroes and roads!
+- City-states | Greek cities such as Athens and Sparta ruled themselves. Athens tried democracy, but only for free men. | Athens liked talking. Sparta liked fighting. | users "Athens: vote" + sword "Sparta: army"
+- Big ideas | Socrates, Plato and Aristotle asked questions we still ask. The first recorded Olympics were in 776 BCE. | They ran races and asked "why?" a lot. | bulb ^ "ideas" + olympics "776 BCE"
+- Rome grows | Rome began as a small town and grew into an empire around the whole Mediterranean. | A small town became huge. | home > building-castle > world "empire"
+- The fall | The western empire ended in 476 CE. The eastern one, Byzantium, lasted until 1453. | It got too big and broke in two. | building-castle ~ "476" + building-castle ^ "1453"
+j: Why did the Roman chicken cross the road? She was afraid someone would Caesar.
+r: Greece: ideas. Rome: roads, law, empire.
+q: Where did democracy begin? | Athens | Rome | Sparta | Around 508 BCE.
+q: The western Roman empire fell in | 476 CE | 1453 CE | 44 BCE | 1453 was the eastern half.
+
+# Ancient civilisations | History | mesopotamia, indus valley, ancient china, maya, aztec, inca, civilization, first cities
+h: Cities were invented several times, in places that had never heard of each other. | The very first cities!
+- Mesopotamia | In today's Iraq, people built the first cities and invented writing around 3200 BCE. | They wrote on mud. | ripple "two rivers" > pencil ^ "writing"
+- Indus Valley | In today's Pakistan and India, Mohenjo-daro had straight streets and drains around 2500 BCE. | They had toilets and drains 4,500 years ago! | road "planned streets" + bath "drains"
+- China | China gave the world paper, printing, the compass and gunpowder. | Paper came from China. | script "paper" + compass "compass" + sparkles "gunpowder"
+- The Americas and Africa | Maya made accurate calendars, Inca built mountain roads, and Mali and Great Zimbabwe grew rich on gold. | Great cities were everywhere in the world. | calendar "Maya" + mountain "Inca" + coin "Mali"
+j: What was the most popular show in Mesopotamia? Clay of Thrones.
+r: Early cities grew beside rivers.
+q: Where was writing first invented? | Mesopotamia | Rome | Australia | Cuneiform, pressed into clay.
+q: Mohenjo-daro belonged to the | Indus Valley civilisation | Inca | Romans | It is in Sindh, Pakistan.
+
+# World War 1 | History | ww1, world war one, first world war, causes of world war 1
+h: One shooting in 1914 pulled dozens of countries into war. | A very sad, very big fight.
+- Why | Alliances, armies, empires and national pride made Europe tense. The killing of Franz Ferdinand in June 1914 set it off. | Everybody had promised to help their friends fight. | bomb ! "tension" > flame "June 1914"
+- Trenches | On the western front soldiers lived in muddy ditches and gained little ground. | Soldiers lived in mud. It was awful. | shovel "trenches" + cloud-rain ~ "mud"
+- The end | The fighting stopped on 11 November 1918. About 9 to 10 million soldiers had died. | At last they stopped. Everybody was sad. | peace "11 Nov 1918"
+- After | The Treaty of Versailles punished Germany hard, which helped lead to the next war. | The peace was not fair, so trouble came back. | writing-sign "1919" > alert-triangle "trouble ahead"
+r: MAIN causes: Militarism, Alliances, Imperialism, Nationalism.
+q: When did World War 1 begin? | 1914 | 1939 | 1918 | It ended in 1918.
+q: Whose killing set it off? | Archduke Franz Ferdinand | Napoleon | Julius Caesar | In Sarajevo.
+
+# World War 2 | History | ww2, world war two, second world war, hitler, holocaust, causes of world war 2
+h: The largest war in history, fought on almost every continent. | The biggest and saddest war.
+- Start | Germany under Hitler invaded Poland on 1 September 1939. Britain and France declared war. | A cruel leader attacked other countries. | tank ! "1939"
+- Two sides | The Axis (Germany, Italy, Japan) fought the Allies (Britain, the Soviet Union, the United States, China and many more). | Two big teams. | shield "Allies" + sword "Axis"
+- The Holocaust | The Nazis murdered six million Jews, and millions of others. We learn it so that it never happens again. | Many, many innocent people were killed. We remember them. | candle "we remember"
+- The end | Germany surrendered in May 1945. Japan surrendered in August after two atomic bombs. The United Nations was founded that year. | It ended in 1945. Countries promised to talk instead. | peace "1945" > world "United Nations"
+r: 1939 to 1945. Allies beat the Axis.
+q: World War 2 ended in | 1945 | 1918 | 1939 | Europe in May, Japan in August and September.
+q: Which body was founded in 1945 to keep peace? | United Nations | Roman Senate | Olympics | It has 193 member states today.
+
+# Colonialism and independence | History | colonialism, independence movements, partition of india, british empire, decolonisation, gandhi, jinnah, slavery
+h: In 1900 a few countries ruled most of the world. By 1980 most colonies were free. | People wanted to rule themselves.
+- Empires | European powers took land in Asia, Africa and the Americas for resources, trade and power. | Strong countries took other people's lands. | ship "ships" > crown "empires" > coin "wealth"
+- The harm | People lost land, freedom and lives. Over 12 million Africans were shipped across the Atlantic as slaves. | It was very unfair and very cruel. | link ~ "slavery"
+- Freedom | Movements grew everywhere. India and Pakistan became independent in August 1947, led by figures such as Gandhi and Jinnah. | People stood together and said: we choose! | speakerphone "voices" > flag ^ "1947"
+- Africa | In 1960 alone, 17 African countries became independent. | One year, seventeen new flags! | flag ^ + flag ^ + flag ^ "1960"
+r: Empires took, people resisted, new nations were born.
+q: When did India and Pakistan become independent? | 1947 | 1857 | 1971 | Bangladesh became independent in 1971.
+q: Which year is called the Year of Africa? | 1960 | 1900 | 1994 | 17 countries became independent.
+
+# The Industrial Revolution | History | industrial revolution, steam engine, factories, james watt
+h: In about 100 years, life changed more than in the 1,000 years before. | Machines are coming!
+- Steam | It began in Britain in the 1700s. Better steam engines by James Watt drove machines and trains. | Hot steam pushed the wheels. Choo choo! | flame > steam "steam" > train ^ "train"
+- Factories | People moved from farms to towns to work in factories. | Farmers became factory workers. | tractor "farm" > building-factory "factory"
+- The dark side | Long hours, child labour, smoke and crowded homes. Laws and unions slowly improved things. | Even children had to work. That was wrong. | user ~ "child labour" + cloud "smoke"
+j: Steam engines had a great work ethic, until they ran out of steam.
+r: Hands → machines, farms → factories.
+q: Where did it begin? | Britain | Japan | Egypt | In the 1700s.
+q: What drove the first factories' engines? | Steam | Solar power | Batteries | Coal boiled the water.
+
+# The Islamic Golden Age | History | islamic golden age, baghdad, house of wisdom, al-khwarizmi, ibn sina, muslim scientists
+h: The words "algebra" and "algorithm" both come from one scholar in Baghdad. | Clever people in Baghdad!
+- House of Wisdom | From the 700s, scholars in Baghdad collected and translated books from Greece, India and Persia. | They collected all the best books. | books "books" > bulb ^ "ideas"
+- Maths | Al-Khwarizmi wrote the book that gave us the word algebra. His name became "algorithm". | He invented a new way to find x. | =al-jabr → algebra
+- Science | Ibn al-Haytham explained how we see. Ibn Sina's medical book was used for centuries. | One studied eyes. One was a great doctor. | eye "light" + stethoscope "medicine"
+- Numbers | They spread the Indian number system, with zero, to Europe. | 1, 2, 3 and zero came this way! | =0 1 2 3 4 5 6 7 8 9
+j: Al-Khwarizmi walked into a bar and solved for ale.
+r: Translate, test, improve, share.
+q: Algebra comes from a book by | Al-Khwarizmi | Newton | Pythagoras | Written around the year 820.
+q: Where was the House of Wisdom? | Baghdad | London | Athens | Capital of the Abbasids.
+
+# The Renaissance | History | renaissance, leonardo da vinci, michelangelo, printing press, gutenberg
+h: After the Middle Ages, Europe fell in love with learning again. | Time for art!
+- Rebirth | It began in Italy in the 1300s and 1400s, inspired by ancient Greece and Rome. | Renaissance means born again. | building-castle "Middle Ages" > palette ^ "new art"
+- The artists | Leonardo painted the Mona Lisa and drew flying machines. Michelangelo painted the Sistine Chapel ceiling. | Leonardo painted a lady with a tiny smile. | palette + brush > user ^ "Mona Lisa"
+- Printing | Gutenberg's press, around 1450, made books cheap and spread ideas fast. | Suddenly, books for everybody! | printer "press" > books ^ "books"
+j: Why was Leonardo always calm? He had a good perspective.
+r: Italy, art, printing, new ideas.
+q: Renaissance means | Rebirth | Revolution | Kingdom | It is a French word.
+q: Who painted the Mona Lisa? | Leonardo da Vinci | Picasso | Van Gogh | It hangs in the Louvre in Paris.
+
+# The French and American revolutions | History | french revolution, american revolution, declaration of independence, napoleon
+h: "Why should a king decide?" Two countries asked, and the world changed. | No more king!
+- America | Thirteen colonies refused taxes without a vote and declared independence from Britain on 4 July 1776. | They threw tea in the sea! | coffee "tea" > ripple "splash" > flag ^ "1776"
+- France | Hungry people and an unfair system led to revolution in 1789. The Bastille prison was stormed on 14 July. | People had no bread. They were very angry. | bread ~ "no bread" > prison "Bastille 1789"
+- Ideas | Liberty, equality and rights for citizens spread around the world. | Everyone is equal! | scale ^ "liberty, equality"
+- After | France went through the Terror, then Napoleon took power. | Then a small man with a big hat took over. | crown "Napoleon"
+j: Why did the king lose his head? He never listened to his body of people.
+r: America 1776, France 1789.
+q: The French Revolution began in | 1789 | 1776 | 1914 | 1776 is the American one.
+q: The motto of France is Liberty, Equality and | Fraternity | Money | Victory | Fraternity means brotherhood.
+
+# Government and democracy | Civics | democracy, government, types of government, constitution, voting, branches of government, rule of law, human rights
+h: Government is how millions of people make decisions without shouting. | Who makes the rules?
+- Types | In a democracy people vote. In a monarchy a king or queen inherits power. In a dictatorship one person takes it. | Everybody chooses, or one person bosses. | users ^ "democracy" + crown "monarchy" + user ! "dictator"
+- Three branches | Parliament makes laws, the government carries them out, courts judge them. | One writes rules, one does them, one checks. | writing "make" + building "do" + gavel "judge"
+- Constitution | The highest rules of a country. Even leaders must obey them. | The rule book for everyone, even the boss. | book "constitution"
+- Rights and duties | The 1948 Universal Declaration lists rights such as life, freedom and education. We also have duties, like obeying laws. | You have the right to go to school! | school ^ "right to learn"
+j: Why did the vote cross the road? To get to the other side of the ballot.
+r: Make, carry out, judge.
+q: Which branch makes laws? | Legislature (parliament) | Courts | Police | The executive carries them out.
+q: Power comes from the people in a | Democracy | Dictatorship | Absolute monarchy | Demos means people.
+
+# Supply and demand | Economics | economics, supply and demand, inflation, what is inflation, market, scarcity, gdp
+h: Why is an umbrella dearer when it rains? That is economics. | Why do things cost money?
+- Scarcity | We want more than there is, so we must choose. What you give up is the opportunity cost. | One coin. Sweets or a toy? Choose! | coin > candy "this" + balloon "or this"
+- Demand and supply | When price goes up, people buy less and sellers offer more. They meet at the market price. | Too expensive? Nobody buys. Cheap? Everybody runs! | tag "high price" > user ~ "fewer buyers"
+- Inflation | When prices rise in general, each coin buys less. | Last year one coin bought two sweets. Now only one. | coin "1 coin" > candy "less than before"
+- GDP | The value of everything a country makes in a year. | How much does the whole country make? | building-factory + tractor > chart-bar "GDP"
+j: Economists have correctly predicted nine of the last five recessions.
+r: Price up: buyers down, sellers up.
+q: If many people want something rare, its price usually | Rises | Falls | Stays at zero | More demand than supply.
+q: Inflation means | Prices rise in general | Prices never change | Money grows on trees | Money buys less.
+
+# Money and saving | Life skills | saving money, budgeting, how to save money, bank, loan, credit, personal finance
+h: Rich or not, everyone needs the same trick: spend less than you get. | Feed the piggy bank!
+- Budget | Write down what comes in and what goes out. A common start is 50% needs, 30% wants, 20% saving. | Some to use, some to keep. | wallet "50 / 30 / 20"
+- Need or want | Food is a need. The newest phone is a want. | Do you need it, or just want it? | bread ^ "need" + device-gamepad "want"
+- Interest | Savings grow because interest earns more interest. Debt grows the same way. | Money makes baby money. | pig-money > coins ^ "grows"
+- Beware | If somebody promises fast, sure money, it is almost always a scam. | Too good to be true? Say no! | alert-triangle ! "scam"
+j: I'm great at saving money. I save it for later that day.
+r: Save first, then spend.
+q: Which one is a need? | Clean water | Video game | Designer shoes | Needs keep you alive and well.
+q: "Guaranteed to double in a week!" is | Probably a scam | A good bank | Normal | Nobody can promise that.
+
+# Starting a business | Business | business studies, entrepreneur, profit and revenue, marketing, business plan
+h: Every giant company started as somebody's small idea. | Make a lemonade stand!
+- Solve a problem | Find something people need and will pay for. | People are thirsty. Sell lemonade! | sun "hot day" > lemon ^ "lemonade"
+- Profit | Profit = money in − costs. | Money you get, take away money you spent. | =profit = revenue − costs
+- The four Ps | Product, price, place, promotion. | What, how much, where, and tell everyone! | box "product" + tag "price" + map-pin "place" + speakerphone "promotion"
+- Listen | Talk to customers, test small, improve. | Ask: do you like it? | message "feedback" > tool ^ "improve"
+j: I started a bakery because I kneaded the dough.
+r: Revenue − costs = profit.
+q: Revenue 500, costs 320. Profit is | 180 | 820 | 320 | 500 − 320.
+q: Which is not one of the four Ps? | Politics | Price | Place | Product, price, place, promotion.
+
+# How computers work | Computing | computer, cpu, ram, hardware and software, binary, how does a computer work, bits and bytes
+h: A computer only knows on and off. It is just very, very fast. | Beep boop!
+- The brain | The processor (CPU) follows simple instructions, billions every second. | The CPU thinks super fast. | cpu ^ "CPU"
+- Memory | RAM is a desk: fast, but cleared when you switch off. Storage is a cupboard: it keeps things. | Desk for now, cupboard for later. | desk "RAM" + archive "storage"
+- Binary | Everything is stored as 0s and 1s. Eight bits make a byte. | Light on: 1. Light off: 0. | bulb "1" + bulb-off "0"
+- Hardware, software | Hardware is what you can touch. Software is the instructions. | You can kick hardware. You can only shout at software. | device-laptop "hardware" + code "software"
+j: There are 10 kinds of people: those who understand binary and those who don't.
+r: CPU thinks, RAM remembers now, storage remembers later.
+q: Which loses its contents when power goes off? | RAM | Hard disk | USB stick | It is working memory.
+q: 101 in binary is | 5 | 101 | 3 | 4 + 0 + 1.
+
+# Coding | Computing | programming, coding, python, algorithm, loops, variables in programming, if statement, learn to code
+h: Coding is writing a recipe for something that takes every word literally. | Tell the robot what to do!
+- Algorithm | Clear steps in the right order. | First socks, then shoes! | shoe "1. sock 2. shoe"
+- Variables | A named box that holds a value. | A box with a name on it. | box "score = 10"
+- If | Choose what to do depending on a condition. | If it rains, take an umbrella. | cloud-rain "if rain" > umbrella "umbrella"
+- Loops | Repeat without writing it again. | Do it ten times! | =for i in range(10): jump()
+- Bugs | Every coder makes mistakes. Read the error, change one thing, test. | Oops! Find the bug. | bug ! "bug" > search ^ "found it"
+j: Why do programmers prefer dark mode? Light attracts bugs.
+r: Steps, boxes, choices, repeats.
+q: Which repeats code? | A loop | A variable | A comment | for and while are loops.
+q: An algorithm is | A step-by-step plan | A type of computer | A bug | Like a recipe.
+
+# The internet and AI | Computing | internet, how does the internet work, artificial intelligence, what is ai, machine learning, wifi, online safety
+h: The internet is mostly cables under the sea, and AI is mostly clever guessing. | Computers talking to computers!
+- Internet | Your message is cut into small packets that find their own way and are put back together. | Your letter is torn into bits and glued back there! | device-mobile > packages "packets" > world > device-laptop
+- Web | The web is pages on top of the internet. A browser asks, a server answers. | You ask for a page. Page comes! | search "ask" > server ^ "answer"
+- AI | AI learns patterns from many examples and predicts what fits. It can be wrong, so check important things. | It looks at a million cats, then it knows cat! | photo "many cats" > robot ^ "cat!"
+- Stay safe | Never share passwords or your address. Tell an adult if something feels wrong. | Secret password! Tell mum or dad if somebody is strange. | lock ^ "secret" + shield "safe"
+j: Why did the computer go to the doctor? It had a virus.
+r: Packets travel, servers answer, AI predicts.
+q: AI answers are | Sometimes wrong, so check them | Always right | Written by magic | It predicts, it does not know.
+q: What should you never share online? | Your password | Your favourite colour | A joke | Not even with friends.
+
+# Parts of speech | English | nouns verbs adjectives, grammar, parts of speech, noun, verb, adjective, adverb, pronoun
+h: Every word in a sentence has a job. | Words have jobs!
+- Noun | A person, place, thing or idea: girl, Paris, book, love. | A noun is a name. Cat! Ball! Mum! | cat "cat" + ball-football "ball" + home "home"
+- Verb | An action or state: run, think, is. | A verb is doing. Run! Jump! | run ^ "run" + yoga "stretch"
+- Adjective and adverb | An adjective describes a noun (a red car). An adverb describes a verb (runs quickly). | What kind of car? Red car! How does it go? Fast! | car:red "red car" + rocket "goes quickly"
+- Small helpers | Pronouns (he, it), prepositions (in, under), conjunctions (and, but), interjections (wow!). | In the box. Under the box. Wow! | cat "in" > box
+j: I would tell you a joke about grammar, but it's a bit tense.
+r: Noun = name, verb = do, adjective = what kind, adverb = how.
+q: In "The happy dog barked loudly", the verb is | barked | happy | loudly | It is the action.
+q: "Quickly" is an | Adverb | Adjective | Noun | It tells how.
+
+# Tenses | English | tenses, past present future, present perfect, english tenses, verb tenses
+h: Tenses are a time machine made of small words. | Yesterday, now, tomorrow!
+- Three times | Past: I walked. Present: I walk. Future: I will walk. | Yesterday I ate. Now I eat. Tomorrow I will eat! | clock "ate" > clock "eat" > clock "will eat"
+- Going on | Use be + -ing for something in progress: I am walking. | Right now, I am jumping! | run ^ "am running"
+- Finished | Use have + past participle when the past matters now: I have eaten, so I'm not hungry. | I have eaten. My tummy is full! | burger > blob:#e9a6a1 ^ "have eaten"
+- Odd ones | Many common verbs change: go, went, gone. see, saw, seen. | Not "goed". Went! | =go → went → gone
+j: The past, the present and the future walked into a bar. It was tense.
+r: Did = past, do = present, will = future.
+q: "She has finished" is | Present perfect | Simple past | Future | has + past participle.
+q: The past of "buy" is | bought | buyed | buys | It is irregular.
+
+# Writing an essay | English | how to write an essay, essay structure, paragraph, creative writing, thesis statement
+h: An essay is a burger: bun, filling, bun. | Write like a burger!
+- Introduction | Hook the reader and say your main point in one sentence. | Top bun: say hello and what it is about. | burger ^ "intro: top bun"
+- Body | One idea per paragraph: Point, Evidence, Explanation, Link back. | Yummy filling: one idea at a time. | meat "point" + cheese "evidence" + salad "explain"
+- Conclusion | Answer the question again in new words. No new ideas. | Bottom bun: say bye and your main idea. | bread "ending"
+- Check | Read it aloud. Your ears find mistakes your eyes miss. | Read it out loud! | speakerphone > ear ^ "sounds right?"
+j: My essay was like a rollercoaster: ups, downs, and I felt sick at the end.
+r: Intro, PEEL, conclusion, check.
+q: How many main ideas per paragraph? | One | Five | None | New idea, new paragraph.
+q: A conclusion should | Sum up your answer | Add a new topic | Say sorry | No new ideas there.
+
+# Poetry and figures of speech | Literature | poetry, metaphor, simile, figures of speech, literary devices, personification, rhyme, alliteration, haiku
+h: Poems paint pictures with words. | Words can sing!
+- Simile and metaphor | A simile compares with "like" or "as": brave as a lion. A metaphor says it is: he is a lion. | "Fast like a rocket!" | user > cat ^ "brave as a lion"
+- Personification | Gives human actions to things: the wind whispered. | The sun is smiling at you! | sun ^ "smiling sun"
+- Sound | Rhyme repeats endings, alliteration repeats beginnings: silly snakes slide. | Cat, hat, bat! They rhyme. | cat + hanger "cat, hat"
+- Haiku | A Japanese form often written with 5, 7 and 5 syllables. | Three tiny lines. | =5 – 7 – 5
+j: Roses are red, violets are blue, some poems rhyme, and some don't.
+r: Simile has "like" or "as". Metaphor just says it is.
+q: "Her smile was sunshine" is a | Metaphor | Simile | Haiku | There is no like or as.
+q: "The leaves danced" is | Personification | Rhyme | Simile | Leaves can't really dance.
+
+# Shakespeare | Literature | shakespeare, romeo and juliet, hamlet, macbeth
+h: He gave English hundreds of words, and some very dramatic teenagers. | A man who wrote great plays!
+- Who | William Shakespeare (1564 to 1616) from Stratford in England wrote about 37 to 39 plays and 154 sonnets. | He wrote stories for people to act. | feather "writer" > theater ^ "plays"
+- Kinds of plays | Tragedies end badly (Hamlet, Macbeth), comedies end happily, histories are about kings. | Sad ones and funny ones. | mood-sad "tragedy" + mood-happy "comedy" + crown "history"
+- Romeo and Juliet | Two young people from enemy families fall in love, and it ends in tragedy. | They love each other. Their families fight. Oh no! | user ^ + hearts + user ^ "love" > swords ! "families"
+j: Which play did Shakespeare write in the kitchen? Much Ado About Muffins.
+r: Tragedy, comedy, history.
+q: Which one is a tragedy? | Macbeth | A Midsummer Night's Dream | Twelfth Night | It ends with many deaths.
+q: Romeo's family name is | Montague | Capulet | Hamlet | Juliet is a Capulet.
+
+# How to learn a language | Languages | learn a language, language learning, how to learn english, spanish, french, learn spanish
+h: Everybody who speaks a language once knew zero words of it. | Hello! Hola! Salaam!
+- Common words first | About 1,000 common words cover most everyday talk. | Learn hello, water, please and thank you first. | message "1,000 words" > user ^ "chat"
+- Every day | Ten minutes daily beats two hours on Sunday. | A little bit every day. | calendar ^ "10 minutes a day"
+- Speak early | Mistakes are how it works. Talk from day one. | Say it wrong. That is okay! | speakerphone ! "oops" > speakerphone ^ "better"
+- Hear it | Songs, cartoons and slow news train your ear. | Sing songs! | music ^ "listen"
+j: A cat told the mouse "Woof!" and it ran. "See?" said the cat. "It pays to know a second language."
+r: Little, daily, out loud.
+q: What works best? | 10 minutes every day | 5 hours once a month | Only reading rules | Memory likes repetition.
+q: When should you start speaking? | From the first day | After 5 years | Never | Mistakes help you learn.
+
+# Hello around the world | Languages | greetings in different languages, how to say hello, basic urdu, basic arabic, basic hindi, basic chinese, basic french phrases
+h: One smile and one word can open any door. | Say hello to the world!
+- Europe | Spanish: hola, gracias. French: bonjour, merci. German: hallo, danke. Italian: ciao, grazie. | Hola! Bonjour! Ciao! | user ^ "hola" + user ^ "bonjour"
+- Asia | Urdu: assalam-o-alaikum, shukriya. Hindi: namaste, dhanyavaad. Chinese: nǐ hǎo, xièxie. Japanese: konnichiwa, arigatō. | Namaste! Ni hao! | user ^ "salaam" + user ^ "ni hao"
+- Africa and more | Swahili: jambo, asante. Arabic: marhaban, shukran. Turkish: merhaba. Portuguese: olá, obrigado. | Jambo! Merhaba! | user ^ "jambo" + user ^ "merhaba"
+j: How does a cat greet a Frenchman? "Miaou, monsieur."
+r: Learn "hello" and "thank you" first.
+q: "Shukriya" means | Thank you | Goodbye | Water | In Urdu.
+q: "Bonjour" is | French | Swahili | Japanese | It means good day.
+
+# World religions | Religion | religions of the world, world religions, islam, christianity, hinduism, buddhism, judaism, sikhism, religion
+h: More than eight in ten people on Earth follow a religion. Here are the largest, side by side. | People believe different things. Be kind to all.
+- Christianity and Islam | Christians follow the teachings of Jesus and read the Bible. Muslims believe in one God, follow the Prophet Muhammad and read the Quran. | Some pray in a church, some in a mosque. | building-church "church" + mosque "mosque"
+- Hinduism and Buddhism | Hinduism, one of the oldest, teaches dharma and karma. Buddhism follows the Buddha's path to end suffering. | Some pray in a temple. Some sit very quietly. | om "Hinduism" + yoga "Buddhism"
+- Judaism and Sikhism | Jews follow the Torah and a covenant with one God. Sikhs follow ten Gurus and share free meals with everyone. | Some light candles. Some give free food to all! | menorah "Judaism" + soup "Sikhism"
+- In common | Nearly all teach kindness: treat others as you want to be treated. | Be nice! Everybody agrees. | heart ^ "kindness"
+r: Different paths, shared kindness.
+q: The holy book of Islam is the | Quran | Bible | Torah | Muslims believe it was revealed to the Prophet Muhammad.
+q: Which idea is found in nearly all religions? | Treat others kindly | Eat only fish | Never sing | Often called the golden rule.
+
+# Philosophy | Philosophy | philosophy, ethics, socrates, plato, what is philosophy, logic, right and wrong
+h: Philosophy is asking "but why?" and not stopping. | Why? Why? Why?
+- Big questions | What is real? What can we know? What is right? | How do I know I am not dreaming? | question-mark "why?" > brain ^ "think"
+- Socrates | He taught by asking questions until people noticed they didn't really know. | He asked and asked and asked. | message "why?" + message "are you sure?"
+- Ethics | Look at the results (utilitarianism), at duties (Kant), or at good character (Aristotle). | Is it kind? Is it fair? | scale ^ "right and wrong"
+- Good arguments | A conclusion must follow from the reasons. Attack ideas, not people. | Say why. Don't be mean. | =reason + reason → conclusion
+j: Descartes sits in a café. "More coffee?" "I think not," he says, and disappears.
+r: Ask, give reasons, listen.
+q: "I think, therefore I am" was said by | Descartes | Socrates | Confucius | René Descartes, 1637.
+q: Ethics is about | Right and wrong | Plants | Speed | How should we act?
+
+# Memory and learning | Psychology | psychology, how memory works, how to study, study tips, how to remember, learning styles, exam tips
+h: Rereading feels good and works badly. Testing yourself feels bad and works well. | Train your brain!
+- Test yourself | Close the book and try to remember. That effort builds memory. | Close your eyes. What did you learn? | book "read" > eye-closed "recall" > brain ^ "stronger"
+- Space it | Study a bit today, tomorrow, next week. You forget less each time. | Today, tomorrow, next week. | calendar "day 1" > calendar "day 2" > calendar "day 7"
+- Teach it | Explain it to a friend, a toy or a wall. Stuck? That is what to review. | Teach your teddy bear! | chalkboard-teacher ^ > horse-toy "teach"
+- Sleep | The brain files memories while you sleep. | Sleep makes you smart! | bed ^ "sleep" > brain "saved"
+j: I have a photographic memory, but it always comes out blurry.
+r: Test, space, teach, sleep.
+q: The best way to remember is | Testing yourself | Reading it again and again | Highlighting everything | Pulling it out of memory makes it stronger.
+q: Before an exam you should | Sleep | Stay up all night | Skip water | Sleep stores what you learned.
+
+# Emotions and mental health | Psychology | emotions, stress, anxiety, mental health, how to calm down, feelings, bullying
+h: Feelings are messengers. You don't have to obey them, but you should listen. | Happy, sad, angry: all okay!
+- Name it | Putting a feeling into words makes it weaker. | Say it: "I am angry!" | mood-angry ! "name it" > mood-smile "calmer"
+- Breathe | In for 4, hold for 4, out for 6. Do it five times. | Smell the flower. Blow the candle. | flower "in" > candle "out"
+- Talk | Tell a friend, parent or teacher. Asking for help is strong. | Tell somebody you trust. | message > friends ^ "not alone"
+- Look after yourself | Sleep, move, eat well, go outside. If sadness stays for two weeks, or you think of hurting yourself, tell an adult or doctor today. | Run, sleep, eat, hug! | run "move" + bed "sleep" + heart ^ "hug"
+r: Name it, breathe, talk.
+q: A good first step when you are upset is | Breathe slowly | Break something | Hide forever | Slow breaths calm the body.
+q: If you are being bullied, | Tell someone you trust | Keep it secret | Bully someone else | It is never your fault.
+
+# Healthy eating | Health | nutrition, balanced diet, vitamins, healthy food, protein carbohydrates fats, food groups
+h: Food is fuel, building blocks and medicine on one plate. | Eat a rainbow!
+- Half a plate | Vegetables and fruit give vitamins, minerals and fibre. | Red, orange, green: yum! | carrot ^ + apple ^ + salad ^ "half the plate"
+- Quarter and quarter | Whole grains give energy. Beans, eggs, fish or meat give protein to build muscles. | Bread for running, eggs for growing. | bread "energy" + egg "protein"
+- A little fat | Nuts, seeds and oils are good fats. Limit fried food and sugar. | Sweets? Just a little. | nut "good" + candy ! "sometimes"
+- Water | Drink water, not fizzy drinks. | Water is the best drink! | glass-full ^ "water"
+j: I'm on a seafood diet. I see food and I eat it.
+r: Half veg, quarter grains, quarter protein.
+q: Which gives the most protein? | Beans | Lettuce | Sugar | Eggs, fish and meat do too.
+q: Half your plate should be | Vegetables and fruit | Meat | Sweets | They give vitamins and fibre.
+
+# First aid | Health | first aid, how to treat a burn, nosebleed, cpr, cuts, choking, emergency
+h: The first five minutes matter most. Stay calm and call for help. | Help! What do we do?
+- Call | In danger, call your emergency number (112 works in many countries, 911 in North America, 999 in the UK, 1122 in much of Pakistan). | Big trouble? Call for help! | phone ! "call"
+- Burns | Cool under running water for 20 minutes. No ice, no butter. | Cold water, long time. | flame ! > droplets "20 minutes"
+- Bleeding | Press firmly with a clean cloth. Nosebleed: lean forward and pinch. | Press it with a clean cloth. | bandage ^ "press"
+- Not breathing | Call for help, then push hard and fast in the middle of the chest, about 100 to 120 times a minute. | Get a grown-up, quick! | heartbeat "push 100–120 / min"
+r: Safe? Call. Then help.
+q: For a burn, use | Cool running water | Ice | Butter | For 20 minutes.
+q: With a nosebleed, lean | Forward | Backward | Sideways | So you don't swallow blood.
+
+# Exercise and sport | Physical education | exercise, fitness, physical education, warm up, muscles training, why exercise
+h: Your body is the only machine that gets stronger the more you use it. | Move your body!
+- Why | Stronger heart, better mood, better sleep, better thinking. | Running makes your heart strong and happy! | run ^ > heart ^ "strong"
+- How much | Children need about 60 minutes a day. Adults need at least 150 minutes a week. | Play for one hour every day. | clock "60 minutes" 
+- Warm up | Start slowly for 5 minutes, then stretch after. | Wake up your muscles first. | stretching "warm up" > run "go" > yoga "stretch"
+- Team | Sport teaches fairness, effort and losing well. | Win or lose, shake hands! | ball-football + friends ^ "team"
+j: I do sit-ups every morning. Well, one. When I get out of bed.
+r: Warm up, move, stretch, rest.
+q: How much should children move each day? | About 60 minutes | 5 minutes | 10 hours | It can be in small pieces.
+q: Why warm up? | Fewer injuries | To get tired | To look good | Warm muscles stretch better.
+
+# Colours and art | Art | art, colour wheel, primary colours, drawing basics, how to draw, perspective drawing, famous artists
+h: Three paints can make almost every colour. | Mix, mix, mix!
+- Primary | In paint, red, yellow and blue mix into orange, green and purple. | Blue and yellow make... green! | circle:#4a90d9 "blue" + circle:#f2cc60 "yellow" > circle:#7bb662 ^ "green"
+- Warm and cool | Reds feel warm and near. Blues feel cool and far. Opposite colours make each other pop. | Red is hot. Blue is cold. | flame "warm" + snowflake "cool"
+- Draw anything | Start with simple shapes, then add detail, then shadow. | Circle, circle, two ears. A cat! | circle > cat ^ "shapes first"
+- Perspective | Far things look smaller, and lines meet at a point on the horizon. | Far away is tiny! | road "lines meet" > building
+j: Why was the painting arrested? It was framed.
+r: Shapes, then details, then shadows.
+q: Blue + yellow paint = | Green | Purple | Orange | Two primaries make a secondary.
+q: Things far away look | Smaller | Bigger | Louder | That is perspective.
+
+# Music | Music | music theory, notes, rhythm, how to read music, scales, instruments, beat
+h: Seven letters and a beat can make every song you love. | La la la!
+- Notes | A B C D E F G, then again from A. Do re mi fa so la ti. | Do re mi! | music ^ "A B C D E F G"
+- Beat and rhythm | The beat is the steady pulse. Rhythm is the pattern on top. | Clap, clap, clap! | metronome "beat" > music "rhythm"
+- Lengths | Whole note 4 beats, half note 2, quarter note 1, eighth note ½. | Long note, short note. | =4 – 2 – 1 – ½
+- Major and minor | Major sounds bright, minor sounds sad or serious. | Happy song, sad song. | mood-happy "major" + mood-sad "minor"
+j: Why couldn't the musician open the door? He had the wrong key.
+r: Pitch = high or low, rhythm = long or short.
+q: How many beats is a half note in 4/4? | 2 | 4 | 1 | A whole note has 4.
+q: Which often sounds sad? | Minor | Major | Loud | It is one lower third note.
+
+# The environment and recycling | Environment | recycling, pollution, plastic pollution, reduce reuse recycle, waste, renewable energy, deforestation, biodiversity
+h: There is no "away". When you throw something away, it goes somewhere. | Look after our home!
+- Three Rs | Reduce first, then reuse, then recycle. | Use less. Use again. Make new! | recycle ^ "reduce, reuse, recycle"
+- Plastic | A plastic bottle can take hundreds of years to break up. | The turtle thinks a bag is food. | bottle > fish ~ "sea"
+- Clean energy | Sun, wind and water never run out. Coal, oil and gas do. | Sun power! Wind power! | solar-panel ^ "sun" + windmill ^ "wind"
+- Many kinds of life | Forests hold most land species. Cutting them makes many disappear. | Save the trees, save the animals. | trees ^ > deer ^ + butterfly ^
+j: What did the recycling bin say? "I've bin thinking about the future."
+r: Reduce, reuse, recycle, in that order.
+q: Which R comes first? | Reduce | Recycle | Repeat | Not making waste is best.
+q: Which is renewable? | Wind | Coal | Oil | It never runs out.
+
+# Farming and food | Agriculture | agriculture, farming, crops, soil fertility, irrigation, crop rotation, how wheat grows
+h: Three times a day, you need a farmer. | Who grew your bread?
+- Good soil | Plants need nitrogen, phosphorus and potassium. Compost and manure feed the soil. | Soil is dinner for plants. | seedling ^ "N, P, K"
+- Water | Drip irrigation gives water to the roots and wastes the least. | Little drops to thirsty roots. | droplets > plant ^ "drip"
+- Rotate | Change crops each season. Beans and peas put nitrogen back. | This year beans, next year wheat. | plant "beans" > wheat "wheat"
+- Field to plate | Sow, water, weed, harvest, store, sell. | Seed, wheat, flour, bread! | seedling > wheat > bread ^ "bread"
+j: Why did the scarecrow win a prize? He was outstanding in his field.
+r: Feed the soil, and the soil feeds you.
+q: Which crop puts nitrogen back? | Beans | Wheat | Cotton | Bacteria in their roots do it.
+q: Which irrigation wastes the least water? | Drip | Flooding | Sprinkling at noon | It goes straight to the roots.
+
+# Cooking | Home economics | cooking basics, how to cook, kitchen safety, food safety, baking science
+h: Cooking is chemistry you can eat. | Yum! Let's cook!
+- Clean and safe | Wash hands, keep raw meat apart, cook chicken to 74 °C. | Wash your hands first! | droplets "wash" + chef-hat ^
+- Heat | Boiling is 100 °C. Frying is hotter, so food browns and gets tasty. | Hot pan makes it brown and yummy. | flame > meat ^ "brown = flavour"
+- Baking | Yeast or baking powder makes gas bubbles, and bread rises. | Tiny bubbles make cake fluffy. | bubble "gas" > cake ^ "rises"
+- Balance | Salt, sour, sweet, bitter and umami: taste and adjust. | Taste it! More salt? | salt + lemon + candy "taste"
+j: I'm reading a cookbook. It has a lot of thyme on its hands.
+r: Clean, separate, cook, chill.
+q: What makes bread rise? | Gas from yeast | Salt | Cold water | The gas is carbon dioxide.
+q: Raw chicken should be | Kept apart from other food | Washed in the sink | Eaten rare | Washing spreads germs.
+
+# Simple machines | Engineering | simple machines, lever, pulley, inclined plane, wheel and axle, engineering, how bridges work
+h: "Give me a lever long enough and I will move the world," said Archimedes. | Make heavy things easy!
+- Lever | A long arm turns a small push into a big lift. | A seesaw lifts your heavy friend! | scale "seesaw"
+- Ramp | A slope needs less force but a longer way. | Push it up the ramp. Easy! | stairs "ramp" > box ^
+- Pulley | Pull down to lift up. More wheels, less force. | Pull the rope and up it goes. | crane ^ "pulley"
+- Wheel and gears | Wheels cut friction. Gears swap speed for strength. | Round things roll! | wheel "wheel" + settings "gears"
+j: I used to be addicted to levers, but I'm slowly leaning away.
+r: Less force always means more distance.
+q: A seesaw is a | Lever | Pulley | Screw | It turns on a pivot.
+q: A ramp makes lifting | Easier but longer | Shorter and easier | Impossible | You never get work for free.
+
+# Law and rights | Law | law, what is law, legal rights, crime, court, judge, children's rights
+h: Laws are promises a whole country makes to each other. | Rules keep us safe!
+- Why laws | They protect people, settle arguments and set fair rules. | No rules? Everybody bumps! | traffic-lights ^ "order"
+- Two kinds | Criminal law is about harm to society, like theft. Civil law is about disputes, like contracts. | Stealing is a crime. | gavel "criminal" + writing-sign "civil"
+- Fair trial | You are innocent until proven guilty and have the right to be heard. | Listen to both sides first. | scale ^ "both sides"
+- Children | The UN Convention gives children the right to safety, school, health and play. | You have the right to play! | school ^ + ball-football ^ "rights"
+j: Why did the lawyer bring a ladder? To take it to a higher court.
+r: Innocent until proven guilty.
+q: Theft is handled by | Criminal law | Civil law | No law | It harms society.
+q: You are innocent until | Proven guilty | Accused | Arrested | The court must prove it.
+
+# News and thinking critically | Media studies | fake news, critical thinking, media literacy, bias, how to check facts, propaganda
+h: The faster a post makes you angry, the slower you should share it. | Is it true?
+- Who says it | Check the source and the date. | Who told you? | news "source?" > search "check"
+- Is there proof | Look for evidence and for two other reliable places that agree. | Two friends saw it too? | checks ^ "2 more sources"
+- What do they want | Is it news, opinion or an advert? | Do they want to sell you something? | tag "advert?" + message "opinion?"
+- Pictures lie too | Images can be edited, old, or made by AI. | A photo can trick you! | photo ! "edited?"
+j: I read on the internet that 90% of quotes online are fake. (Abraham Lincoln)
+r: Stop, check, compare, then share.
+q: Before sharing you should | Check the source | Share faster | Add emojis | Being first is less important than being right.
+q: "Buy now, doctors hate this!" is | An advert | A science paper | News | It wants your money.
+
+# Sociology and culture | Sociology | society, culture, sociology, family types, anthropology, traditions, gender roles, social norms
+h: You learned thousands of rules that nobody ever told you. | How people live together!
+- Culture | Shared language, food, beliefs, clothes and customs. | Food, songs, clothes, stories! | soup + music + shirt "culture"
+- Norms | Unwritten rules, like queueing. They differ between places. | Shoes off in this house! | shoe "shoes off?" > home
+- Socialisation | We learn how to behave from family, school, friends and media. | You copy mum, dad and friends. | home-heart > school > user ^
+- Change | Societies change through ideas, technology and people who speak up. | Grandma had no phone! | phone "then" > device-mobile "now"
+j: Why did the sociologist bring a chair? To study the social standing.
+r: Culture is learned, not born.
+q: Culture is | Learned | In your blood | The same everywhere | Babies learn it from others.
+q: An unwritten rule is a | Norm | Law | Fact | Like saying thank you.
+
+# Inventions | History | famous inventions, inventors, light bulb, telephone, airplane, wright brothers, wheel invention
+h: Most inventions took many people and a lot of failure. | Who made it?
+- The wheel | Used in Mesopotamia before 3500 BCE, first for pots, then carts. | Round is good! | wheel ^ "wheel"
+- Light and voice | Edison's team made a practical bulb in 1879. Bell patented the telephone in 1876. | Let there be light! Hello? | bulb ^ "1879" + phone "1876"
+- Flight | The Wright brothers flew for 12 seconds in 1903. | They flew like birds. For 12 seconds! | feather > plane ^ "1903"
+- The web | Tim Berners-Lee invented the World Wide Web in 1989. | He made websites! | world-www "1989"
+j: What did the light bulb say to its inventor? "You light up my life."
+r: Try, fail, fix, repeat.
+q: Who flew the first powered plane? | The Wright brothers | Edison | Newton | 1903, Kitty Hawk.
+q: The World Wide Web was invented by | Tim Berners-Lee | Bill Gates | Bell | In 1989.
+
+# Space travel | Astronomy | moon landing, astronauts, space travel, neil armstrong, rocket, space station, nasa
+h: From the first flight to the Moon took only 66 years. | 3, 2, 1, blast off!
+- Rockets | Gas shoots down, so the rocket goes up. It needs about 11.2 km/s to leave Earth for good. | Fire goes down, rocket goes up! | flame > rocket ^ "up!"
+- First steps | Yuri Gagarin was the first person in space in 1961. Neil Armstrong walked on the Moon on 20 July 1969. | One small step on the Moon! | helmet ^ "1961" > moon ^ "1969"
+- Living there | On the space station astronauts circle Earth about 16 times a day and must exercise about 2 hours. | They float and see 16 sunrises a day! | satellite "16 times a day"
+j: Why did the astronaut break up? He needed space.
+r: 1961 first human in space, 1969 first on the Moon.
+q: Who first walked on the Moon? | Neil Armstrong | Yuri Gagarin | Elon Musk | Gagarin was first in space.
+q: Rockets work because of | Newton's third law | Magnets | Wind | Gas down, rocket up.
+
+# Dinosaurs | Biology | dinosaurs, t rex, extinction, fossils, how did dinosaurs die
+h: They ruled for about 165 million years. We have had about 0.3 million. | ROAR!
+- When | They lived from about 230 to 66 million years ago. | Long, long, long before grandpa. | dragon ^ "230 million years ago"
+- Kinds | Some were chicken-sized, some longer than two buses. Many had feathers. | Big ones ate leaves. Some had big teeth! | dragon "meat" + trees "plants"
+- The end | An asteroid about 10 km wide hit Mexico. Dust blocked the Sun and plants died. | A giant rock fell. Boom. Dark. Cold. | meteor ! > cloud "dust" > dragon ~ "goodbye"
+- Still here | Birds are living dinosaurs. | A chicken is a tiny dinosaur! | dragon > feather ^ "birds"
+j: What do you call a dinosaur with a big vocabulary? A thesaurus.
+r: Asteroid, 66 million years ago. Birds survived.
+q: Dinosaurs died out about | 66 million years ago | 6,000 years ago | 2 billion years ago | After an asteroid hit.
+q: Which living animals are dinosaurs? | Birds | Lizards | Sharks | They come from small feathered dinosaurs.
+
+# Alcohol and the body | Health | why does alcohol make you drunk, alcohol, ethanol metabolism, drunk, liver
+h: Your liver treats alcohol as a poison, and it can only work so fast. | Yucky drink! The body says no.
+- Into the blood | Alcohol passes through the stomach and small intestine into the blood within minutes. | Human drink. Drink go tummy. Tummy put it in blood. | person "drink" > blob:#e9a6a1 ~ "tummy" > droplet:red "blood"
+- The brain slows | It slows messages in the brain, so balance, speech and judgement go wrong. | Brain gets wobbly. Human walks funny. | brain ! "brain wobbly" 
+- The liver works | The liver turns ethanol into poisonous acetaldehyde, then into harmless acetate. | Liver sees it and yells: poison! Liver cleans. | blob:#d9675b ! "liver" *AH! POISON!* > =bad → WORSE → okay
+- Too much | It handles about one drink an hour. More stays in the blood and harms you. Children should have none. | Liver is slow. None for kids! | clock "1 per hour" + ban "kids: none"
+j: Why did the liver file a complaint? It was tired of cleaning up everyone else's mess.
+r: Ethanol → acetaldehyde → acetate. The liver is slow.
+q: Which organ breaks down alcohol? | Liver | Lung | Heart | About one drink an hour.
+q: What sobers you up? | Only time | Coffee | A cold shower | The liver sets the speed.
+
+# Pressure and floating | Physics | density, why do things float, buoyancy, archimedes principle, pressure, floating and sinking
+h: A steel ship floats and a steel nail sinks. Same metal, different shape. | Float or sink?
+- Density | Density = mass ÷ volume. Less dense than water: it floats. | Light for its size? Float! | ship ^ "floats" + anchor ! "sinks"
+- Upthrust | Water pushes up with a force equal to the weight of the water moved aside. | Water pushes you up. | ripple > arrow-up "push" > ship ^
+- The ship trick | A ship is hollow and full of air, so its average density is low. | The ship is full of air, like a balloon. | ship "steel + air" 
+j: Why did the boat feel confident? It had good buoy-ancy.
+r: Less dense floats, more dense sinks.
+q: Ice floats because it is | Less dense than water | Colder | Whiter | Water expands when it freezes.
+q: The upward push is called | Upthrust | Friction | Tension | Archimedes explained it.
+
+# Nuclear energy and radioactivity | Physics | nuclear energy, radioactivity, fission, fusion, half life, einstein, relativity, e=mc2
+h: One gram of matter holds as much energy as about 20,000 tonnes of TNT. | Tiny atom, big power!
+- Fission | A heavy nucleus such as uranium splits and releases energy. Power stations use it. | Break a big ball: BOOM, energy! | atom > starburst "split" > bolt "energy"
+- Fusion | Light nuclei join, as in the Sun. | Two small balls hug and shine. | circle + circle > sun ^ "join"
+- Half-life | The time for half of the radioactive atoms to decay. | Half go away. Then half again. | =100 → 50 → 25 → 12.5
+- Einstein | E = mc²: mass is packed energy. Moving clocks run slow, which GPS must correct. | Stuff is frozen energy. | =E = mc²
+j: I'd tell you a joke about radioactivity, but it only has half a life.
+r: Fission splits, fusion joins.
+q: The Sun works by | Fusion | Fission | Burning coal | Hydrogen joins into helium.
+q: After two half-lives, what is left? | One quarter | Half | Nothing | Half of a half.
+
+# Quantum physics | Physics | quantum mechanics, quantum physics, wave particle duality, schrodinger cat, uncertainty principle, quantum computer
+h: At the size of atoms, common sense stops working. The maths doesn't. | Tiny things are very strange!
+- Packets | Energy comes in small steps called quanta, not smoothly. | Stairs, not a slide! | stairs ^ "steps"
+- Wave and particle | Light and electrons act like waves until measured, then like particles. | It is a wave. No, a ball. No, both! | wave-sine "wave" + point "particle"
+- Uncertainty | You can't know exact position and exact speed at once: Δx·Δp ≥ ħ/2. | If you know where it is, you don't know where it goes. | =Δx · Δp ≥ ħ/2
+- Superposition | A quantum system can be in several states until measured. Quantum computers use this. | A coin that spins is heads and tails! | coin ^ "both, until you look"
+j: Schrödinger's cat walks into a bar, and doesn't.
+r: Steps, waves, uncertainty, both-until-measured.
+q: Quanta are | Small packets of energy | Big planets | A type of cell | Planck suggested them in 1900.
+q: The uncertainty principle was found by | Heisenberg | Newton | Darwin | In 1927.
+
+# Reproduction and growth | Biology | life cycle, plant reproduction, pollination, puberty, metamorphosis, seeds, how flowers reproduce, germination
+h: Every living thing makes more of its kind. | Baby plants and butterflies!
+- Flowers | Pollen from one flower reaches another, carried by bees or wind. Then a seed forms. | The bee is a postman for flowers. | flower > bug ^ "bee" > flower "pollen"
+- Seeds | With water, air and warmth a seed sprouts: that is germination. | Sleepy seed drinks and wakes up! | acorn > seedling ^ > tree ^
+- Butterflies | Egg, caterpillar, pupa, butterfly: metamorphosis. | Caterpillar sleeps and wakes up with wings! | egg > spiral "pupa" > butterfly ^
+- Growing up | In puberty, hormones slowly turn a child's body into an adult's, usually between about 8 and 14. It is normal. | One day you grow big and tall. | baby-carriage > user > man "growing up"
+j: What do you call a flower that runs on electricity? A power plant.
+r: Pollinate, seed, sprout, grow.
+q: What do bees carry? | Pollen | Water | Seeds | From flower to flower.
+q: A caterpillar becomes a | Butterfly | Spider | Bee | After the pupa.

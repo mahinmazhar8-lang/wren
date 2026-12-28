@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.21)
+project(wren_chat C CXX)
+include(${CMAKE_CURRENT_LIST_DIR}/../common.cmake)
+foreach(o COMMON TESTS TOOLS EXAMPLES SERVER APP)
+  set(LLAMA_BUILD_${o} OFF CACHE BOOL "" FORCE)
+endforeach()
+add_subdirectory(${LLAMA_DIR} llama EXCLUDE_FROM_ALL)
+wren_engine(wren_chat wren_chat.cpp llama)

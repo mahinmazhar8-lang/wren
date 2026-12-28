@@ -1,0 +1,14 @@
+name: Wrong answer
+description: Wren solved or explained something incorrectly
+labels: [wrong answer]
+body:
+  - type: textarea
+    attributes: { label: "What did you type?", description: "Exactly as you typed it" }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: "What did Wren answer?" }
+    validations: { required: true }
+  - type: input
+    attributes: { label: "What is the right answer?" }
+  - type: dropdown
+    attributes: { label: "Which version were you using?", options: [Built in, Upgrade, Deep thinking] }

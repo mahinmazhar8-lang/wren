@@ -1,0 +1,6 @@
+{
+  "bundle": {
+    "resources": { "../starter/starter.gguf": "starter.gguf" },
+    "iOS": { "frameworks": ["../engines/ios/wren_chat.framework", "../engines/ios/wren_image.framework"] }
+  }
+}
