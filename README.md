@@ -1,14 +1,14 @@
 <p align="center"><img src="docs/images/banner.png" alt="Wren, the Hinglish tutor that lives on your phone and works without internet"></p>
 
 <p align="center">
-  <a href="../../releases/latest/download/Wren.apk"><b>Download for Android</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/mahinmazhar8-lang/wren/raw/main/download/Wren.apk"><b>Download for Android</b></a> &nbsp;·&nbsp;
   <a href="#watch-a-lesson">Watch a lesson</a> &nbsp;·&nbsp;
   <a href="#what-you-can-type">What it can do</a> &nbsp;·&nbsp;
   <a href="docs/BUILDING.md">Build it yourself</a>
 </p>
 
 <p align="center">
-  <a href="../../releases/latest"><img alt="Latest version" src="https://img.shields.io/github/v/release/mahinmazhar8-lang/wren?label=version&color=0f6157"></a>
+  <a href="CHANGELOG.md"><img alt="Version 1.2.0" src="https://img.shields.io/badge/version-1.2.0-0f6157"></a>
   <img alt="Android 9 or newer" src="https://img.shields.io/badge/Android-9%2B-0f6157">
   <img alt="Works offline" src="https://img.shields.io/badge/works-offline-0f6157">
   <a href="../../actions/workflows/test.yml"><img alt="Tests" src="https://github.com/mahinmazhar8-lang/wren/actions/workflows/test.yml/badge.svg"></a>
@@ -43,7 +43,7 @@ The voice is an AI voice, and the app says so. The previews above run at triple 
 | `Solar system par notes banao` | Handwritten notebook pages, as pictures and PDF |
 | `Climate change par presentation banao` | A PowerPoint file, with photos when you are online |
 | `Fractions par quiz lo` | Five questions, marked at once |
-| `draw a lighthouse at sunset` | A picture in the style you choose (needs the upgrade) |
+| `draw a lighthouse at sunset` | A picture in the style you choose (one more download, 0.7 GB) |
 
 Plain English works too. You can also talk to it, or photograph a printed question.
 
@@ -53,19 +53,22 @@ Plain English works too. You can also talk to it, or photograph a printed questi
 
 ## Install
 
-1. Download **[Wren.apk](../../releases/latest/download/Wren.apk)** (about 191 MB, Android 9 or newer, 64-bit).
+1. On your Android phone, download **[Wren.apk](https://github.com/mahinmazhar8-lang/wren/raw/main/download/Wren.apk)** (49 MB, Android 9 or newer, 64-bit).
 2. Open it and allow installing from your browser when Android asks.
-3. The first time you ask for a video, the chat offers Wren's voice: one 39 MB download, then it works offline.
+3. When it opens, Wren offers **Starter**: chat and its voice in one 188 MB download, which then works offline. Maths, lessons, notes and quizzes work without it.
 
-| | Built in | Upgrade (1.45 GB) | Deep thinking (0.7 GB more) |
+Wren is an Android app. The file downloads on any device, but iPhones, Windows and Macs can't install it.
+
+| | In the app | Starter (188 MB) | Advanced (1.2 GB) |
 | --- | --- | --- | --- |
 | School maths, physics, chemistry | Exact solver | Exact solver | Exact solver |
-| Lessons | 97 in English, 109 in Hinglish | Any topic | Any topic |
-| Encyclopedia | 10,000 short articles | Simple English Wikipedia | Simple English Wikipedia |
-| Pictures, your own files | No | Yes | Yes |
-| University questions | No | Some | Better, and slower |
+| Lessons | 97 in English, 109 in Hinglish | The same | Any topic |
+| Encyclopedia | 10,000 short articles | The same | The same |
+| Wren's recorded voice | No | Yes | With Starter |
+| Free chat | No | English | Hinglish and English |
+| Your own files | No | No | Yes |
 
-**Limits.** Answers marked "Worked out exactly" come from a solver, not from AI. Anything else can be wrong, so check what matters. Wren's recorded voice covers the built-in Hinglish lessons; other answers use the phone's own voice. The voice for English lessons is a separate download (0.5 GB), and open Hinglish questions need the optional Hinglish chat model (1.2 GB).
+**Limits.** Answers marked "Worked out exactly" come from a solver, not from AI. Anything else can be wrong, so check what matters. Wren's recorded voice covers the built-in Hinglish lessons; other answers use the phone's own voice. A voice for English lessons (0.5 GB) and picture making (0.7 GB) are offered when you first use them.
 
 ## How it is put together
 
@@ -73,9 +76,10 @@ Plain English works too. You can also talk to it, or photograph a printed questi
 | --- | --- |
 | `core/` | Everything the app does, in Rust: chats, downloads, library search, research, choosing engines |
 | `core/assets/lessons.txt` | The lessons. Plain text: see [adding a lesson](docs/LESSONS.md) |
+| `download/` | The app, ready to install |
 | `voice/` | The recorded lesson voice the app downloads |
-| `core/catalog.json` | The starter and what the upgrade downloads |
-| `starter/` | The built-in chat model (fetched by `scripts/fetch-engines.sh`, not kept in the source) |
+| `core/catalog.json` | The models Wren can download |
+| `starter/` | The small chat model, for builds that pack it in (fetched by `scripts/fetch-engines.sh`, not kept in the source) |
 | `src-tauri/gen/android/admob.properties` | Your AdMob IDs |
 | `ui/ads/` | Your own ads, if you ever sell them yourself (empty now) |
 | `native/` | Small C++ bridges to [llama.cpp](https://github.com/ggml-org/llama.cpp) and [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp) |
@@ -83,7 +87,7 @@ Plain English works too. You can also talk to it, or photograph a printed questi
 | `src-tauri/` | The app shell ([Tauri](https://tauri.app)) and the Android project |
 | `devserver/` | Runs the real app in a desktop browser |
 
-Guides: [building](docs/BUILDING.md) · [adding a lesson](docs/LESSONS.md) · [ads](docs/ADS.md) · [releasing](docs/RELEASING.md) · [contributing](CONTRIBUTING.md) · [privacy](PRIVACY.md)
+Guides: [building](docs/BUILDING.md) · [adding a lesson](docs/LESSONS.md) · [ads](docs/ADS.md) · [releasing](docs/RELEASING.md) · [contributing](CONTRIBUTING.md) · [privacy](PRIVACY.md) · [terms](TERMS.md)
 
 ## Licences
 

@@ -22,5 +22,7 @@ if [ ! -f starter/starter.gguf ]; then
   curl -fL -o starter/starter.gguf.part "https://huggingface.co/LiquidAI/LFM2.5-230M-GGUF/resolve/main/$F"
   mv starter/starter.gguf.part starter/starter.gguf
 fi
-mkdir -p src-tauri/gen/android/app/src/main/assets
-cp starter/starter.gguf src-tauri/gen/android/app/src/main/assets/starter.gguf
+# WITH_STARTER=1 packs it into the Android app (191 MB). Without it the app is small and fetches the model itself.
+A=src-tauri/gen/android/app/src/main/assets
+mkdir -p "$A"
+if [ -n "${WITH_STARTER:-}" ]; then cp starter/starter.gguf "$A/starter.gguf"; else rm -f "$A/starter.gguf"; fi

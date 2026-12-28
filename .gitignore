@@ -10,3 +10,4 @@ src-tauri/gen/android/keystore.properties
 *.apk
 starter/
 src-tauri/gen/android/app/src/main/assets/starter.gguf
+!download/Wren.apk

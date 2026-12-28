@@ -4,7 +4,7 @@ const i = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</s
 const wren = c => `<svg class="${c}" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M4 20.500 11.500 17C13.500 12.200 18 10 22.500 11.500 27 13 29.500 17.500 33.500 18.500L41 5.500c.8-1.300 2.700-.7 2.600.8C43 16 41.500 34 25.500 35.500 16 36.300 10.500 30 11 22z"/><circle cx="17.200" cy="18" r="1.700" fill="var(--bg)"/><path d="M22 35v7M28 34v8" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></svg>`;
 const $ = (s, r = document) => r.querySelector(s);
 const ib = (icon, label, act, extra = '') => `<button class="ib" aria-label="${label}" data-act="${act}" ${extra}>${i(icon)}</button>`;
-const gb = (n, d = 1) => n < 1e8 ? Math.round(n / 1e6) + '\u00a0MB' : (n / 1e9).toFixed(d).replace(/^0\.0$/, '0.1') + '\u00a0GB';
+const gb = (n, d = 1) => n < 5e8 ? Math.round(n / 1e6) + '\u00a0MB' : (n / 1e9).toFixed(d).replace(/^0\.0$/, '0.1') + '\u00a0GB';
 
 const S = { state: null, chat: null, title: '', msgs: [], live: {}, docs: [], photo: null, talk: false, busy: false, busyId: null, drafts: {}, q: '', films: new Set() };
 let view = { name: 'chat' };
@@ -63,10 +63,49 @@ const greeting = () => {
   const h = new Date().getHours();
   return h < 5 ? 'Up late? I’m here.' : `What’s on your mind this ${h < 12 ? 'morning' : h < 18 ? 'afternoon' : 'evening'}?`;
 };
-const upgraded = () => S.state.models.upgrade.installed;
+const upgraded = () => S.state.unlocked, draws = () => S.state.models.image.some(m => m.installed);
+
+// ---------- the first time ----------
+function drawWelcome() {
+  $('#app').innerHTML = `<div class="app welcome"><main>${wren('mark')}<h1>Welcome to Wren</h1><p class="lead">Your Hinglish tutor for maths, science and every school subject.</p>
+    <div class="seg lang" role="radiogroup" aria-label="Language">${langButtons()}</div>
+    <ul><li>${i('check')}<span><b>Your chats stay on this phone</b><small>No account needed.</small></span></li><li>${i('book')}<span><b>Wren can make mistakes</b><small>Its answers and voice are AI. Check what matters.</small></span></li><li>${i('img')}<span><b>Free, with ads by Google</b><small>Suitable for children, and not based on you.</small></span></li></ul></main>
+    <footer><p>By continuing you agree to the <button class="link" data-act="go" data-to="terms">Terms of use</button> and <button class="link" data-act="go" data-to="privacy">Privacy policy</button>. If you are under 18, please read them with a parent or guardian.</p><button class="btn wide" data-act="agree">Agree and continue</button></footer></div>`;
+}
+const TERMS = '2026-12-28'; // change it when the terms change, and everyone is asked again
+/** Google's ads start only after the terms are accepted. */
+const startAds = () => { native('ads_start')?.then(r => { S.adChoices = !!r?.choices; if (view.name === 'settings') drawSettings(); }).catch(() => {}); };
+const agreed = () => S.state.settings.terms === TERMS;
+/** Offers the chat model over the blurred chat. It can be closed: sums, lessons and videos work without it. */
+function popBody() {
+  const m = S.state.models.basic, t = m.transfer, on = downloading(t), pct = t?.total ? Math.min(100, Math.floor(t.done / t.total * 100)) : 0;
+  const size = gb(m.size);
+  let b;
+  if (on) b = `<div class="vrow"><b class="pct">${pct}%</b><small>${t.total ? `${gb(t.done)} of ${gb(t.total)}` : 'Starting…'}</small></div><div class="prog" role="progressbar" aria-label="Starter download" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><button class="btn quiet wide" data-act="pause" data-id="starter">Pause</button>`;
+  else if (t?.state === 'paused') b = `<small>Paused at ${pct}%</small><button class="btn wide" data-act="get" data-id="starter">Continue</button>`;
+  else if (t?.state === 'error') b = `<small class="bad">${esc(t.error)}</small><button class="btn wide" data-act="get" data-id="starter">Try again</button>`;
+  else b = `<button class="btn wide" data-act="get" data-id="starter">Download · ${size}</button>`;
+  return `<button class="ib popx" aria-label="Close" data-act="close">${i('x')}</button>${wren('mark')}<h2>Download Starter</h2><p>Chat and Wren’s voice, in one download. After that it works without internet.</p>${b}<small class="popnote">You can close this. Maths, lessons and quizzes already work, and the download is always in Models.</small>`;
+}
+function chatPop() {
+  if (S.state.unlocked || S.state.models.starter.installed || view.name !== 'chat' || $('dialog')) return;
+  sheet(popBody()).classList.add('pop');
+}
+function popMoved() {
+  const d = $('dialog.pop'); if (!d) return;
+  if (S.state.models.basic.installed) { closeSheet(); return toast('Wren is ready. Ask anything!'); }
+  const t = S.state.models.basic.transfer, pct = $('.pct', d);
+  if (!pct || t?.state !== 'get' || !t.total) { d.innerHTML = popBody(); return; }
+  const p = Math.min(100, Math.floor(t.done / t.total * 100));
+  pct.textContent = p + '%'; $('.vrow small', d).textContent = `${gb(t.done)} of ${gb(t.total)}`; $('.prog i', d).style.width = p + '%';
+}
+// Quick chat (Starter) or Smart chat (Advanced). Nothing is shown until both are here.
+const chatModels = () => { const m = S.state.models; return [{ ...m.starter, name: 'Quick chat', about: 'Small and fast' }, { ...m.advanced, name: 'Smart chat', about: 'Better, and a little slower' }].filter(x => x?.installed); };
+const switcher = () => { const l = chatModels(); return l.length < 2 ? '' : `<button class="mswitch" data-act="models" aria-haspopup="menu">${esc((l.find(x => x.id === S.state.models.talking) || l[0]).name)}${i('down')}</button>`; };
 
 function drawChat() {
-  const title = S.temp ? `<h1 class="temp">${i('ghost')}Temporary chat</h1>` : S.chat == null ? '<h1></h1>' : `<h1><button class="title" data-act="chat-menu"><span dir="auto">${esc(S.title)}</span>${i('down')}</button></h1>`;
+  if (!agreed()) return drawWelcome();
+  const title = S.temp ? `<h1 class="temp">${i('ghost')}Temporary chat</h1>` : S.chat == null ? `<h1 class="two">${switcher()}</h1>` : `<h1 class="two"><button class="title" data-act="chat-menu"><span dir="auto">${esc(S.title)}</span>${i('down')}</button>${switcher()}</h1>`;
   $('#app').innerHTML = `<div class="app"><header class="bar">${ib('menu', 'Chats', 'drawer')}${title}${S.chat == null && !S.msgs.length ? `<button class="ib ${S.temp ? 'on' : ''}" aria-label="Temporary chat" aria-pressed="${!!S.temp}" data-act="temp">${i('ghost')}</button>` : ib('pen', 'New chat', 'new')}</header>
     ${S.chat == null && !S.msgs.length && !(S.want && S.want.chat == null) ? `<main class="home">${S.temp ? `<span class="ghost">${i('ghost')}</span><h2>${S.state.settings.lang === 'english' ? 'Ask anything, privately' : 'Khulkar poochho'}</h2><p class="lead">This chat isn’t saved. It is erased when you leave it, with any videos or pictures made here. No question is a silly one: health, the body, war, anything you want to understand.</p>` : `${wren('mark')}<h2>${greeting()}</h2><div id="setup"></div>`}</main>` : `<main class="scroll" id="scroll"></main>`}
     <div class="comp"><div id="tray"></div><div class="line">${ib('plus', 'Add a photo or file', 'plus')}<textarea id="text" rows="1" dir="auto" aria-label="Message" placeholder="${askHint()}"></textarea>${canListen ? ib('mic', 'Talk', 'talk') : ''}<button class="go" data-act="send"></button></div></div>
@@ -154,10 +193,10 @@ const LANGS = [['hinglish', 'Hinglish'], ['english', 'English']];
 const langButtons = () => LANGS.map(l => `<button role="radio" aria-checked="${S.state.settings.lang === l[0]}" data-act="lang" data-v="${l[0]}">${l[1]}</button>`).join('');
 function drawSetup() {
   const el = $('#setup'); if (!el) return;
-  const u = S.state.models.upgrade, busy = u.transfer;
+  const busy = downloading(S.state.models.advanced.transfer);
   const lang = S.state.settings.lang;
-  const TRY = lang === 'hinglish' ? ['Photosynthesis par video banao', 'Gravity caveman ki tarah samjhao', 'x² − 5x + 6 = 0 solve karo', upgraded() ? 'Jungle mein sher ki photo banao' : 'Solar system par quiz lo'] : ['Make a video about photosynthesis', 'Explain gravity like I’m a caveman', 'Solve x² − 5x + 6 = 0', ...(upgraded() ? ['Draw a lighthouse at sunset'] : ['Quiz me on the solar system'])];
-  el.innerHTML = `${S.state.settings.lang_chosen ? '' : `<div class="seg lang" role="radiogroup" aria-label="Language">${langButtons()}</div>`}<div class="try">${TRY.map(t => `<button data-act="try" data-t="${t}">${t}</button>`).join('')}</div>${upgraded() ? '' : busy ? upgradeCard() : `<button class="offer" data-act="go" data-to="models"><b>Upgrade Wren</b><span>Harder questions, more topics and pictures</span>${i('up')}</button>`}`;
+  const TRY = lang === 'hinglish' ? ['Photosynthesis par video banao', 'Gravity caveman ki tarah samjhao', 'x² − 5x + 6 = 0 solve karo', draws() ? 'Jungle mein sher ki photo banao' : 'Solar system par quiz lo'] : ['Make a video about photosynthesis', 'Explain gravity like I’m a caveman', 'Solve x² − 5x + 6 = 0', ...(draws() ? ['Draw a lighthouse at sunset'] : ['Quiz me on the solar system'])];
+  el.innerHTML = `${S.state.settings.lang_chosen ? '' : `<div class="seg lang" role="radiogroup" aria-label="Language">${langButtons()}</div>`}<div class="try">${TRY.map(t => `<button data-act="try" data-t="${t}">${t}</button>`).join('')}</div>${upgraded() ? '' : busy ? bundle('advanced') : `<button class="offer" data-act="go" data-to="models"><b>Get Advanced</b><span>Harder questions, in Hinglish and English</span>${i('up')}</button>`}`;
 }
 
 function message(m) {
@@ -185,7 +224,7 @@ function message(m) {
   const note = { empty: 'Your offline library is empty, so this comes from the model’s own memory. <button class="link" data-act="go" data-to="models">Add Wikipedia</button>', offline: 'No connection, so only your offline library was searched.', nothing: 'Nothing in your library matched, so this comes from the model’s own memory.' }[meta.note];
   if (note) h += `<p class="note">${note}</p>`;
   if (text) h += `<div class="md">${markdown(text, src)}</div>`;
-  if (meta.need) h += `<button class="offer" data-act="go" data-to="models"><b>Hinglish chat</b><span>${gb(S.state.models.desi.size)}, ek baar download</span>${i('up')}</button>`;
+  if (meta.need) { const m = meta.need === 'starter' ? S.state.models.basic : S.state.models.advanced; h += (meta.need === 'starter' ? S.state.models.starter.installed : m.installed) ? `<div class="fact">${i('check')}${S.state.settings.lang === 'english' ? 'Ready now. Ask me again.' : 'Ab ready hai. Phir se poochho.'}</div>` : `<div class="plaincard">${card(m)}</div>`; }
   if (meta.solved) h += `<div class="fact">${i('check')}Worked out exactly, not guessed</div>`;
   if (meta.fact) h += `<button class="fact" data-act="fact" data-id="${meta.fact.article}">${i('book')}Checked: ${esc(meta.fact.title)}</button>`;
   if (meta.deep) h += `<div class="fact">${i('check')}Answered with Deep thinking</div>`;
@@ -322,6 +361,7 @@ function filmMenu(sh, speeds) {
     : `<button role="menuitem" data-act="vsave" ${f ? '' : 'disabled'}>${i('save')}Download${f ? '' : `<em>${l ? filmPct(l) + '%' : ''}</em>`}</button><button role="menuitem" data-act="vspeeds">${i('gauge')}Playback speed<em>${speedNow() === 1 ? '' : name(speedNow())}</em></button>`;
   sh.append(m);
 }
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.mmenu,.mswitch')) $('.mmenu')?.remove(); });
 document.addEventListener('pointerdown', e => { if (!e.target.closest('.vmenu,[data-act=vdots]')) document.querySelectorAll('.vmenu').forEach(m => m.remove()); });
 /** Full screen, done by the page: Android gives apps like this one no full screen of its own. */
 function filmFull(sh, on) {
@@ -473,17 +513,22 @@ function problem(e) {
   const s = String(e?.message || e);
   const need = s.match(/^NEED:(\w+)/)?.[1];
   if (need) {
-    const u = S.state.models.upgrade;
-    if (u.transfer && !['error', 'paused'].includes(u.transfer.state)) return toast('Your upgrade is still downloading. This will work as soon as it’s ready.');
-    const what = { image: 'Making pictures', research: 'Looking things up and reading files', files: 'Reading your own files', pdf: 'Writing this kind of document', text: 'Chatting' }[need] || 'This';
-    return sheet(`<h2>Upgrade to do this</h2><p>${what} comes with the upgrade, along with a smarter tutor. It’s one download of ${gb(u.size, 2)}, and after that everything works without internet.</p>
-      <div class="btns"><button class="btn quiet" data-act="close">Not now</button><button class="btn" data-act="get-go" data-id="upgrade">Upgrade</button></div>`);
+    if (need === 'image') {
+      const m = S.state.models.image[0];
+      if (downloading(m.transfer)) return toast('Pictures are still downloading. This will work as soon as they’re ready.');
+      return sheet(`<h2>Make pictures</h2><p>Drawing needs its own download of ${gb(m.size)}. After that it works without internet.</p><div class="btns"><button class="btn quiet" data-act="close">Not now</button><button class="btn" data-act="get-stay" data-id="${m.id}">Download</button></div>`);
+    }
+    const u = S.state.models.advanced;
+    if (downloading(u.transfer)) return toast('Advanced is still downloading. This will work as soon as it’s ready.');
+    const what = { files: 'Reading your own files', pdf: 'Writing this kind of document' }[need] || 'This';
+    return sheet(`<h2>Get Advanced</h2><p>${what} needs the larger model. It’s one download of ${gb(u.size)}, and after that it works without internet.</p>
+      <div class="btns"><button class="btn quiet" data-act="close">Not now</button><button class="btn" data-act="get-go" data-id="${u.id}">Download</button></div>`);
   }
   toast(s);
 }
 
 listen((ev, p) => {
-  if (ev === 'models') { if (S.state) { S.state.unlocked = !p.starter.active && (p.upgrade.installed || p.chat.some(m => m.installed) || p.old.length > 0); newModels(p); } return; }
+  if (ev === 'models') { if (S.state) { S.state.unlocked = p.unlocked; newModels(p); } return; }
   if (ev === 'done' && !p.message) { S.films.delete(p.id); delete S.live[p.id]; return; } // its chat was deleted
   if (ev === 'done') return finish(p);
   if (ev === 'film') {
@@ -508,10 +553,11 @@ function newModels(p) {
   const shape = m => JSON.stringify(m, (k, v) => (k === 'done' ? undefined : v));
   const same = shape(p) === shape(S.state.models);
   S.state.models = p;
-  voiceMoved();
+  voiceMoved(); popMoved();
+  if (!same) S.msgs.filter(m => m.meta?.need).forEach(m => redraw(m.id));
   if (!same) { drawSetup(); if (view.name === 'models') drawModels(); if (view.name === 'settings') drawSettings(); if (view.name === 'library') drawLibrary(); return; }
-  for (const m of [p.upgrade, ...p.old, p.library, p.thinker, p.lessons, p.voice, p.desi].filter(Boolean)) document.querySelectorAll(`.card[data-id="${m.id}"]`).forEach(el => {
-    const t = document.createElement('div'); t.innerHTML = m.id === 'upgrade' ? upgradeCard() : card(m);
+  for (const m of [p.basic, p.advanced, ...p.image, ...p.old, p.lessons, p.voice].filter(Boolean)) document.querySelectorAll(`.card[data-id="${m.id}"]`).forEach(el => {
+    const t = document.createElement('div'); t.innerHTML = el.classList.contains('up') ? bundle(m.id === 'starter' ? 'basic' : 'advanced') : card(m);
     const bar = $('.prog i', el), next = $('.prog i', t);
     if (bar && next) { bar.style.width = next.style.width; $('small', el).textContent = $('small', t).textContent; }
   });
@@ -564,33 +610,36 @@ function card(m) {
 const toggle = (key, on, title, text) => `<button class="card" role="switch" aria-checked="${on}" data-act="toggle" data-key="${key}"><b>${title}</b><small>${text}</small><span class="sw ${on ? 'on' : ''}"><i></i></span></button>`;
 const autoCard = () => toggle('auto_update', S.state.settings.auto_update !== 'off', 'Update models automatically', isIOS ? 'Wren checks for updates and asks before downloading' : 'Only on Wi-Fi');
 
-const GIVES = [['pen', 'A smarter tutor', 'Harder questions, writing and translation'], ['film', 'Videos on any topic', 'Not only the built-in lessons'], ['img', 'Pictures', 'Type “draw…” or “generate…”, then ask for changes'], ['file', 'Your files', 'Read, change and ask about PDFs and documents']];
-function upgradeCard() {
-  const u = S.state.models.upgrade, t = u.transfer, on = t && ['get', 'check', 'index'].includes(t.state);
-  const pct = t?.total ? Math.min(100, t.done / t.total * 100) : 0;
+// Only two downloads: everything Wren needs, and one larger model.
+const GIVES = {
+  basic: ['Everything you need to start', [['pen', 'Chat', 'Ask freely in English'], ['spk', 'Wren’s voice', 'For Hinglish videos and lessons']]],
+  advanced: ['One larger model', [['pen', 'Harder questions', 'In Hinglish and English'], ['film', 'Videos on any topic', 'Not only the built-in lessons'], ['file', 'Your files', 'Ask about PDFs and documents']]],
+};
+function bundle(k) {
+  const u = S.state.models[k], t = u.transfer, on = downloading(t), pct = t?.total ? Math.min(100, Math.floor(t.done / t.total * 100)) : 0, [sub, list] = GIVES[k];
   let foot;
-  if (on) foot = `<small>${t.state === 'check' ? 'Checking that it works…' : t.state === 'index' ? 'Adding articles to your library…' : t.total ? `${t.update ? 'Updating' : 'Downloading'} · ${gb(t.done, 2)} of ${gb(t.total, 2)}` : 'Starting…'}</small><div class="prog" role="progressbar" aria-valuenow="${Math.round(pct)}"><i style="width:${pct}%"></i></div>${t.update ? '' : `<button class="btn quiet wide" data-act="pause" data-id="upgrade">Pause</button>`}`;
-  else if (t?.state === 'paused') foot = `<small>Paused · ${gb(t.done, 2)} of ${gb(t.total || u.size, 2)}</small><button class="btn wide" data-act="get" data-id="upgrade">Continue</button>`;
-  else if (t?.state === 'error') foot = `<small class="bad">${esc(t.error)}</small><button class="btn wide" data-act="get" data-id="upgrade">Try again</button>`;
-  else if (u.installed) foot = `<small class="done">${i('check')}Installed. Everything works without internet.</small>`;
-  else foot = `<button class="btn wide" data-act="get" data-id="upgrade">Upgrade · ${gb(u.size, 2)}</button><small class="mid">One download. After that, everything works without internet.</small><p class="tipnote"><b>Studying at college or university?</b> Download this to get help with harder questions in every field: engineering, biotech, nuclear, aerospace, medicine, law and more. No AI knows every answer, so check important ones.</p>`;
-  return `<div class="card up" data-id="upgrade"><b class="uptitle">${u.installed ? 'Wren, upgraded' : 'Upgrade Wren'}</b><ul>${GIVES.map(g => `<li>${i(g[0])}<span><b>${g[1]}</b><small>${g[2]}</small></span></li>`).join('')}</ul>${foot}</div>`;
+  if (on) foot = `<small>${t.state === 'check' ? 'Checking that it works…' : t.total ? `${pct}% · ${gb(t.done)} of ${gb(t.total)}` : 'Starting…'}</small><div class="prog" role="progressbar" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>${t.state === 'check' ? '' : `<button class="btn quiet wide" data-act="pause" data-id="${u.id}">Pause</button>`}`;
+  else if (t?.state === 'paused') foot = `<small>Paused at ${pct}%</small><button class="btn wide" data-act="get" data-id="${u.id}">Continue</button>`;
+  else if (t?.state === 'error') foot = `<small class="bad">${esc(t.error)}</small><button class="btn wide" data-act="get" data-id="${u.id}">Try again</button>`;
+  else if (u.update) foot = `<button class="btn wide" data-act="get" data-id="${u.id}">Update</button>`;
+  else if (u.installed) foot = `<small class="done">${i('check')}Ready. Works without internet.</small><button class="link mid" data-act="remove" data-id="${u.id}" data-name="${u.name}">Remove</button>`;
+  else foot = `<button class="btn wide" data-act="get" data-id="${u.id}">Download · ${gb(u.size)}</button>`;
+  return `<div class="card up" data-id="${u.id}"><b class="uptitle">${u.name}</b><small class="upsub">${sub}</small><ul>${list.map(g => `<li>${i(g[0])}<span><b>${g[1]}</b><small>${g[2]}</small></span></li>`).join('')}</ul>${foot}</div>`;
 }
 function drawModels() {
-  const m = S.state.models, y = $('#page')?.scrollTop || 0, u = m.upgrade;
-  const body = `${u.installed ? '' : `<div class="card"><b>Starter</b><small>Built in. Solves school maths and science, and teaches with videos, notes and quizzes.</small>${m.starter.active ? `<span class="get ok">${i('check')}In use</span>` : ''}</div>`}
-    <div class="sec">Hinglish</div>${card(m.desi)}<div class="sec">Voice</div>${card(m.lessons)}${card(m.voice)}<div class="sec">Knowledge</div>${upgradeCard()}
-    ${u.installed && !m.library.installed ? `<div class="sec">More for research</div>${card({ ...m.library, name: 'More Wikipedia articles', about: 'Newer and rarer topics' })}` : ''}
-    ${u.installed && m.thinker ? `<div class="sec">For the hardest questions</div>${card(m.thinker)}<p class="tipnote"><b>For graduate and exam-level questions</b> in engineering, physics, biotech, nuclear, aerospace and maths. It thinks step by step first, so an answer can take a few minutes. It can still be wrong.</p>` : ''}
-    ${m.old.length ? `<div class="sec">From an earlier version</div>${m.old.map(card).join('')}` : ''}
-    <div class="gap"></div>${autoCard()}<button class="link mid" data-act="check">Check for updates now</button>${u.installed && !u.transfer ? '<button class="link mid quietlink" data-act="remove" data-id="upgrade" data-name="the upgrade">Remove the upgrade</button>' : ''}`;
+  const m = S.state.models, y = $('#page')?.scrollTop || 0;
+  // what someone downloaded on another screen or in an earlier version, so it can be removed again
+  const more = [...m.chat, ...m.image, m.thinker, m.voice, ...m.old].filter(x => x && (x.installed || x.transfer));
+  const body = `<p class="lead">Maths, lessons, notes and quizzes are built in. Both downloads work without internet.</p>${bundle('basic')}${bundle('advanced')}
+    ${more.length ? `<div class="sec">Also on this phone</div>${more.map(card).join('')}` : ''}
+    <div class="gap"></div>${autoCard()}<button class="link mid" data-act="check">Check for updates now</button>`;
   if (view.name === 'models' && $('#page')?.dataset.p === 'models') $('#page').innerHTML = body; else { page('Models', body); $('#page').dataset.p = 'models'; }
   $('#page').scrollTop = y;
 }
 async function drawLibrary() {
   const docs = await call('docs');
   if (view.name !== 'library') return;
-  page('Library', `<p class="lead">Research reads from here, even without internet.</p><div class="sec">Encyclopedia</div>${S.state.models.library.core && !S.state.models.library.installed ? `<div class="card"><b>Simple English Wikipedia</b><small>Core articles</small><span class="get ok">${i('check')}Ready</span></div>${card({ ...S.state.models.library, name: 'More Wikipedia articles', about: 'Newer and rarer topics' })}` : upgraded() || S.state.models.library.installed ? card(S.state.models.library) : '<p class="none">Offline Wikipedia comes with the upgrade.</p><button class="btn wide" data-act="go" data-to="models">See the upgrade</button>'}
+  page('Library', `<p class="lead">Research reads from here, even without internet.</p><div class="sec">Encyclopedia</div><div class="card"><b>Encyclopedia</b><small>${S.state.models.library.core || S.state.models.library.installed ? 'Simple English Wikipedia' : '10,000 short articles'}</small><span class="get ok">${i('check')}Ready</span></div>
     <div class="sec">Your files</div>${docs.map(d => `<div class="card"><b>${esc(d.name)}</b><small>${d.chars.toLocaleString()} characters</small>${ib('bin', 'Remove ' + esc(d.name), 'rmdoc', `data-id="${d.id}" data-name="${esc(d.name)}"`)}</div>`).join('') || '<p class="none">Add a PDF, Word or text file and Wren can answer questions about it.</p>'}
     <button class="btn wide" data-act="file" data-lib="1">Add a file</button>`);
 }
@@ -607,7 +656,7 @@ function drawSettings() {
     <div class="sec">Text size</div>${sizeBar()}
     <div class="sec">Language</div><div class="seg" role="radiogroup" aria-label="Language">${langButtons()}</div><p class="lead">${{ hinglish: 'Hindi in English letters, mixed with English. You can also write in plain English.', english: 'Write in Hinglish any time and Wren answers in Hinglish.' }[s.lang]}</p>
     <div class="sec">Voice</div><div class="seg" role="radiogroup" aria-label="Voice">${[['wren', 'Wren'], ['phone', 'Phone’s own']].map(v => `<button role="radio" aria-checked="${(s.voice === 'phone' ? 'phone' : 'wren') === v[0]}" data-act="voice" data-v="${v[0]}">${v[1]}</button>`).join('')}</div>${voiceNote(s.lang === 'hinglish' ? 'lessons' : 'voice', s.voice)}${toggle('speak', s.speak === 'on', 'Read answers aloud', 'Tap the microphone to talk to Wren.')}
-    <div class="sec">Presentations</div>${toggle('photos', s.photos === 'on', 'Pictures in slides', 'Online, photos come from Wikimedia Commons and only the topic is sent. Offline, Wren makes the pictures itself if you have the upgrade.')}
+    <div class="sec">Presentations</div>${toggle('photos', s.photos === 'on', 'Pictures in slides', 'Online, photos come from Wikimedia Commons and only the topic is sent. Offline, Wren makes the pictures itself if you have downloaded pictures.')}
     <div class="sec">Research</div>${toggle('web', s.web === 'on', 'Also search Wikipedia online', 'When you ask Wren to research something and you’re connected, the topic is also sent to Wikipedia. Off, your chats never leave this phone.')}
     <div class="sec">Models</div>${autoCard()}
     <div class="sec">Your data</div><div class="card"><b>Your chats stay on this phone</b><small>Chats, pictures and files are never uploaded.</small></div>${isAndroid || S.adChoices ? `<div class="card"><b>Ads by Google</b><small>Shown when you’re online. Wren is made for learners of every age, so ads are always family-friendly and not based on you. Google never gets your chats.</small></div>${S.adChoices ? '<button class="btn wide quiet" data-act="adprivacy">Ad privacy choices</button>' : ''}` : ''}<button class="btn wide quiet bad" data-act="wipe">Delete all chats and pictures</button>
@@ -617,7 +666,12 @@ function drawSettings() {
 function drawAbout() {
   const m = S.state.models, all = [{ name: 'Starter', licence: m.starter.licence }, ...m.chat, ...m.image, m.library];
   page('About', `<div class="about">${wren('mark')}<h2>Wren</h2><p class="lead">Version 1.2.0</p></div><div class="sec">Models and library</div>${all.map(x => `<div class="card"><b>${esc(x.name)}</b><small>Licence: ${esc(x.licence)}</small></div>`).join('')}
-    <div class="sec">Built with</div><p class="lead">llama.cpp, stable-diffusion.cpp and ggml (MIT), Real-ESRGAN (BSD 3-Clause), Google Mobile Ads SDK (Android version), Chatterbox (Turbo and Hindi) and ONNX Runtime (MIT), OpenH264 (BSD 2-Clause), rusty_aac (Apache 2.0), tiny-skia and ttf-parser (BSD and MIT), Tabler Icons (MIT), Caveat (SIL Open Font License), DejaVu fonts, Tauri (MIT and Apache 2.0), SQLite (public domain), Newsreader and Instrument Sans (SIL Open Font License). Encyclopedia text comes from Wikipedia contributors, CC BY-SA 4.0.</p><p class="lead">Ideas from DeepTutor, ManimGX, i-have-adhd, LearnHarness and Frametell. See the licences for details.</p><button class="link mid" data-act="go" data-to="licences">Read the licences</button>`);
+    <div class="sec">Built with</div><p class="lead">llama.cpp, stable-diffusion.cpp and ggml (MIT), Real-ESRGAN (BSD 3-Clause), Google Mobile Ads SDK (Android version), Chatterbox (Turbo and Hindi) and ONNX Runtime (MIT), OpenH264 (BSD 2-Clause), rusty_aac (Apache 2.0), tiny-skia and ttf-parser (BSD and MIT), Tabler Icons (MIT), Caveat (SIL Open Font License), DejaVu fonts, Tauri (MIT and Apache 2.0), SQLite (public domain), Newsreader and Instrument Sans (SIL Open Font License). Encyclopedia text comes from Wikipedia contributors, CC BY-SA 4.0.</p><p class="lead">Ideas from DeepTutor, ManimGX, i-have-adhd, LearnHarness and Frametell. See the licences for details.</p><button class="link mid" data-act="go" data-to="licences">Read the licences</button><button class="link mid" data-act="go" data-to="terms">Terms of use</button><button class="link mid" data-act="go" data-to="privacy">Privacy policy</button>`);
+}
+async function drawLegal(title, file) {
+  page(title, '');
+  const t = await (await fetch(file)).text();
+  $('#page').innerHTML = `<div class="ai read legaltext"><div class="md">${markdown(t.replace(/^# .*\n/, ''))}</div></div>`;
 }
 async function drawLicences() {
   page('Licences', '');
@@ -656,7 +710,7 @@ async function drawView(v) {
     <div class="btns">${v.chat && v.chat !== S.chat ? `<button class="btn quiet" data-act="open" data-id="${v.chat}">Open chat</button>` : ''}<button class="btn quiet" data-act="share" data-file="${esc(v.file)}">Share</button><button class="btn" data-act="save" data-file="${esc(v.file)}">Save</button></div></div>`;
   loadPictures();
 }
-const SCREENS = { models: drawModels, library: drawLibrary, images: drawImages, settings: drawSettings, about: drawAbout, licences: drawLicences, article: drawArticle, view: drawView };
+const SCREENS = { models: drawModels, library: drawLibrary, images: drawImages, settings: drawSettings, about: drawAbout, licences: drawLicences, terms: () => drawLegal('Terms of use', 'terms.md'), privacy: () => drawLegal('Privacy policy', 'privacy.md'), article: drawArticle, view: drawView };
 
 // ---------- sheets and messages ----------
 function sheet(html) {
@@ -691,6 +745,14 @@ const ACT = {
   drawer: () => { document.activeElement?.blur(); go({ ...view, drawer: true }); },
   back,
   close: () => closeSheet(),
+  agree: () => { S.state.settings.terms = TERMS; S.state.settings.lang_chosen = true; call('set', { key: 'terms', value: TERMS }); call('set', { key: 'lang', value: S.state.settings.lang }); startAds(); drawChat(); S.starting?.then(chatPop); },
+  models: b => {
+    if ($('.mmenu')) return $('.mmenu').remove();
+    const m = document.createElement('div'); m.className = 'mmenu'; m.setAttribute('role', 'menu');
+    m.innerHTML = chatModels().map(x => `<button role="menuitemradio" aria-checked="${x.id === S.state.models.talking}" data-act="talkwith" data-id="${x.id}">${x.id === S.state.models.talking ? i('check') : '<i></i>'}<span><b>${esc(x.name)}</b><small>${esc(x.about)}</small></span></button>`).join('');
+    $('.bar').append(m);
+  },
+  talkwith: b => tryIt(async () => { $('.mmenu')?.remove(); await call('use', { id: b.dataset.id }); S.state = await call('state'); keepDraft(); drawChat(); }),
   temp: () => { S.temp = !S.temp; keepDraft(); drawChat(); },
   new: () => { S.temp = false; S.docs = []; leaveDrawer({ name: 'chat' }); setTimeout(() => $('#text')?.focus(), 60); },
   open: b => { $('#toast').classList.remove('in'); leaveDrawer({ name: 'chat', chat: +b.dataset.id }); },
@@ -748,14 +810,15 @@ const ACT = {
   view: b => go({ name: 'view', file: b.dataset.file, alt: b.dataset.alt, chat: b.dataset.chat ? +b.dataset.chat : null }),
   source: b => { const s = S.msgs.find(m => m.id === +b.dataset.id)?.meta.sources.find(s => s.n === +b.dataset.n); if (s?.article) go({ name: 'article', id: s.article }); else if (s?.url) tryIt(() => openLink(s.url)); },
   get: b => tryIt(async () => { await call('get', { id: b.dataset.id }); awake(); }),
+  'get-stay': b => { closeSheet(); ACT.get(b); toast('Pictures are downloading. I’ll tell you when they’re ready.'); },
   'get-go': b => { closeSheet(); ACT.get(b); go({ name: 'models' }); },
   stopfilm: b => { b.disabled = true; call('stop', { id: +b.dataset.id }); },
   pause: b => call('pause', { id: b.dataset.id }),
   use: b => tryIt(() => call('use', { id: b.dataset.id })),
-  remove: b => confirmSheet(`Remove ${esc(b.dataset.name)}?`, b.dataset.id === 'upgrade' ? 'Wren goes back to the starter. Your chats, pictures and files stay. You can download it again later.' : 'This frees up space. You can download it again later.', 'Remove', () => tryIt(async () => { await call('remove', { id: b.dataset.id }); await starter(); })),
+  remove: b => confirmSheet(`Remove ${esc(b.dataset.name)}?`,  'This frees up space. You can download it again later.', 'Remove', () => tryIt(async () => { await call('remove', { id: b.dataset.id }); await starter(); })),
   rmdoc: b => confirmSheet(`Remove ${esc(b.dataset.name)}?`, 'Wren will no longer be able to read it.', 'Remove', () => tryIt(async () => { await call('remove_doc', { id: +b.dataset.id }); drawLibrary(); })),
   toggle: b => tryIt(async () => { const k = b.dataset.key, on = b.getAttribute('aria-checked') !== 'true'; await call('set', { key: k, value: on ? 'on' : 'off' }); S.state.settings[k] = on ? 'on' : 'off'; b.setAttribute('aria-checked', on); $('.sw', b).classList.toggle('on', on); }),
-  lang: b => { const s = S.state.settings; s.lang = b.dataset.v; s.lang_chosen = true; call('set', { key: 'lang', value: s.lang }); if (view.name === 'settings') drawSettings(); else { keepDraft(); drawChat(); } },
+  lang: b => { const s = S.state.settings; s.lang = b.dataset.v; if (!agreed()) { s.lang_chosen = true; return drawWelcome(); } s.lang_chosen = true; call('set', { key: 'lang', value: s.lang }); if (view.name === 'settings') drawSettings(); else { keepDraft(); drawChat(); } },
   voice: b => { const v = b.dataset.v; S.state.settings.voice = v; call('set', { key: 'voice', value: v }); hush(); drawSettings(); const en = S.state.settings.lang === 'english'; if (v !== 'phone' && voiceItem(en ? 'voice' : 'lessons').installed) sayAloud(en ? 'Hello! This is my voice. What shall we learn today?' : 'Bas itna hi! Ab jo mann kare, mujhse poochho.').catch(toast); },
   vgo: () => runWant(),
   vphone: () => { const m = voiceItem(S.want.id); if (downloading(m.transfer)) toast('The voice keeps downloading.'); runWant(true); },
@@ -885,7 +948,7 @@ dark.addEventListener('change', theme);
 function awake() { native('awake', { on: true })?.catch?.(() => {}); }
 setInterval(() => {
   const m = S.state?.models; if (!m) return;
-  const work = S.busy || [m.upgrade, m.library, m.thinker, m.lessons, m.voice, m.desi, ...m.old].filter(Boolean).some(x => ['get', 'check', 'index'].includes(x.transfer?.state));
+  const work = S.busy || [m.basic, m.advanced, ...m.image, ...m.chat, m.library, m.thinker, m.lessons, m.voice, ...m.old].filter(Boolean).some(x => ['get', 'check', 'index'].includes(x.transfer?.state));
   if (work !== S.awake) { S.awake = work; native('awake', { on: work })?.catch?.(() => {}); }
 }, 2000);
 
@@ -909,10 +972,11 @@ async function starter() {
   S.state = await call('state');
   const unpacking = starter().catch(e => toast(e)); S.starting = unpacking;
   loadAds().catch(() => {});
-  native('ads_start')?.then(r => { S.adChoices = !!r?.choices; if (view.name === 'settings') drawSettings(); }).catch(() => {});
+  if (agreed()) startAds();
   S.films = new Set(S.state.films); S.busy = S.adopt = S.state.busy; // the page can restart while an answer is still being written
   theme(); textSize(sizeNow());
   history.replaceState({ name: 'chat' }, '');
   drawChat();
+  if (agreed()) unpacking.then(chatPop);
   dailyCheck();
 })().catch(e => { $('#app').innerHTML = `<div class="home"><h2>Wren couldn’t start</h2><p class="lead">${esc(e?.message || e)}</p></div>`; });

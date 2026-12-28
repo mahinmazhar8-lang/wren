@@ -287,6 +287,8 @@ class WrenPlugin(private val activity: Activity) : Plugin(activity) {
   /** Unpacks the built-in chat model, which the engine needs as a plain file. */
   @Command
   fun starter(invoke: Invoke) {
+    // the small download comes without the chat model; the app fetches it later
+    if (activity.assets.list("")?.contains("starter.gguf") != true) return invoke.resolve()
     thread {
       try {
         val out = File(File(activity.dataDir, "models").apply { mkdirs() }, "starter.gguf")

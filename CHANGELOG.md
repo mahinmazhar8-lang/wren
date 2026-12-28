@@ -10,6 +10,8 @@
 - Videos are made about three times faster, in the background, with a notification when they are ready
 - Watch a video while the rest of it is being made; playback speed and download in its menu
 - Temporary chats that are erased when you leave them, pinned chats, and a chat list you can swipe in
+- Much smaller app: 49 MB, with two downloads: Starter, and Advanced for harder questions, with a switch between them
+- Terms and privacy policy when the app is first opened
 - Text size slider that changes the whole app as you drag
 - Real photos in presentations when online, pictures made by Wren when not
 

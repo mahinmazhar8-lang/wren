@@ -118,7 +118,7 @@ impl App {
 
     /// Answers that need no model: worked sums, ready lessons, and the encyclopedia. True if it answered.
     pub(crate) fn quick(&self, reply: i64, asked: &str, lang: Lang, q: &str, style: Style, research: bool, again: bool) -> R<bool> {
-        if research && self.unlocked() {
+        if research && self.smart() {
             return Ok(false);
         }
         let more = |topic: &str| json!(topic);
@@ -132,7 +132,7 @@ impl App {
             return Ok(true);
         }
         // "try again" on a ready-made answer asks the model for its own words
-        if again && self.unlocked() {
+        if again && self.smart() {
             return Ok(false);
         }
         let topic = if research { intent::research(q).unwrap_or(q.into()) } else { q.to_string() };
@@ -143,7 +143,7 @@ impl App {
             self.save_answer(reply, &l.answer(style), &json!({"lesson": l.title, "more": more(&l.title)}))?;
             return Ok(true);
         }
-        if self.unlocked() {
+        if self.smart() {
             return Ok(false);
         }
         // the starter model is too small to know facts, so the encyclopedia speaks for it
@@ -152,7 +152,7 @@ impl App {
             let mut text = format!("**{}**\n\n", if style == Style::Caveman { lesson::caveman(&l.hook) } else { l.hook.clone() });
             text += &l.points.iter().take(4).map(|p| format!("- {}", l.line(p, style))).collect::<Vec<_>>().join("\n");
             if in_hindi {
-                text = "Yeh jaankari mere paas English mein hai. Hinglish mein jawab chahiye toh Models se “Hinglish chat” le lo.".to_string() + "\n\n" + &text;
+                text = "Yeh jaankari mere paas English mein hai. Hinglish mein jawab chahiye toh Models se “Advanced” le lo.".to_string() + "\n\n" + &text;
             }
             self.save_answer(reply, &text, &json!({"fact": {"title": l.title, "article": l.article}, "more": more(&l.title)}))?;
             return Ok(true);
@@ -203,13 +203,15 @@ impl App {
         *lock(&self.recorded) = recorded::Pack::open(&self.lessons_file()).ok();
     }
     /// Fetches the recorded lessons. Resumes where it stopped.
-    pub(crate) fn get_lessons(self: &Arc<Self>, flag: &AtomicBool) -> R<bool> {
+    pub(crate) fn get_lessons(self: &Arc<Self>, shown: &str, base: u64, flag: &AtomicBool) -> R<bool> {
         let (to, size) = (self.lessons_file(), recorded::size());
         let part = self.dir.join("models").join("lesson-voice.part");
         self.need_space(size)?;
-        self.track("lessons", |t| t.total = size);
+        if shown == "lessons" {
+            self.track(shown, |t| t.total = size);
+        }
         {
-            let mut meter = self.meter("lessons", 0, flag);
+            let mut meter = self.meter(shown, base, flag);
             if let net::Got::Paused = net::download(&recorded::url(), &part, size, &recorded::sha(), &mut meter)? {
                 return Ok(false);
             }
@@ -404,7 +406,7 @@ impl App {
         if self.unlocked() {
             self.step(reply, "Writing the lesson…");
             let facts = art.as_ref().map(|a| format!("Facts from an encyclopedia ({}): {}\n\n", clean(&a.1), clean(&library::chunks(&a.2, 1500).into_iter().next().unwrap_or_default()))).unwrap_or_default();
-            let hi = lang.is_hi() && self.speaks_hindi();
+            let hi = lang.is_hi() && self.best("chat").is_some_and(|m| m.id == DESI);
             let tongue = if hi { "\n\nWrite every sentence in Hinglish: simple Hindi in English letters mixed with easy English words, the way Indian students talk. Never use Devanagari. Keep the words HOOK, REMEMBER and JOKE, and keep the key words in English." } else { "" };
             let prompt = format!(
                 "{facts}Write a very short lesson about: {}\n\nUse exactly this format, plain text, one item per line:\nHOOK: one surprising sentence about it\n\
@@ -423,7 +425,7 @@ impl App {
                 return Ok(l);
             }
         }
-        Err(if self.unlocked() { format!("I couldn’t find enough about “{name}”. Try other words.") } else { format!("I don’t know enough about “{name}” yet. The upgrade in Models covers many more topics.") })
+        Err(if self.unlocked() { format!("I couldn’t find enough about “{name}”. Try other words.") } else { format!("I don’t know enough about “{name}” yet. Advanced in Models covers many more topics.") })
     }
 
     pub(crate) fn teach(self: &Arc<Self>, chat: i64, user: i64, reply: i64, kind: &str, again: bool, online: bool) -> R<()> {

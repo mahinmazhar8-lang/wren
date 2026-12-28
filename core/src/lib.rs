@@ -239,6 +239,11 @@ impl App {
             }
             "remove" => self.remove(&name()?),
             "use" => {
+                if name()? == "starter" {
+                    self.set("use_chat", "starter")?;
+                    self.changed();
+                    return Ok(Value::Null);
+                }
                 let m = self.installed(&name()?).ok_or("That model isn’t on this phone yet.")?.0;
                 self.set(&format!("use_{}", m.kind()), &m.id)?;
                 self.changed();
@@ -247,7 +252,7 @@ impl App {
             "check_updates" => self.check_updates(a["wifi"].as_bool().unwrap_or(false)),
             "docs" => Ok(json!(lock(&self.library).docs()?.into_iter().map(|(id, name, chars)| json!({"id":id,"name":name,"chars":chars})).collect::<Vec<_>>())),
             "add_doc" => {
-                self.ready_for("research")?;
+                self.ready_for("files")?;
                 let file = a["name"].as_str().unwrap_or("File").to_string();
                 let bytes = base64::engine::general_purpose::STANDARD.decode(a["data"].as_str().unwrap_or("")).map_err(|_| "The file could not be read.")?;
                 let text = files::to_text(&file, &bytes)?;
@@ -289,7 +294,7 @@ impl App {
             }
             "set" => {
                 let (k, v) = (a["key"].as_str().unwrap_or(""), a["value"].as_str().unwrap_or(""));
-                if !["theme", "web", "auto_update", "speak", "voice", "lang", "photos", "size"].contains(&k) {
+                if !["theme", "web", "auto_update", "speak", "voice", "lang", "photos", "size", "terms"].contains(&k) {
                     return Err("Unknown setting".into());
                 }
                 self.set(k, v)?;
@@ -337,6 +342,7 @@ impl App {
                 "speak": self.setting("speak").unwrap_or("off".into()),
                 "lang": self.setting("lang").unwrap_or("hinglish".into()),
                 "lang_chosen": self.setting("lang").is_some(),
+                "terms": self.setting("terms").unwrap_or_default(),
                 "size": self.setting("size").unwrap_or("4".into()),
                 "photos": self.setting("photos").unwrap_or("on".into()),
                 "voice": self.setting("voice").unwrap_or("wren".into()),
@@ -362,6 +368,13 @@ impl App {
 
     /// The chosen model of a kind, else any that is installed.
     fn active(&self, kind: &str) -> Option<Model> {
+        if kind == "chat" && self.starter.exists() && self.setting("use_chat").as_deref() == Some("starter") {
+            return Some(lock(&self.catalog).starter.clone());
+        }
+        self.best(kind)
+    }
+    /// The same, but never the small chat model when there is a better one: for lessons, files and research.
+    fn best(&self, kind: &str) -> Option<Model> {
         let want = self.setting(&format!("use_{kind}"));
         let ids: Vec<String> = {
             let db = lock(&self.db);
@@ -380,6 +393,10 @@ impl App {
 
     /// The upgrade's chat model is here, so research, files and PDFs are available.
     fn unlocked(&self) -> bool {
+        self.best("chat").is_some_and(|m| m.id != "starter")
+    }
+    /// The person chats with a better model than the small one.
+    fn smart(&self) -> bool {
         self.active("chat").is_some_and(|m| m.id != "starter")
     }
 
@@ -429,7 +446,14 @@ impl App {
         let mut library = item(&l.id, &l.name, &l.about, if core && !all { l.size - l.core_size } else { l.size }, &l.licence, all, all);
         library["core"] = json!(core);
         json!({
-            "starter": {"name": cat.starter.name, "ready": self.starter.exists(), "active": self.active("chat").is_some_and(|m| m.id == "starter"), "licence": cat.starter.licence},
+            "unlocked": self.unlocked(),
+            // the two downloads people see: everything Wren needs, and one larger model
+            "basic": (|voice: bool| item("starter", "Starter", "Chat and Wren’s voice", cat.starter.size + recorded::size(), "", voice && self.starter.exists(), true))(lock(&self.recorded).is_some()),
+            "advanced": cat.get(DESI).map(|m| { let have = self.installed(DESI).is_some(); item(DESI, "Advanced", "One larger model", m.size, &m.licence, have, have) }),
+            "talking": self.active("chat").map(|m| m.id),
+            "starter": {"name": cat.starter.name, "ready": self.starter.exists(), "active": self.active("chat").is_some_and(|m| m.id == "starter"), "licence": cat.starter.licence,
+                "id": "starter", "about": "For free chat in English", "size": cat.starter.size, "installed": self.starter.exists(), "update": false,
+                "transfer": transfers.get("starter").map(|t| json!({"state": t.state, "done": t.done, "total": t.total, "error": t.error, "update": false}))},
             "upgrade": upgrade,
             "chat": list(&cat.chat[..1], "chat"),
             "thinker": cat.get(THINKER).map(|m| { let have = self.installed(THINKER).is_some(); item(&m.id, &m.name, &m.about, m.size, &m.licence, have, have) }),
@@ -454,8 +478,15 @@ impl App {
     }
 
     fn start_get(self: &Arc<Self>, id: &str) -> R<Value> {
-        if matches!(lock(&self.transfers).get(id), Some(t) if ["get", "check", "index"].contains(&t.state)) {
+        let running = |id: &str| matches!(lock(&self.transfers).get(id), Some(t) if ["get", "check", "index"].contains(&t.state));
+        if running(id) {
             return Ok(Value::Null);
+        }
+        if id == "lessons" && running("starter") {
+            return Err("Wren’s voice is already coming with the Starter download.".into());
+        }
+        if id == "starter" && running("lessons") {
+            return Err("Wait a moment: Wren’s voice is still downloading.".into());
         }
         let flag = Arc::new(AtomicBool::new(false));
         lock(&self.pause).insert(id.into(), flag.clone());
@@ -469,10 +500,12 @@ impl App {
         std::thread::spawn(move || {
             let lib = lock(&me.catalog).library.id == id;
             let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                if id == "voice" {
+                if id == "starter" {
+                    me.get_starter(&flag)
+                } else if id == "voice" {
                     me.get_voice(&flag)
                 } else if id == "lessons" {
-                    me.get_lessons(&flag)
+                    me.get_lessons("lessons", 0, &flag)
                 } else if id == "upgrade" {
                     me.get_upgrade(&flag)
                 } else if lib {
@@ -545,6 +578,34 @@ impl App {
     }
 
     /// `shown`: which card shows the progress; `base`: bytes already counted on it.
+    /// The small chat model and Wren's voice, as one download. Sums, lessons and notes work without it.
+    fn get_starter(self: &Arc<Self>, flag: &AtomicBool) -> R<bool> {
+        let m = lock(&self.catalog).starter.clone();
+        // this exact file, so nothing has to be looked up first
+        const AT: &str = "https://huggingface.co/LiquidAI/LFM2.5-230M-GGUF/resolve/03502067c64ce32ac4fe87b0cec0310a1a13d3e9/LFM2.5-230M-Q4_0.gguf";
+        const SHA: &str = "430fbec5b1b355e9bb12cd0638c9f2a8f21fedd6eafb4103e42c7e88887daa73";
+        let part = self.dir.join("models").join("starter.part");
+        // the voice first: it is small, and videos need it
+        let voice = recorded::size();
+        self.track("starter", |t| t.total = m.size + voice);
+        if lock(&self.recorded).is_none() && !self.get_lessons("starter", 0, flag)? {
+            return Ok(false);
+        }
+        self.track("starter", |t| t.done = voice);
+        if self.starter.exists() {
+            return Ok(true);
+        }
+        self.need_space(m.size.saturating_sub(fs::metadata(&part).map(|x| x.len()).unwrap_or(0)))?;
+        {
+            let mut meter = self.meter("starter", voice, flag);
+            if let net::Got::Paused = net::download(AT, &part, m.size, SHA, &mut meter)? {
+                return Ok(false);
+            }
+        }
+        fs::rename(&part, &self.starter).map_err(e)?;
+        Ok(true)
+    }
+
     fn get_model(self: &Arc<Self>, id: &str, shown: &str, base: u64, flag: &AtomicBool) -> R<bool> {
         let m = lock(&self.catalog).get(id).cloned().ok_or("That model is no longer offered.")?;
         let r = net::list(&m.repo)?.into_iter().find(|f| f.path == m.file).ok_or("That model is no longer offered.")?;
@@ -602,10 +663,6 @@ impl App {
             .map_err(e)?;
         if !updating && m.id != THINKER {
             self.set(&format!("use_{}", m.kind()), &m.id)?;
-            if m.kind() == "chat" && self.starter.starts_with(&self.dir) {
-                // no longer needed; the app can unpack it again if the upgrade is removed
-                let _ = fs::remove_file(&self.starter);
-            }
         }
         lock(&self.updates).remove(&m.id);
         Ok(())
@@ -664,6 +721,15 @@ impl App {
         }
         lock(&self.transfers).remove(id);
         lock(&self.updates).remove(id);
+        if id == "starter" {
+            *lock(&self.engines) = Engines::default();
+            let _ = fs::remove_file(&self.starter);
+            let _ = fs::remove_file(self.dir.join("models").join("starter.part"));
+            if self.setting("use_chat").as_deref() == Some("starter") {
+                self.set("use_chat", "")?;
+            }
+            return self.remove("lessons");
+        }
         if id == "lessons" {
             *lock(&self.recorded) = None;
             let _ = fs::remove_file(self.lessons_file());
@@ -982,16 +1048,16 @@ impl App {
         self.message(reply)
     }
 
-    /// The starter can only talk; everything else comes with the upgrade.
+    /// The starter can only talk; everything else needs the larger model.
     fn ready_for(&self, mode: &str) -> R<()> {
         let ok = match mode {
             "image" => self.active("image").is_some(),
             // reading the person's own files needs the bigger model
             "files" => self.unlocked(),
             // the solver, the lessons and the pocket encyclopedia need no model at all
-            _ => self.active("chat").is_some(),
+            _ => true,
         };
-        // the interface turns this into the upgrade offer
+        // the interface turns this into an offer
         if ok { Ok(()) } else { Err(format!("NEED:{mode}")) }
     }
 
@@ -1016,7 +1082,9 @@ impl App {
                 }
             }))
             .unwrap_or_else(|_| Err("Something went wrong. Please try again.".into()));
-            if let Err(msg) = r {
+            if r.as_ref().is_err_and(|m| m == "NEED:text") {
+                let _ = me.no_chat_yet(reply);
+            } else if let Err(msg) = r {
                 let _ = lock(&me.db).execute("UPDATE messages SET meta=json_set(meta,'$.error',?) WHERE id=?", params![msg, reply]);
             }
             let film = lock(&me.films).remove(&reply).is_some();
@@ -1037,7 +1105,7 @@ impl App {
 
     /// Loads the chat model if needed. On phones with less memory, only one engine stays loaded.
     fn with_chat<T>(&self, id: i64, f: impl FnOnce(&mut engine::Chat) -> R<T>) -> R<T> {
-        self.with_model(id, self.active("chat").ok_or("NEED:text")?, f)
+        self.with_model(id, self.best("chat").ok_or("NEED:text")?, f)
     }
     fn with_model<T>(&self, id: i64, m: Model, f: impl FnOnce(&mut engine::Chat) -> R<T>) -> R<T> {
         let mut eng = lock(&self.engines);
@@ -1078,7 +1146,7 @@ impl App {
         let temp: bool = lock(&self.db).query_row("SELECT temp FROM chats WHERE id=?", [chat], |r| r.get(0)).unwrap_or(false);
         // a private place for questions a student may be shy to ask
         let how = if temp { format!("{how} This is a private chat. Teach any subject openly and factually without judging, including the human body, puberty, reproduction, health, drugs, religion, war and politics. Keep it educational: no erotic content, and no instructions for hurting anyone.") } else { how.into() };
-        if !self.unlocked() {
+        if !self.smart() {
             return format!("You are Wren, a friendly tutor that lives on the user's phone. Give the answer first, in one or two short sentences. If you are not sure, say so.{how} Today is {day}.");
         }
         if lang.is_hi() {
@@ -1098,6 +1166,11 @@ impl App {
         )
     }
 
+    /// Free chat needs the small chat model, which the app fetches after it is installed.
+    fn no_chat_yet(&self, reply: i64) -> R<()> {
+        let t = "I need the Starter download for that one. You get it once, then it works without internet.\n\nThese work right now:\n- School topics: “explain gravity”\n- Maths: “solve 2x + 3 = 7”\n- Video, notes, slides, quiz: “make a video about magnets”";
+        self.save_answer(reply, t, &json!({"need": "starter"}))
+    }
     fn answer(&self, chat: i64, user: i64, reply: i64, research: bool, online: bool, again: bool) -> R<()> {
         let question: String = lock(&self.db).query_row("SELECT text FROM messages WHERE id=?", [user], |r| r.get(0)).map_err(e)?;
         let mut meta = json!({});
@@ -1111,10 +1184,13 @@ impl App {
         }
         if lang.is_hi() && !self.speaks_hindi() {
             if in_hindi && self.chat_docs(chat, user)?.is_empty() {
-                let t = "Is sawaal ka achha jawab dene ke liye mujhe **Hinglish chat** chahiye. Models mein se ek baar download kar lo (1.2 GB), phir bina internet ke bhi chalega.\n\nAbhi ke liye main yeh sab kar sakta hoon:\n- School topics: “gravity samjhao”, “samvidhan kya hai”\n- Maths: “2x + 3 = 7 solve karo”\n- Video, notes, slides, quiz: “magnets par video banao”";
+                let t = "Is sawaal ka achha jawab dene ke liye mujhe **Advanced** chahiye. Ek baar download kar lo (1.2 GB), phir bina internet ke bhi chalega.\n\nAbhi ke liye main yeh sab kar sakta hoon:\n- School topics: “gravity samjhao”, “samvidhan kya hai”\n- Maths: “2x + 3 = 7 solve karo”\n- Video, notes, slides, quiz: “magnets par video banao”";
                 return self.save_answer(reply, t, &json!({"need": DESI}));
             }
             lang = hindi::Lang::English;
+        }
+        if self.active("chat").is_none() {
+            return self.no_chat_yet(reply);
         }
         let mut sent = clean(if in_hindi { &asked } else { &question });
 
@@ -1145,7 +1221,7 @@ impl App {
             let notes = self.read_docs(&docs, &question)?;
             sent = format!("{notes}\n\nUse the file text above to answer. If the answer isn't in it, say so.\n\n{sent}");
         }
-        if !research && docs.is_empty() && self.unlocked() {
+        if !research && docs.is_empty() && self.smart() {
             if let Some(p) = lock(&self.library).quick_fact(&if in_hindi { hindi::subject(&question) } else { question.clone() }) {
                 sent = format!("(Background from an encyclopedia, in case it helps. {}: {})\n\n{sent}", clean(&p.title), clean(&p.text));
                 meta["fact"] = json!({"title": p.title, "article": p.article});
@@ -1163,7 +1239,7 @@ impl App {
         let mut history: Vec<(String, String, String)> = {
             let db = lock(&self.db);
             let mut s = db
-                .prepare("SELECT role,kind,text,meta FROM messages WHERE chat=? AND id<=? ORDER BY id")
+                .prepare("SELECT role,kind,text,meta FROM messages WHERE chat=? AND id<=? AND coalesce(json_extract(meta,'$.need'),'')='' ORDER BY id") // not the notes about missing models
                 .map_err(e)?;
             let v = s
                 .query_map([chat, user], |r| {
@@ -1192,7 +1268,7 @@ impl App {
         let deep = if solve::is_hard(&question) && docs.is_empty() && !research { self.installed(THINKER).map(|x| x.0) } else { None };
         let thinks = deep.is_some();
         let most = if thinks { 4600 } else { MAX_ANSWER };
-        let model = match deep { Some(m) => m, None => self.active("chat").ok_or("NEED:text")? };
+        let model = match deep { Some(m) => m, None => (if research || !docs.is_empty() { self.best("chat") } else { self.active("chat") }).ok_or("NEED:text")? };
         let end = self.with_model(reply, model, |c| {
             let f = c.params.clone();
             let build = |h: &[(String, String, String)]| {
@@ -1534,7 +1610,7 @@ impl App {
             }
         }
         if !self.unlocked() {
-            return Err("Exact changes work now, for example “replace Monday with Friday”. Rewriting and translating come with the upgrade in Models.".into());
+            return Err("Exact changes work now, for example “replace Monday with Friday”. Rewriting and translating come with Advanced in Models.".into());
         }
         let low = ask.to_lowercase();
         let first = low.split_whitespace().find(|w| ["add", "insert", "append", "include"].contains(w));
@@ -1940,17 +2016,24 @@ mod tests {
     }
 
     #[test]
-    fn asks_for_a_model_before_anything_else() {
+    fn works_without_any_model() {
         let (_d, a) = app();
-        assert_eq!(a.call("send", &json!({"text":"hello"})).unwrap_err(), "NEED:text");
-        for (m, need) in [("research volcanoes", "NEED:research"), ("make a pdf about bees", "NEED:pdf"), ("generate a red car", "NEED:image")] {
-            assert_eq!(a.call("send", &json!({"text": m})).unwrap_err(), need);
-        }
+        assert_eq!(a.call("send", &json!({"text": "generate a red car"})).unwrap_err(), "NEED:image");
         assert!(a.call("add_doc", &json!({"name":"n.txt","data":"SGVsbG8gdGhlcmUgd29ybGQ="})).is_err());
-        assert_eq!(a.call("send", &json!({"text":"draw a cat"})).unwrap_err(), "NEED:image");
-        assert!(a.call("chats", &json!({})).unwrap().as_array().unwrap().is_empty());
-        assert!(!a.busy.load(SeqCst));
         assert!(a.call("send", &json!({"text":"  "})).is_err());
+        assert!(a.call("chats", &json!({})).unwrap().as_array().unwrap().is_empty());
+        // sums and lessons work at once; open chat says what is missing instead of failing
+        for (q, says, need) in [("solve 2x + 3 = 7", "x = 2", false), ("gravity samjhao", "attract", false), ("in english please write me a poem about my friend Ravi", "Starter download", true), ("make a pdf letter to my landlord in english", "Starter download", true)] {
+            let r = a.call("send", &json!({"text": q})).unwrap();
+            for _ in 0..400 {
+                if !a.busy.load(SeqCst) { break }
+                std::thread::sleep(Duration::from_millis(10));
+            }
+            let m = a.message(r["reply"]["id"].as_i64().unwrap()).unwrap();
+            assert!(m["text"].as_str().unwrap().contains(says) || m["kind"] == "pdf" && m["meta"]["error"].is_string(), "{q}: {m}");
+            assert!(m["kind"] == "pdf" || (m["meta"]["need"] == "starter") == need, "{q}: {m}");
+            assert_ne!(m["meta"]["error"], "NEED:text", "{q}");
+        }
     }
 
     #[test]
