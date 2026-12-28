@@ -3,6 +3,8 @@
 
   pip install fonttools svgelements
   scripts/make-assets.py icons <folder of the @tabler/icons npm package>
+  scripts/make-assets.py crayons <folder of the @iconify-json/fluent-emoji-flat npm package>
+  scripts/make-assets.py notes <patrick-hand .woff2> <kalam 700 .woff2>
   scripts/make-assets.py fonts <Caveat[wght].ttf> <DejaVuSans.ttf>
   scripts/make-assets.py pocket <library.db with Simple English Wikipedia imported>
 """
@@ -70,6 +72,67 @@ def icons(src):
     z = zlib.compress(bytes(b), 9)
     (OUT / "icons.bin").write_bytes(z)
     print(len(rows), "icons", len(b), "->", len(z), "bytes")
+
+
+def crayons(src):
+    """Coloured pictures for the handmade notes: filled shapes on a 0..32 grid, stored as numbers from 0 to 65535."""
+    from svgelements import SVG, Path as P, Shape, Move, Close, Line as L, CubicBezier as C, QuadraticBezier as Q, Arc, Color
+    import io
+    full = json.load(open(f"{src}/icons.json"))
+    people = "(man|woman)-(?!teacher|scientist|farmer|student|astronaut|cook|health-worker|police-officer|firefighter|judge|running$|walking$|swimming|biking|running-facing-right)"
+    # nothing that doesn't belong in an app for children
+    skip = re.compile(r"-(light|medium|medium-light|medium-dark|dark)$|^(flag|kiss|couple-with|family|clock-|keycap|japanese-|input-|" + people + r"|middle-finger|cigarette|beer|clinking|cocktail|wine|tumbler|bottle-with|bikini|one-piece|briefs|coffin|funeral|headstone|slot-machine|joker|water-pistol|love-hotel|pregnant|breast|biting-lip|kitchen-knife|dagger|sake|no-one-under|lipstick|mahjong|flower-playing|transgender|womens-room|mens-room|person-in-steamy|person-getting|person-with-b|person-zombie|person-superv|person-vampire|ophiuchus|.*-button$|.*-heart-eyes$)")
+    rows = []
+    for name, v in full["icons"].items():
+        if skip.search(name) or v.get("hidden"):
+            continue
+        w, h = v.get("width", full.get("width", 32)), v.get("height", full.get("height", 32))
+        if any(t in v["body"] for t in ("<filter", "clipPath", "<use", "Gradient")):
+            continue
+        shapes = []
+        svg = SVG.parse(io.StringIO(f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{v["body"]}</svg>'), reify=True)
+        for e in svg.elements():
+            if not isinstance(e, Shape) or e.fill is None or e.fill.value is None:
+                continue
+            p, out = abs(P(e)), []
+            k = lambda q: tuple(max(0, min(65535, round((c + 2) / 36 * 65535))) for c in (q.x * 32 / max(w, h), q.y * 32 / max(w, h)))
+            for g in p:
+                if isinstance(g, Move): out.append((0, [g.end]))
+                elif isinstance(g, Close): out.append((3, []))
+                elif isinstance(g, L): out.append((1, [g.end]))
+                elif isinstance(g, C): out.append((2, [g.control1, g.control2, g.end]))
+                elif isinstance(g, Q): out.append((2, [g.start + (g.control - g.start) * (2 / 3), g.end + (g.control - g.end) * (2 / 3), g.end]))
+                elif isinstance(g, Arc): out += [(2, [c.control1, c.control2, c.end]) for c in g.as_cubic_curves()]
+            a = e.fill.opacity * float(e.values.get("opacity", 1) or 1)
+            shapes.append((e.fill.red, e.fill.green, e.fill.blue, round(a * 255), 1 if e.values.get("fill-rule") == "evenodd" else 0, [(c, [k(q) for q in q_]) for c, q_ in out]))
+        if shapes:
+            rows.append((name, shapes))
+    b = bytearray(struct.pack("<H", len(rows)))
+    for name, shapes in rows:
+        r = bytearray([len(shapes)])
+        for red, green, blue, a, eo, cmds in shapes:
+            r += bytes([red, green, blue, a, eo]) + struct.pack("<H", len(cmds)) + bytes(c for c, _ in cmds)
+            for _, q in cmds:
+                for x, y in q:
+                    r += struct.pack("<HH", x, y)
+        b += bytes([len(name)]) + name.encode() + struct.pack("<I", len(r)) + r
+    z = zlib.compress(bytes(b), 9)
+    (OUT / "crayons.bin").write_bytes(z)
+    (OUT / "crayons.txt").write_text(" ".join(n for n, _ in rows))
+    print(len(rows), "pictures", len(b), "->", len(z), "bytes")
+
+
+def notes(body, heads):
+    """The two pens of the handmade notes (both Open Font License)."""
+    from fontTools.ttLib import TTFont
+    for src, to in ((body, "note.ttf"), (heads, "head.ttf")):
+        f = TTFont(src)
+        f.flavor = None
+        for t in ("GPOS", "GSUB", "GDEF", "DSIG"):
+            if t in f:
+                del f[t]
+        f.save(OUT / to)
+        print(to, (OUT / to).stat().st_size)
 
 
 def fonts(hand, maths):
@@ -148,4 +211,4 @@ def pocket(db):
 
 
 if __name__ == "__main__":
-    {"icons": icons, "fonts": fonts, "pocket": pocket}[sys.argv[1]](*sys.argv[2:])
+    {"icons": icons, "crayons": crayons, "notes": notes, "fonts": fonts, "pocket": pocket}[sys.argv[1]](*sys.argv[2:])

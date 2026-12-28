@@ -58,6 +58,9 @@ fn dict() -> &'static Dict {
                 _ => { d.roman.insert(h, r.into()); }
             }
         }
+        for (r, h) in include_str!("../assets/say-hi.txt").lines().filter_map(|l| l.split_once(' ')) {
+            d.deva.insert(r.into(), h.into());
+        }
         // वीडियो goes back to "video"
         for (r, h) in loans.lines().filter_map(|l| l.split_once(' ')) {
             let old = d.roman.get(&bare(h)).is_some_and(|x| lesson_words().contains(x.as_str()));
@@ -220,7 +223,9 @@ pub fn english(text: &str) -> Option<String> {
         return None;
     }
     let text = if hi { roman(text) } else { text.to_string() };
-    let low = text.to_lowercase().replace(['?', '!', ',', '"', '“', '”', '।'], " ");
+    // the commas of a sum keep its parts apart: "x >= 0, y >= 0"
+    let sum = text.contains(['=', '<', '>', '≤', '≥', '∫']);
+    let low = text.to_lowercase().replace(['?', '!', '"', '“', '”', '।'], " ").replace(',', if sum { ", " } else { " " });
     let low = low.trim_end_matches(['.', ' ']).to_string();
     let mut s = format!(" {} ", low.split_whitespace().collect::<Vec<_>>().join(" "));
     // how to say it
@@ -451,7 +456,21 @@ pub fn caveman(s: &str) -> String {
 /// The solver's steps in Hinglish. {} stands for anything.
 const STEPS: &str = include_str!("../assets/steps-hi.txt");
 
+fn pairs() -> &'static std::sync::Mutex<HashMap<String, String>> {
+    static P: OnceLock<std::sync::Mutex<HashMap<String, String>>> = OnceLock::new();
+    P.get_or_init(Default::default)
+}
+/// Remembers the Hinglish of a sentence the solver has just written in English.
+pub fn pair(en: &str, hi: &str) {
+    let mut p = pairs().lock().unwrap_or_else(|e| e.into_inner());
+    if !p.contains_key(en) {
+        p.insert(en.into(), hi.into());
+    }
+}
 pub fn step(s: &str) -> String {
+    if let Some(h) = pairs().lock().unwrap_or_else(|e| e.into_inner()).get(s) {
+        return h.clone();
+    }
     static T: OnceLock<Vec<(Vec<&'static str>, &'static str)>> = OnceLock::new();
     let t = T.get_or_init(|| STEPS.lines().filter_map(|l| l.split_once(" | ")).map(|(a, b)| (a.split("{}").collect(), b)).collect());
     'next: for (parts, hi) in t {
@@ -527,7 +546,7 @@ fn english_sounds(s: &str) -> String {
 /// Right spelling, wrong word: these only show in the whole sentence ("seedhi" is straight, but also a ladder).
 const CONTEXT: &[(&str, &str)] = &[
     (" है की ", " है कि "), (" हैं की ", " हैं कि "), ("समझाया की ", "समझाया कि "), ("सीखते हैं की ", "सीखते हैं कि "), ("नहीं होती की ", "नहीं होती कि "), ("न चले की ", "न चले कि "), ("नहीं बोलता की ", "नहीं बोलता कि "), ("हुई नहीं की ", "हुई नहीं कि "),
-    ("घूमी हुई सीधी", "घूमी हुई सीढ़ी"), ("नहीं, सीधी की तरह", "नहीं, सीढ़ी की तरह"), ("pएच", "पी एच"), (" गुणा a", " गुणा ए"), (" बटा दो a", " बटा दो ए"), ("चार एसी बटा", "चार ए सी बटा"), ("a स्क्वेयर", "ए स्क्वेयर"), ("a एक्स", "ए एक्स"),
+    ("घूमी हुई सीधी", "घूमी हुई सीढ़ी"), ("नहीं, सीधी की तरह", "नहीं, सीढ़ी की तरह"), ("pएच", "पी एच"), ("इस सीधी की", "इस सीढ़ी की"), ("सीधी को सीढ़ी", "सीढ़ी को सीढ़ी"), (" गुणा a", " गुणा ए"), (" बटा दो a", " बटा दो ए"), ("चार एसी बटा", "चार ए सी बटा"), ("a स्क्वेयर", "ए स्क्वेयर"), ("a एक्स", "ए एक्स"),
     ("का थे एंड", "का द एंड"), ("एक,पचास", "एक इज़ टू पचास"), ("तो माप का", "तो मैप का"), ("और माप में", "और मैप में"), ("साधे", "साढ़े"), ("गिना भूल", "गिनना भूल"), ("तीन डी शेप्स", "थ्री डी शेप्स"), ("मोहनजो-डरो", "मोहनजोदड़ो"), ("कीचड़ भारी", "कीचड़ भरी"),
     ("पत्तियों में लपेट", "पट्टियों में लपेट"), ("गई भी अब", "गाय भी अब"), ("को उधर मत", "को उधार मत"), ("सिर्फ दांत सको", "सिर्फ डांट सको"), ("पता पूरा दिन", "पत्ता पूरा दिन"), ("बैल ने", "बेल ने"), ("फैल हु", "फेल हु"), ("ट्राई, फैल", "ट्राई, फेल"), ("ज़ीरो का उसे", "ज़ीरो का यूज़"),
     ("हवा भारी होती", "हवा भरी होती"), ("हज़ार टोन", "हज़ार टन"), ("सिलाई का सम्मान", "सिलाई का सामान"), ("टीबीस", "टी ट्वेंटी"), ("दो बराबर प्रेज़ेंट", "डू बराबर प्रेज़ेंट"), ("रन, इट, थिंक, इस", "रन, ईट, थिंक, इज़"), ("साइबरक्राइम.गव.इन", "साइबरक्राइम डॉट गव डॉट इन"), ("साइबरक्राइम. गव. इन", "साइबरक्राइम डॉट गव डॉट इन"), ("डॉ.", "डॉक्टर"), ("एम. एस.", "एम एस"), ("बी. आर.", "बी आर"),
@@ -536,8 +555,111 @@ const CONTEXT: &[(&str, &str)] = &[
 pub fn spoken(s: &str) -> String {
     CONTEXT.iter().fold(spelled(s), |t, (a, b)| t.replace(a, b))
 }
+/// The signs of higher maths as words: "∫₀^(π/2) sin⁻¹x dx" is "integral 0 se π/2 tak sin inverse x d x".
+fn signs(s: &str) -> String {
+    const UP: &str = "⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿˣᵃ⁽⁾";
+    const UPS: &str = "0123456789-+nxa()";
+    const LOW: &str = "₀₁₂₃₄₅₆₇₈₉₋ᵢ";
+    const LOWS: &str = "0123456789-i";
+    let c: Vec<char> = s.chars().collect();
+    let at = |set: &str, plain: &str, c: char| set.chars().position(|x| x == c).and_then(|i| plain.chars().nth(i));
+    let word = |t: &str| t.replace('-', " minus ").replace('+', " plus ").replace(['(', ')'], " ");
+    let mut o = String::new();
+    let mut i = 0;
+    while i < c.len() {
+        if c[i] == '∫' || c[i] == ']' && c.get(i + 1).is_some_and(|x| at(LOW, LOWS, *x).is_some()) {
+            let sum = c[i] == '∫';
+            i += 1;
+            let mut lo = String::new();
+            while let Some(d) = c.get(i).and_then(|x| at(LOW, LOWS, *x)) {
+                lo.push(d);
+                i += 1;
+            }
+            let mut hi = String::new();
+            while let Some(d) = c.get(i).and_then(|x| at(UP, UPS, *x)) {
+                hi.push(d);
+                i += 1;
+            }
+            if hi.is_empty() && !lo.is_empty() && c.get(i) == Some(&'^') {
+                i += 1;
+                if c.get(i) == Some(&'(') {
+                    let mut depth = 0;
+                    while i < c.len() {
+                        depth += (c[i] == '(') as i32 - (c[i] == ')') as i32;
+                        i += 1;
+                        if depth == 0 {
+                            break;
+                        }
+                        if !(depth == 1 && c[i - 1] == '(') {
+                            hi.push(c[i - 1]);
+                        }
+                    }
+                } else {
+                    while i < c.len() && !c[i].is_whitespace() {
+                        hi.push(c[i]);
+                        i += 1;
+                    }
+                }
+            }
+            o += if sum { " integral " } else { " " };
+            if !lo.is_empty() {
+                o += &format!("{} se {} tak ", word(&lo), word(&hi));
+            }
+            continue;
+        }
+        if at(UP, UPS, c[i]).is_some() && !(matches!(c[i], '²' | '³') && !c.get(i + 1).is_some_and(|n| at(UP, UPS, *n).is_some())) {
+            let mut t = String::new();
+            while let Some(d) = c.get(i).and_then(|x| at(UP, UPS, *x)) {
+                t.push(d);
+                i += 1;
+            }
+            // a charge like H⁺ is not a power
+            o += &if t == "-1" && ["sin", "cos", "tan"].iter().any(|f| o.ends_with(f)) { " inverse ".into() } else if t == "+" || t == "-" { word(&t) } else { format!(" ki power {} ", word(&t)) };
+            continue;
+        }
+        if let Some(d) = at(LOW, LOWS, c[i]).filter(|_| i > 0 && c[i - 1].is_alphabetic() && !s.contains(['→']) ) {
+            o += &format!(" {d} ");
+            i += 1;
+            continue;
+        }
+        match c[i] {
+            '′' => o += " dash ",
+            '^' => o += " ki power ",
+            'Σ' => o += " sum of ",
+            '∞' => o += " infinity ",
+            '∪' => o += " aur ",
+            '≤' => o += " se chhota ya barabar ",
+            '≥' => o += " se bada ya barabar ",
+            '|' if i > 0 && c[i - 1].is_alphanumeric() && c.get(i + 1).is_some_and(|n| n.is_alphabetic()) => o += " given ",
+            // a determinant is pointed at, not read out
+            '|' if c[i + 1..].iter().position(|x| *x == '|').is_some_and(|k| c[i + 1..i + 1 + k].contains(&';')) => {
+                o += " determinant ";
+                i += c[i + 1..].iter().position(|x| *x == '|').unwrap() + 1;
+            }
+            '|' => o.push(' '),
+            // "dx" at the end of an integral
+            'd' if (i == 0 || !c[i - 1].is_alphabetic()) && c.get(i + 1).is_some_and(|n| "xythV".contains(*n)) && !c.get(i + 2).is_some_and(|n| n.is_alphabetic()) => {
+                o += &format!(" d {} ", c[i + 1]);
+                i += 1;
+            }
+            // log of something, not "log", people
+            'l' | 'L' if (i == 0 || !c[i - 1].is_alphabetic()) && (c[i..].starts_with(&['l', 'n']) || c.get(i + 1) == Some(&'o') && c.get(i + 2) == Some(&'g')) && {
+                let k = if c[i + 1] == 'n' { i + 2 } else { i + 3 };
+                let rest: String = c[k..].iter().take(5).collect();
+                rest.starts_with(['(', '|']) || rest.starts_with(' ') && (rest[1..].starts_with(|x: char| x.is_ascii_digit() || "π(|".contains(x)) || ["sin", "cos", "tan", "x ", "y "].iter().any(|f| rest[1..].starts_with(f)))
+            } => {
+                o += " logarithm ";
+                i += if c[i + 1] == 'n' { 2 } else { 3 };
+                continue;
+            }
+            x => o.push(x),
+        }
+        i += 1;
+    }
+    o
+}
 fn spelled(s: &str) -> String {
-    let mut s = s.replace("**", "").replace(['`', '_', '"', '“', '”', '’', '(', ')'], " ").replace("BCE", "बी सी ई").replace("CE.", "सी ई.").replace("mc²", "m c²").replace("ax²", "a x²").replace("bx", "b x").replace("km/s", "kilometre per second").replace("m/s", "metre per second");
+    let mut s = signs(s).replace("**", "").replace(['`', '_', '"', '“', '”', '’', '(', ')'], " ").replace("BCE", "बी सी ई").replace("CE.", "सी ई.").replace("mc²", "m c²").replace("ax²", "a x²").replace("bx", "b x").replace("km/s", "kilometre per second").replace("m/s", "metre per second");
     for (a, b) in [("CO₂", " सी ओ टू "), ("H₂O", " एच टू ओ "), ("O₂", " ओ टू "), ("→", ", फिर "), ("=", " बराबर "), ("×", " गुणा "), ("÷", " भाग "), ("+", " प्लस "), ("−", " माइनस "), ("±", " प्लस माइनस "), ("%", " प्रतिशत "), ("°C", " डिग्री सेल्सियस "), ("°", " डिग्री "), ("₹", " रुपये "), ("²", " स्क्वेयर "), ("³", " क्यूब "), ("√", " रूट "), ("π", " पाई "), ("⁺", " प्लस "), ("&", " और "), ("/", " बटा "), ("…", ". ")] {
         s = s.replace(a, b);
     }
@@ -557,7 +679,7 @@ fn spelled(s: &str) -> String {
                     i += 1;
                 }
                 let w: String = c[a..i].iter().collect();
-                if w.len() == 1 && w != "a" || w.len() < 6 && w.chars().all(|c| c.is_ascii_uppercase()) && !["NASA", "ISRO", "AIDS", "NEET", "RAM", "CUET", "PIN"].contains(&w.as_str()) {
+                if w.len() == 1 || w.len() < 6 && w.chars().all(|c| c.is_ascii_uppercase()) && !["NASA", "ISRO", "AIDS", "NEET", "RAM", "CUET", "PIN", "FANBOYS", "PEEL"].contains(&w.as_str()) {
                     o += &w.to_lowercase().chars().map(letter).collect::<Vec<_>>().join(" ");
                 } else {
                     // RAM, ISRO and NEET are words
@@ -644,5 +766,23 @@ mod tests {
     fn translates_steps() {
         assert_eq!(step("Divide both sides by 2."), "Dono taraf ko 2 se divide karo.");
         assert_eq!(step("Something new."), "Something new.");
+    }
+}
+#[cfg(test)]
+mod higher_maths {
+    use super::*;
+    #[test]
+    fn is_read_as_words() {
+        for (a, b) in [("∫₀^(π/2) sin x dx", "इंटीग्रल शून्य से पाई बटा दो तक साइन एक्स डी एक्स"), ("log 2 sirf ek number hai", "लॉग दो सिर्फ एक नंबर है"), ("P(A|E₁)", "पी ए गिवेन ई एक"), ("tan⁻¹ x", "टैन इन्वर्स एक्स"), ("Bahut log aaye", "बहुत लोग आए")] {
+            assert_eq!(spoken(a).trim_end_matches('.'), b);
+        }
+        // nothing is left that the voice can't say
+        for q in ["Evaluate the integral of ln(1 + tan x) from 0 to π/4", "Solve the differential equation dy/dx + 2y/x = x^2", "Evaluate ∫ x^2 e^x dx", "Find the maximum volume of a cone inscribed in a sphere of radius R"] {
+            let s = crate::solve::solve(q).unwrap();
+            for b in crate::tutor::script(&crate::tutor::solved_lesson_hi(&s, 1, Lang::Hinglish), crate::lesson::Style::Normal) {
+                let t = spoken(&b.say);
+                assert!(!t.chars().any(|c| "∫₀₁^|Σ′".contains(c)) && !t.contains("लोग "), "{t}");
+            }
+        }
     }
 }

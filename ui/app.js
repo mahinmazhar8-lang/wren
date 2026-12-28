@@ -179,7 +179,7 @@ function grow() {
 }
 function drawGo() {
   const b = $('.go'); if (!b) return;
-  const off = !S.busy && !$('#text').value.trim();
+  const off = !S.busy && !$('#text').value.trim() && !S.photo?.file;
   b.className = 'go' + (off ? ' off' : '');
   b.setAttribute('aria-label', S.busy ? 'Stop' : 'Send');
   b.innerHTML = i(S.busy ? 'stop' : 'up');
@@ -223,6 +223,7 @@ function message(m) {
   if (src.length) h += `<div class="step">${i('book')}Read ${src.length} ${src.length === 1 ? 'source' : 'sources'}${src.every(s => s.article) ? ' in your offline library' : ''}</div>`;
   const note = { empty: 'Your offline library is empty, so this comes from the model’s own memory. <button class="link" data-act="go" data-to="models">Add Wikipedia</button>', offline: 'No connection, so only your offline library was searched.', nothing: 'Nothing in your library matched, so this comes from the model’s own memory.' }[meta.note];
   if (note) h += `<p class="note">${note}</p>`;
+  if (meta.read) h += `<details class="readit"><summary>${S.state.settings.lang === 'english' ? 'Question I read' : 'Maine yeh sawaal padha'}</summary><p dir="auto">${esc(meta.read)}</p></details>`;
   if (text) h += `<div class="md">${markdown(text, src)}</div>`;
   if (meta.need) { const m = meta.need === 'starter' ? S.state.models.basic : S.state.models.advanced; h += (meta.need === 'starter' ? S.state.models.starter.installed : m.installed) ? `<div class="fact">${i('check')}${S.state.settings.lang === 'english' ? 'Ready now. Ask me again.' : 'Ab ready hai. Phir se poochho.'}</div>` : `<div class="plaincard">${card(m)}</div>`; }
   if (meta.solved) h += `<div class="fact">${i('check')}Worked out exactly, not guessed</div>`;
@@ -464,7 +465,7 @@ function chooseLook() {
 async function send(look, phone) {
   if (typeof look !== 'string') look = undefined;
   if (S.busy) { call('stop'); return; }
-  const t = $('#text'), text = t.value.trim();
+  const t = $('#text'), text = t.value.trim() || (S.photo?.file ? (S.state.settings.lang === 'english' ? 'Solve this' : 'Isko solve karo') : '');
   if (!text || S.docs.some(d => !d.id) || S.photo?.wait) return;
   hush();
   S.busy = true; drawGo();
@@ -558,7 +559,7 @@ function newModels(p) {
   voiceMoved(); popMoved();
   if (!same) S.msgs.filter(m => m.meta?.need).forEach(m => redraw(m.id));
   if (!same) { drawSetup(); if (view.name === 'models') drawModels(); if (view.name === 'settings') drawSettings(); if (view.name === 'library') drawLibrary(); return; }
-  for (const m of [p.basic, p.advanced, ...p.image, ...p.old, p.lessons, p.voice].filter(Boolean)) document.querySelectorAll(`.card[data-id="${m.id}"]`).forEach(el => {
+  for (const m of [p.basic, p.advanced, ...p.image, ...p.old, p.voice].filter(Boolean)) document.querySelectorAll(`.card[data-id="${m.id}"]`).forEach(el => {
     const t = document.createElement('div'); t.innerHTML = el.classList.contains('up') ? bundle(m.id === 'starter' ? 'basic' : 'advanced') : card(m);
     const bar = $('.prog i', el), next = $('.prog i', t);
     if (bar && next) { bar.style.width = next.style.width; $('small', el).textContent = $('small', t).textContent; }
@@ -604,8 +605,8 @@ function card(m) {
   } else if (t?.state === 'error') {
     btn = `<button class="get" data-act="get" data-id="${m.id}">Try again</button>`; note = `<span class="bad">${esc(t.error)}</span>`;
   } else if (m.update) btn = `<button class="get" data-act="get" data-id="${m.id}">Update</button>`;
-  else if (m.installed) btn = m.active ? `<span class="get ok">${i('check')}${[S.state.models.library.id, 'thinker', 'lessons', 'voice', 'desi'].includes(m.id) ? 'Ready' : 'In use'}</span>` : `<button class="get q" data-act="use" data-id="${m.id}">Use</button>`;
-  else btn = `<button class="get" data-act="get" data-id="${m.id}">${['lessons', 'voice'].includes(m.id) ? 'Download' : 'Get'}</button>`;
+  else if (m.installed) btn = m.active ? `<span class="get ok">${i('check')}${[S.state.models.library.id, 'thinker', 'voice', 'desi'].includes(m.id) ? 'Ready' : 'In use'}</span>` : `<button class="get q" data-act="use" data-id="${m.id}">Use</button>`;
+  else btn = `<button class="get" data-act="get" data-id="${m.id}">${m.id === 'voice' ? 'Download' : 'Get'}</button>`;
   const more = m.installed && !on ? `<button class="link rm" data-act="remove" data-id="${m.id}" data-name="${esc(m.name)}">Remove</button>` : '';
   return `<div class="card" data-id="${m.id}"><b>${esc(m.name)}</b><small>${note}</small>${btn}${bar}${more}</div>`;
 }
@@ -614,8 +615,8 @@ const autoCard = () => toggle('auto_update', S.state.settings.auto_update !== 'o
 
 // Only two downloads: everything Wren needs, and one larger model.
 const GIVES = {
-  basic: ['Everything you need to start', [['pen', 'Chat', 'Ask freely in English'], ['spk', 'Wren’s voice', 'For Hinglish videos and lessons']]],
-  advanced: ['One larger model', [['pen', 'Harder questions', 'In Hinglish and English'], ['film', 'Videos on any topic', 'Not only the built-in lessons'], ['file', 'Your files', 'Ask about PDFs and documents']]],
+  basic: ['Everything you need to start', [['pen', 'Chat', 'Ask freely in English'], ['spk', 'Wren’s voice', 'Hinglish and English, on any topic']]],
+  advanced: ['One larger model', [['pen', 'Harder questions', 'In Hinglish and English'], ['film', 'Videos on any topic', 'Not only the built-in lessons'], ['cam', 'Solve from a photo', 'Books, question papers and handwriting'], ['file', 'Your files', 'Ask about PDFs and documents']]],
 };
 function bundle(k) {
   const u = S.state.models[k], t = u.transfer, on = downloading(t), pct = t?.total ? Math.min(100, Math.floor(t.done / t.total * 100)) : 0, [sub, list] = GIVES[k];
@@ -651,13 +652,16 @@ async function drawImages() {
   page('Images', list.length ? `<div class="grid">${list.map(p => `<button data-act="view" data-file="${esc(p.file)}" data-alt="${esc(p.prompt)}" data-chat="${p.chat}"><img data-file="${esc(p.file)}" alt="${esc(p.prompt)}"></button>`).join('')}</div>` : '<p class="none">Pictures you make will appear here. Type “draw a lighthouse at sunset” in a chat.</p>', 'pics');
   loadPictures();
 }
-const voiceNote = (id, use) => `${use === 'phone' ? '<p class="lead">The reading voice already on your phone, often Google’s. It needs no Wren download, but it’s a different voice from Wren’s.</p>' : `<p class="lead">${id === 'lessons' ? 'Wren’s AI voice says all built-in lessons. Other answers use your phone’s Hindi voice.' : 'Wren’s AI voice is made on this phone.'}</p>`}${card(voiceItem(id))}`;
+/** Five girls live in the one voice download. */
+const girls = () => `<div class="seg girls" role="radiogroup" aria-label="Which voice">${[1, 2, 3, 4, 5].map(n => `<button role="radio" aria-checked="${+S.state.settings.girl === n}" data-act="girl" data-v="${n}">${n}</button>`).join('')}</div>`;
+const hello = () => S.state.settings.lang === 'english' ? 'Hello! This is my voice. What shall we learn today?' : 'Namaste! Main Wren hoon. Chalo, aaj kuch naya seekhte hain!';
+const voiceNote = (id, use) => `${use === 'phone' ? '<p class="lead">The reading voice already on your phone, often Google’s. It needs no Wren download, but it’s a different voice from Wren’s.</p>' : `<p class="lead">Wren’s AI voice is made on this phone, in Hinglish and English, without internet.</p>`}${use === 'phone' ? '' : girls()}${card(voiceItem(id))}`;
 function drawSettings() {
   const s = S.state.settings, y = $('#page')?.dataset.p === 'settings' ? $('#page').scrollTop : 0;
   page('Settings', `<div class="sec">Appearance</div><div class="seg" role="radiogroup" aria-label="Appearance">${['system', 'light', 'dark'].map(t => `<button role="radio" aria-checked="${s.theme === t}" data-act="theme" data-t="${t}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</div>
     <div class="sec">Text size</div>${sizeBar()}
     <div class="sec">Language</div><div class="seg" role="radiogroup" aria-label="Language">${langButtons()}</div><p class="lead">${{ hinglish: 'Hindi in English letters, mixed with English. You can also write in plain English.', english: 'Write in Hinglish any time and Wren answers in Hinglish.' }[s.lang]}</p>
-    <div class="sec">Voice</div><div class="seg" role="radiogroup" aria-label="Voice">${[['wren', 'Wren'], ['phone', 'Phone’s own']].map(v => `<button role="radio" aria-checked="${(s.voice === 'phone' ? 'phone' : 'wren') === v[0]}" data-act="voice" data-v="${v[0]}">${v[1]}</button>`).join('')}</div>${voiceNote(s.lang === 'hinglish' ? 'lessons' : 'voice', s.voice)}${toggle('speak', s.speak === 'on', 'Read answers aloud', 'Tap the microphone to talk to Wren.')}
+    <div class="sec">Voice</div><div class="seg" role="radiogroup" aria-label="Voice">${[['wren', 'Wren'], ['phone', 'Phone’s own']].map(v => `<button role="radio" aria-checked="${(s.voice === 'phone' ? 'phone' : 'wren') === v[0]}" data-act="voice" data-v="${v[0]}">${v[1]}</button>`).join('')}</div>${voiceNote('voice', s.voice)}${toggle('speak', s.speak === 'on', 'Read answers aloud', 'Tap the microphone to talk to Wren.')}
     <div class="sec">Presentations</div>${toggle('photos', s.photos === 'on', 'Pictures in slides', 'Online, photos come from Wikimedia Commons and only the topic is sent. Offline, Wren makes the pictures itself if you have downloaded pictures.')}
     <div class="sec">Research</div>${toggle('web', s.web === 'on', 'Also search Wikipedia online', 'When you ask Wren to research something and you’re connected, the topic is also sent to Wikipedia. Off, your chats never leave this phone.')}
     <div class="sec">Models</div>${autoCard()}
@@ -667,8 +671,8 @@ function drawSettings() {
 }
 function drawAbout() {
   const m = S.state.models, all = [{ name: 'Starter', licence: m.starter.licence }, ...m.chat, ...m.image, m.library];
-  page('About', `<div class="about">${wren('mark')}<h2>Wren</h2><p class="lead">Version 1.2.2</p></div><div class="sec">Models and library</div>${all.map(x => `<div class="card"><b>${esc(x.name)}</b><small>Licence: ${esc(x.licence)}</small></div>`).join('')}
-    <div class="sec">Built with</div><p class="lead">llama.cpp, stable-diffusion.cpp and ggml (MIT), Real-ESRGAN (BSD 3-Clause), Google Mobile Ads SDK (Android version), Chatterbox (Turbo and Hindi) and ONNX Runtime (MIT), OpenH264 (BSD 2-Clause), rusty_aac (Apache 2.0), tiny-skia and ttf-parser (BSD and MIT), Tabler Icons (MIT), Caveat (SIL Open Font License), DejaVu fonts, Tauri (MIT and Apache 2.0), SQLite (public domain), Newsreader and Instrument Sans (SIL Open Font License). Encyclopedia text comes from Wikipedia contributors, CC BY-SA 4.0.</p><p class="lead">Ideas from DeepTutor, ManimGX, i-have-adhd, LearnHarness and Frametell. See the licences for details.</p><button class="link mid" data-act="go" data-to="licences">Read the licences</button><button class="link mid" data-act="go" data-to="terms">Terms of use</button><button class="link mid" data-act="go" data-to="privacy">Privacy policy</button>`);
+  page('About', `<div class="about">${wren('mark')}<h2>Wren</h2><p class="lead">Version 1.3.0</p></div><div class="sec">Models and library</div>${all.map(x => `<div class="card"><b>${esc(x.name)}</b><small>Licence: ${esc(x.licence)}</small></div>`).join('')}
+    <div class="sec">Built with</div><p class="lead">llama.cpp, stable-diffusion.cpp and ggml (MIT), Real-ESRGAN (BSD 3-Clause), Google Mobile Ads SDK (Android version), Supertonic 3 (OpenRAIL-M), ONNX Runtime (MIT), OpenH264 (BSD 2-Clause), rusty_aac (Apache 2.0), tiny-skia and ttf-parser (BSD and MIT), Tabler Icons and Fluent Emoji (MIT), Caveat, Patrick Hand and Kalam (SIL Open Font License), DejaVu fonts, Tauri (MIT and Apache 2.0), SQLite (public domain), Newsreader and Instrument Sans (SIL Open Font License). Encyclopedia text comes from Wikipedia contributors, CC BY-SA 4.0.</p><p class="lead">Ideas from DeepTutor, ManimGX, i-have-adhd, LearnHarness and Frametell. See the licences for details.</p><button class="link mid" data-act="go" data-to="licences">Read the licences</button><button class="link mid" data-act="go" data-to="terms">Terms of use</button><button class="link mid" data-act="go" data-to="privacy">Privacy policy</button>`);
 }
 async function drawLegal(title, file) {
   page(title, '');
@@ -771,7 +775,7 @@ const ACT = {
   pickphoto: b => { closeSheet(); $('#' + b.dataset.from).click(); },
   unphoto: () => { S.photo = null; drawComposer(); },
   talk: () => { if (S.talk) { S.talk = false; hush(); stopListening(); return; }
-    const id = S.state.settings.lang === 'english' ? 'voice' : 'lessons';
+    const id = 'voice';
     if (S.state.settings.voice !== 'phone' && !S.phoneVoice && !voiceItem(id).installed) return wantVoice({ id, kind: 'talk' });
     S.talk = true; talk(); },
   say: b => tryIt(async () => {
@@ -821,7 +825,8 @@ const ACT = {
   rmdoc: b => confirmSheet(`Remove ${esc(b.dataset.name)}?`, 'Wren will no longer be able to read it.', 'Remove', () => tryIt(async () => { await call('remove_doc', { id: +b.dataset.id }); drawLibrary(); })),
   toggle: b => tryIt(async () => { const k = b.dataset.key, on = b.getAttribute('aria-checked') !== 'true'; await call('set', { key: k, value: on ? 'on' : 'off' }); S.state.settings[k] = on ? 'on' : 'off'; b.setAttribute('aria-checked', on); $('.sw', b).classList.toggle('on', on); }),
   lang: b => { const s = S.state.settings; s.lang = b.dataset.v; if (!agreed()) { s.lang_chosen = true; return drawWelcome(); } s.lang_chosen = true; call('set', { key: 'lang', value: s.lang }); if (view.name === 'settings') drawSettings(); else { keepDraft(); drawChat(); } },
-  voice: b => { const v = b.dataset.v; S.state.settings.voice = v; call('set', { key: 'voice', value: v }); hush(); drawSettings(); const en = S.state.settings.lang === 'english'; if (v !== 'phone' && voiceItem(en ? 'voice' : 'lessons').installed) sayAloud(en ? 'Hello! This is my voice. What shall we learn today?' : 'Bas itna hi! Ab jo mann kare, mujhse poochho.').catch(toast); },
+  voice: b => { const v = b.dataset.v; S.state.settings.voice = v; call('set', { key: 'voice', value: v }); hush(); drawSettings(); if (v !== 'phone' && voiceItem('voice').installed) sayAloud(hello()).catch(toast); },
+  girl: async b => { S.state.settings.girl = b.dataset.v; hush(); drawSettings(); await call('set', { key: 'girl', value: b.dataset.v }); if (voiceItem('voice').installed) sayAloud(hello()).catch(toast); else toast('Download the voice to hear her.'); },
   vgo: () => runWant(),
   vphone: () => { const m = voiceItem(S.want.id); if (downloading(m.transfer)) toast('The voice keeps downloading.'); runWant(true); },
   theme: b => { S.state.settings.theme = b.dataset.t; call('set', { key: 'theme', value: b.dataset.t }); theme(); document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-checked', x === b)); },
@@ -909,10 +914,13 @@ async function addPhoto(f) {
   drawComposer();
   try {
     const im = await createImageBitmap(f, { imageOrientation: 'from-image' });
-    const shrink = (max, q) => { const k = Math.min(1, max / Math.max(im.width, im.height)); const c = Object.assign(document.createElement('canvas'), { width: Math.round(im.width * k), height: Math.round(im.height * k) }); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', q).split(',')[1]; };
-    const [text, file] = await Promise.all([readPhoto(shrink(2000, .9)), call('add_photo', { data: shrink(900, .8) })]);
+    // small pictures are enlarged a little: the model reads them much better
+    const shrink = (max, q, min = 0) => { const long = Math.max(im.width, im.height), k = long > max ? max / long : long < min ? Math.min(4, min / long) : 1; const c = Object.assign(document.createElement('canvas'), { width: Math.round(im.width * k), height: Math.round(im.height * k) }); const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', q).split(',')[1]; };
+    const eyes = S.state.models.advanced.installed; // Advanced looks at the photo itself; otherwise the phone picks out the words
+    const [text, file] = await Promise.all([eyes ? '' : readPhoto(shrink(2000, .9)), call('add_photo', { data: shrink(1500, .85, 1300) })]);
     if (S.photo !== slot) return;
-    Object.assign(slot, { file, wait: false, note: text ? 'Check the words below, then send' : 'No text found. Type your question about it' });
+    const en = S.state.settings.lang === 'english';
+    Object.assign(slot, { file, wait: false, note: eyes ? (en ? 'Say what to do, like “solve question 1”' : 'Batao kya karna hai, jaise “question 1 solve karo”') : text ? 'Check the words below, then send' : 'No text found. Type your question about it' });
     const t = $('#text');
     if (text && t) { t.value = (t.value.trim() ? t.value.trim() + '\n' : '') + text; grow(); t.focus(); }
   } catch (e) { if (S.photo === slot) S.photo = null; toast(typeof e === 'string' ? e : 'The photo could not be read.'); }
@@ -950,7 +958,7 @@ dark.addEventListener('change', theme);
 function awake() { native('awake', { on: true })?.catch?.(() => {}); }
 setInterval(() => {
   const m = S.state?.models; if (!m) return;
-  const work = S.busy || [m.basic, m.advanced, ...m.image, ...m.chat, m.library, m.thinker, m.lessons, m.voice, ...m.old].filter(Boolean).some(x => ['get', 'check', 'index'].includes(x.transfer?.state));
+  const work = S.busy || [m.basic, m.advanced, ...m.image, ...m.chat, m.library, m.thinker, m.voice, ...m.old].filter(Boolean).some(x => ['get', 'check', 'index'].includes(x.transfer?.state));
   if (work !== S.awake) { S.awake = work; native('awake', { on: work })?.catch?.(() => {}); }
 }, 2000);
 

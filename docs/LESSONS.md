@@ -22,6 +22,8 @@ q: Two north poles will… | Repel | Attract | Do nothing | Same poles push apar
 
 Caveman speech is made from the first-grade sentence.
 
+The Hinglish version of a lesson is in `core/assets/hinglish.txt`. Its reasons, examples and exam tip are in `core/assets/deep.txt`: one `- key words for the board | what is said` line for each point, in order, then one `x key words | exam tip` line. New English words get a line in `say.txt` (how they sound) and Hindi words that are read wrongly one in `say-hi.txt`. `cargo run -p wren-core --example list` shows words the voice doesn't know yet.
+
 ## Drawings
 
 - `sun "sunlight" > leaf ^ "leaf"`: pictures with labels. `>` draws an arrow, `+` puts them side by side

@@ -2,15 +2,19 @@
 //! If it isn't sure what is being asked it returns None, and the chat model answers instead.
 use crate::{maths::*, science};
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, Default)]
 pub struct Step {
     /// What we do and why, in words.
     pub say: String,
     /// The line of maths it leads to.
     pub show: String,
+    /// The reason, or what students get wrong here.
+    pub why: String,
+    /// A figure to draw while the reason is told: `region:` or `figure:`, see `board::draw`.
+    pub draw: String,
 }
 pub fn st(say: impl Into<String>, show: impl Into<String>) -> Step {
-    Step { say: say.into(), show: show.into() }
+    Step { say: say.into(), show: show.into(), why: String::new(), draw: String::new() }
 }
 
 #[derive(Clone, Debug, PartialEq, Default)]
@@ -40,6 +44,14 @@ pub struct Solved {
     /// The simplest way to remember this kind of question.
     pub tip: &'static str,
     pub pic: Pic,
+    /// What was asked, for the board.
+    pub question: String,
+    /// How to see which method to use.
+    pub idea: String,
+    /// The mistake most people make.
+    pub trap: String,
+    /// One to try alone, and its answer.
+    pub practice: (String, String),
 }
 fn done(topic: &'static str, title: impl Into<String>, steps: Vec<Step>, answer: impl Into<String>, tip: &'static str) -> Option<Solved> {
     Some(Solved { title: title.into(), topic, steps, answer: answer.into(), tip, ..Default::default() })
@@ -64,11 +76,16 @@ pub fn solve(question: &str) -> Option<Solved> {
     WORKING.with(|w| w.set(true));
     let r = std::panic::catch_unwind(|| inner(q)).ok().flatten();
     WORKING.with(|w| w.set(false));
-    r.filter(|s| !s.answer.contains("undefined") && !s.answer.contains("NaN"))
+    r.filter(|s| !s.answer.contains("undefined") && !s.answer.contains("NaN")).map(|mut s| {
+        if !s.idea.is_empty() {
+            s.question = crate::photo::plain(q).trim().trim_end_matches("solve karo").trim().to_string();
+        }
+        s
+    })
 }
 fn mathy_words(q: &str) -> bool {
     let l = q.to_lowercase();
-    ["derivative", "differentiate", "integrate", "integral", "factor", "expand", "simplify", "limit of", "balance", "atomic", "molar mass", "electron config", "sin", "cos", "tan", "arrangements", "-->", "->"].iter().any(|w| l.contains(w))
+    ["differential", "volume", "derivative", "differentiate", "integrate", "integral", "factor", "expand", "simplify", "limit of", "balance", "atomic", "molar mass", "electron config", "sin", "cos", "tan", "arrangements", "-->", "->"].iter().any(|w| l.contains(w))
 }
 
 /// Amounts described by comparing them ("4 more than its width") need an equation, not a formula.
@@ -83,8 +100,29 @@ pub fn compares(l: &str) -> bool {
 }
 
 fn inner(q: &str) -> Option<Solved> {
+    let q = &crate::twelve::limits_last(q);
+    let q = q.as_str();
     let low = words_to_signs(q);
     let l = low.as_str();
+    if let Some(s) = crate::twelve::solve(q, l) {
+        return Some(s);
+    }
+    // unsolved ones must not fall through to a rule that reads only half the question
+    let low = q.to_lowercase();
+    let slope = low.split_once("dy/dx").and_then(|(_, r)| r.split_once('=')).is_some_and(|(l, _)| l.contains('y'));
+    if slope || any(&low, &["differential equation", "shortest distance", "subject to"]) && !l.contains("distance between the points") {
+        return None;
+    }
+    if any(&low, &["∫", "integral of", "integrate "]) {
+        return calculus(l);
+    }
+    if let Some(s) = ladder(l).or_else(|| scaled_determinant(q)).or_else(|| direction(q)).or_else(|| train(l)).or_else(|| profit(q)) {
+        return Some(s);
+    }
+    // |A| is a determinant here, not "the size of A"
+    if any(l, &["matrix", "matrices", "determinant"]) {
+        return matrices(l);
+    }
     chemistry_first(q)
         .or_else(|| calculus(l))
         .or_else(|| matrices(l))
@@ -201,10 +239,10 @@ fn formula_in(s: &str) -> Option<String> {
     }
     best
 }
-fn after<'a>(s: &'a str, keys: &[&str]) -> Option<&'a str> {
+pub(crate) fn after<'a>(s: &'a str, keys: &[&str]) -> Option<&'a str> {
     keys.iter().filter_map(|k| s.find(k).map(|i| &s[i + k.len()..])).next()
 }
-fn any(s: &str, keys: &[&str]) -> bool {
+pub(crate) fn any(s: &str, keys: &[&str]) -> bool {
     keys.iter().any(|k| s.contains(k))
 }
 /// All plain numbers, in order. A minus only counts when it touches the number and follows a space or bracket.
@@ -243,7 +281,7 @@ pub fn numbers(s: &str) -> Vec<Rat> {
     }
     o
 }
-fn var_of(e: &E) -> Option<char> {
+pub(crate) fn var_of(e: &E) -> Option<char> {
     let mut v = vec![];
     e.vars(&mut v);
     ['x', 'y', 'z', 't', 'n'].into_iter().find(|c| v.contains(c)).or(v.first().copied())
@@ -270,6 +308,9 @@ pub fn nice(q: Rat) -> String {
 // ---------- calculus ----------
 
 fn calculus(l: &str) -> Option<Solved> {
+    // in Indian school books "log" in calculus is the natural one
+    let l = &if any(l, &["log_", "base", "log10"]) { l.to_string() } else { l.replace("log ", "ln ").replace("log(", "ln(").replace("log|", "ln|") };
+    let l = l.as_str();
     let deriv = any(l, &["derivative", "differentiate", "d/dx", "dy/dx", "differential of"]);
     // "definite integrals" is a topic, not "the integral of s"
     if any(l, &["integrals", "derivatives"]) && !l.chars().any(|c| c.is_ascii_digit()) {
@@ -309,23 +350,32 @@ fn calculus(l: &str) -> Option<Solved> {
         }
         let f = formula_in(&strip(&body)).and_then(|s| read(&s))?.e();
         let c = var_of(&f).unwrap_or('x');
-        let (g, rules) = integrate(&f, c)?;
-        let mut steps = vec![st("This is what we need to integrate.", format!("∫ {} d{c}", paren(&f)))];
-        if rules.contains(&"partial fractions") || rules.contains(&"completing the square") || matches!(f, E::Pow(..) | E::Mul(..)) && expand(&f) != f {
-            steps.push(st("Rewrite it so each part is easy.", format!("Use {}", rules.join(", then "))));
+        if let Some(s) = ends.as_ref().and_then(|(lo, hi)| crate::twelve::famous(&f, lo, hi)) {
+            return Some(s);
         }
-        if let E::Add(v) = &expand(&f) {
-            if v.len() < 6 && rules.iter().all(|r| ["power rule", "constant rule", "log rule", "exponential rule", "trig rule"].contains(r)) {
-                for t in sorted(v) {
-                    if let Some((i, r)) = integrate(&t, c) {
-                        steps.push(st(format!("Integrate {} on its own ({}).", show(&t), r.first().unwrap_or(&"power rule")), format!("∫ {} d{c} = {}", show(&t), show(&i))));
+        let (g, rules) = integrate(&f, c)?;
+        let method = crate::twelve::working(&f, c);
+        let mut steps = vec![st("This is what we need to integrate.", format!("∫ {} d{c}", paren(&f)))];
+        if let Some((w, _)) = &method {
+            steps.extend(w.clone());
+            steps.push(st("Put everything together.", format!("F({c}) = {}", show(&g))));
+        } else {
+            if rules.contains(&"partial fractions") || rules.contains(&"completing the square") || matches!(f, E::Pow(..) | E::Mul(..)) && expand(&f) != f {
+                steps.push(st("Rewrite it so each part is easy.", format!("Use {}", rules.join(", then "))));
+            }
+            if let E::Add(v) = &expand(&f) {
+                if v.len() < 6 && rules.iter().all(|r| ["power rule", "constant rule", "log rule", "exponential rule", "trig rule"].contains(r)) {
+                    for t in sorted(v) {
+                        if let Some((i, r)) = integrate(&t, c) {
+                            steps.push(st(format!("Integrate {} on its own ({}).", show(&t), r.first().unwrap_or(&"power rule")), format!("∫ {} d{c} = {}", show(&t), show(&i))));
+                        }
                     }
+                } else {
+                    steps.push(st(format!("Use the {}.", rules.join(", then the ")), format!("F({c}) = {}", show(&g))));
                 }
             } else {
-                steps.push(st(format!("Use the {}.", rules.join(", then the ")), format!("F({c}) = {}", show(&g))));
+                steps.push(st(rule_note(&rules), format!("F({c}) = {}", show(&g))));
             }
-        } else {
-            steps.push(st(rule_note(&rules), format!("F({c}) = {}", show(&g))));
         }
         let tip = "Integrating is the opposite of differentiating. Differentiate your answer: you should get the question back.";
         return match ends {
@@ -333,6 +383,7 @@ fn calculus(l: &str) -> Option<Solved> {
                 steps.push(st("Add C, because any constant disappears when you differentiate.", format!("{} + C", show(&g))));
                 let mut s = done("Calculus", format!("Integrate {}", show(&f)), steps, format!("{} + C", show(&g)), tip)?;
                 s.check = format!("Differentiating {} gives back {}.", show(&g), show(&f));
+                crate::twelve::teach(&mut s, method.map(|m| m.1));
                 Some(s)
             }
             Some((lo, hi)) => {
@@ -352,6 +403,7 @@ fn calculus(l: &str) -> Option<Solved> {
                 steps.push(st("Take the bottom away from the top.", format!("{} − {} = {}", show(&u), if show(&d).starts_with('−') || matches!(d, E::Add(_)) { format!("({})", show(&d)) } else { show(&d) }, show(&v))));
                 let mut s = done("Calculus", format!("∫ {} from {} to {}", show(&f), show(&lo), show(&hi)), steps, both(&v), "Top limit minus bottom limit gives the area under the curve.")?;
                 s.pic = Pic::Plot(E1(f), vec![(a, 0.0), (b, 0.0)]);
+                crate::twelve::teach(&mut s, method.map(|m| m.1));
                 Some(s)
             }
         };
@@ -393,7 +445,7 @@ fn calculus(l: &str) -> Option<Solved> {
     }
     None
 }
-fn paren(e: &E) -> String {
+pub(crate) fn paren(e: &E) -> String {
     if matches!(e, E::Add(_)) { format!("({})", show(e)) } else { show(e) }
 }
 fn sorted(v: &[E]) -> Vec<E> {
@@ -855,6 +907,28 @@ fn peel(mut l: E, rr: E, c: char, steps: &mut Vec<Step>) -> Option<Vec<E>> {
     None
 }
 
+/// The numbers that solve an equation with one letter in it.
+pub fn roots(l: &str) -> Option<Vec<f64>> {
+    std::panic::catch_unwind(|| {
+        let (a, b) = l.split_once('=')?;
+        let (a, b) = (read(a)?.e(), read(b)?.e());
+        let mut v = vec![];
+        a.vars(&mut v);
+        b.vars(&mut v);
+        v.dedup();
+        let c = *v.first()?;
+        if v.iter().any(|x| *x != c) {
+            return None;
+        }
+        // "x = 7" is already the answer
+        let done = |x: &E, y: &E| matches!(x, E::V(k) if *k == c) && !y.has(c);
+        if done(&a, &b) {
+            return Some(vec![b.f()]);
+        }
+        let r: Vec<f64> = solve_for(&a, &b, c)?.found.iter().map(|x| x.f()).collect();
+        r.iter().all(|x| x.is_finite()).then_some(r)
+    }).ok().flatten()
+}
 fn equation(l: &str) -> Option<Solved> {
     for (sign, flip) in [("<=", "≥"), (">=", "≤"), ("<", ">"), (">", "<")] {
         if l.contains(sign) {
@@ -1812,6 +1886,171 @@ fn v_(c: char) -> E {
     E::V(c)
 }
 
+/// Bought for one price, sold for another: the profit or loss, and its percent.
+fn profit(q: &str) -> Option<Solved> {
+    let l = q.to_lowercase().replace("rs.", " ").replace(['₹', ','], " ").replace("rs ", " ");
+    let l = l.replace("  ", " ");
+    if !any(&l, &["profit", "loss", "gain"]) || !any(&l, &["percent", "per cent", "%"]) || l.chars().any(|c| c == '%') && l.split('%').next()?.trim_end().ends_with(|c: char| c.is_ascii_digit()) {
+        return None;
+    }
+    let buy = ["buys", "bought", "cost price", "purchased", "buying"].iter().filter_map(|k| l.find(k)).min()?;
+    let sell = ["sells", "sold", "selling price", "selling"].iter().filter_map(|k| l.find(k)).min()?;
+    let n: Vec<Rat> = numbers(&l);
+    let [a, b] = n[..] else { return None };
+    if any(&l, &["dozen", "each", "repair", "overhead", "transport", "spends", "discount", "marked", "per kg"]) || a.f() <= 0.0 || b.f() <= 0.0 {
+        return None;
+    }
+    let (cp, sp) = if buy < sell { (a, b) } else { (b, a) };
+    if cp == sp {
+        return None;
+    }
+    let up = sp.f() > cp.f();
+    let d = (sp - cp).abs();
+    let p = d * int(100) / cp;
+    let word = if up { "profit" } else { "loss" };
+    let ans = if p.is_int() { format!("{}%", nice(p)) } else if p.decimal().is_some_and(|d| d.len() < 8) { format!("{}%", p.decimal()?) } else { format!("{}% ≈ {}%", nice(p), num((p.f() * 100.0).round() / 100.0)) };
+    done("Percentages", if up { "Profit percent" } else { "Loss percent" }, vec![
+        if up { st("Selling price is more, so it is a profit.", format!("{} − {} = {}", nice(sp), nice(cp), nice(d))) } else { st("Selling price is less, so it is a loss.", format!("{} − {} = {}", nice(cp), nice(sp), nice(d))) },
+        st("Divide by the cost price and multiply by 100.", format!("{} ÷ {} × 100 = {}", nice(d), nice(cp), ans)),
+    ], format!("{ans} {word}"), "Profit and loss percent are always on the cost price.")
+}
+/// A train passing a pole, a platform or a bridge: it has to cover its own length too.
+fn train(l: &str) -> Option<Solved> {
+    let l = &l.replace(['−', ','], " ");
+    if !l.contains("train") || any(l, &["another", "two trains", "opposite", "same direction", "find its length", "length of the train", "find the length", "find the speed", "what is the speed", "speed of the train in", "walking", "running at the rate", "overtake"]) || !any(l, &["how long", "time", "how many seconds"]) {
+        return None;
+    }
+    let w: Vec<&str> = l.split_whitespace().collect();
+    let num_before = |unit: &[&str]| -> Vec<Rat> {
+        w.windows(2).filter(|p| unit.contains(&p[1].trim_end_matches(['.', '?']))).filter_map(|p| Rat::parse(p[0])).collect()
+    };
+    let m = num_before(&["m", "metre", "metres", "meter", "meters"]);
+    let (kmh, ms) = (num_before(&["km/h", "kmph", "km/hr", "kmph."]), num_before(&["m/s"]));
+    let v = match (&kmh[..], &ms[..]) { ([k], []) => *k * crate::maths::r(5, 18), ([], [s]) => *s, _ => return None };
+    let long = any(l, &["platform", "bridge", "tunnel"]);
+    let point = any(l, &["pole", "post", "tree", "man standing", "person standing", "signal"]);
+    let d = match (&m[..], long, point) { ([a], false, true) => *a, ([a, b], true, false) => *a + *b, _ => return None };
+    if v.f() <= 0.0 {
+        return None;
+    }
+    let t = d / v;
+    let mut steps = vec![];
+    if let [k] = kmh[..] {
+        steps.push(st("Change km/h to m/s: multiply by 5/18.", format!("{} × 5/18 = {} m/s", nice(k), nice(v))));
+    }
+    steps.push(if long { st("The train must cover its own length and the length of the platform or bridge.", format!("{} + {} = {} m", nice(m[0]), nice(m[1]), nice(d))) } else { st("To pass a pole, the train covers just its own length.", format!("distance = {} m", nice(d))) });
+    steps.push(st("Time is distance divided by speed.", format!("{} ÷ {} = {}", nice(d), nice(v), nice(t))));
+    done("Word problems", "Train", steps, format!("{} s", both_rat(t)), "Pole: own length. Platform: own length plus platform.")
+}
+fn both_rat(t: Rat) -> String {
+    if t.is_int() { nice(t) } else { format!("{} ≈ {}", nice(t), crate::maths::num((t.f() * 100.0).round() / 100.0)) }
+}
+/// A ladder against a wall: the ladder is always the longest side.
+fn ladder(l: &str) -> Option<Solved> {
+    if !l.contains("ladder") || !any(l, &["wall", "window", "building", "pole", "ground"]) || any(l, &["angle", "°", "slid", "slip", "pull", "moved", "ratio", "sin", "cos", "tan"]) {
+        return None;
+    }
+    let n: Vec<Rat> = numbers(l);
+    let [a, b] = n[..] else { return None };
+    // the number nearest to the word is its length: "a ladder 10 m long", "a 10 m long ladder"
+    let at = l.find("ladder")?;
+    let (pa, pb) = (l.find(&nice(a))?, l.rfind(&nice(b))?);
+    let long = if pa.abs_diff(at) <= pb.abs_diff(at) { (a, b) } else { (b, a) };
+    // "how long is the ladder?" gives both short sides instead
+    if any(l, &["length of the ladder", "long is the ladder", "how long a ladder", "long should the ladder"]) {
+        let c = (a * a + b * b).f().sqrt();
+        let whole = (c - c.round()).abs() < 1e-9;
+        let v = if whole { format!("{}", c.round()) } else { format!("√{} ≈ {:.2}", nice(a * a + b * b), c) };
+        return done("Geometry", "Ladder and wall", vec![st("The ladder is the longest side of a right triangle.", "ladder² = height² + distance²"), st("Put the numbers in.", format!("{}² + {}² = {}", nice(a), nice(b), nice(a * a + b * b)))], v, "The ladder is always the longest side.");
+    }
+    let (c, s) = long;
+    if c.f() <= s.f() {
+        return None;
+    }
+    let sq = c * c - s * s;
+    let r = sq.f().sqrt();
+    let v = if (r - r.round()).abs() < 1e-9 { format!("{}", r.round()) } else { format!("√{} ≈ {r:.2}", nice(sq)) };
+    let unit = if l.contains(" cm") { " cm" } else if l.contains(" ft") || l.contains("feet") { " ft" } else { " m" };
+    done("Geometry", "Ladder and wall", vec![
+        st("The ladder is the longest side of a right triangle.", "ladder² = height² + distance²"),
+        st("Put the numbers in.", format!("{}² − {}² = {}", nice(c), nice(s), nice(sq))),
+        st("Take the square root.", format!("√{} = {v}{unit}", nice(sq))),
+    ], format!("{v}{unit}"), "The ladder is always the longest side.")
+}
+/// Direction ratios and cosines of a line such as (1 − x)/0 = y = z. A 0 under a bracket there is not a division.
+fn direction(q: &str) -> Option<Solved> {
+    let low = q.to_lowercase().replace('−', "-");
+    let ratios = low.contains("direction ratio");
+    if !low.contains("line") || !(ratios || low.contains("direction co")) {
+        return None;
+    }
+    let s: String = low.chars().filter(|c| !c.is_whitespace()).collect();
+    // from the first bracket or letter of the equation to its end
+    let mut d: [Option<(i128, i128)>; 3] = [None; 3];
+    let parts: Vec<&str> = s.split('=').collect();
+    if parts.len() != 3 {
+        return None;
+    }
+    for p in parts {
+        let (k, c) = ['x', 'y', 'z'].iter().enumerate().find_map(|(k, c)| p.char_indices().filter(|(i, x)| x == c && !p[..*i].ends_with(|a: char| a.is_alphabetic()) && !p[i + 1..].starts_with(|a: char| a.is_alphabetic() && a != 'a')).last().map(|(i, _)| (k, i)))?;
+        let before = &p[..c];
+        let digits: String = before.chars().rev().take_while(char::is_ascii_digit).collect::<String>().chars().rev().collect();
+        let sign = before[..before.len() - digits.len()].ends_with('-');
+        let coef = if digits.is_empty() { 1 } else { digits.parse::<i128>().ok()? } * if sign { -1 } else { 1 };
+        let under = p[c + 1..].split_once('/').map_or(Some(1), |(_, u)| {
+            let u = u.trim_start_matches('(');
+            let n: String = u.chars().enumerate().take_while(|(i, c)| c.is_ascii_digit() || *i == 0 && *c == '-').map(|x| x.1).collect();
+            n.parse::<i128>().ok()
+        })?;
+        d[k] = Some((under, coef));
+    }
+    let d = [d[0]?, d[1]?, d[2]?];
+    if d.iter().any(|x| x.1 == 0) {
+        return None;
+    }
+    // under/coef for each, made whole
+    let m: i128 = d.iter().map(|x| x.1.abs()).product();
+    let mut n: Vec<i128> = d.iter().map(|x| x.0 * m / x.1).collect();
+    let g = n.iter().fold(0, |a, b| crate::maths::gcd(a, *b)).abs().max(1);
+    n.iter_mut().for_each(|x| *x /= g);
+    let sq: i128 = n.iter().map(|x| x * x).sum();
+    if sq == 0 {
+        return None;
+    }
+    let list = |v: &[String]| v.join(", ");
+    let r = list(&n.iter().map(|x| nice(int(*x))).collect::<Vec<_>>());
+    let root = (sq as f64).sqrt();
+    let whole = root.fract() == 0.0;
+    let cos = list(&n.iter().map(|x| if *x == 0 { "0".into() } else if whole { nice(crate::maths::r(*x, root as i128)) } else { format!("{}/√{sq}", nice(int(*x))) }).collect::<Vec<_>>());
+    let mut steps = vec![st("Write each part so that x, y and z stand alone with a plus sign. The numbers underneath are the direction ratios.", format!("direction ratios: {r}")), ];
+    if ratios {
+        return done("Vectors", "Direction ratios", steps, r, "The numbers under x, y and z are the direction ratios.");
+    }
+    steps.push(st("Find the length.", format!("√({}) = √{sq}", n.iter().map(|x| format!("{}²", if *x < 0 { format!("({})", nice(int(*x))) } else { x.to_string() })).collect::<Vec<_>>().join(" + "))));
+    steps.push(st("Divide each one by the length.", cos.clone()));
+    done("Vectors", "Direction cosines", steps, format!("{cos} (or all with the opposite sign)"), "A 0 underneath means that direction ratio is 0. It is not a division.")
+}
+/// "A is a 3 × 3 matrix and |A| = 5, find |2A|": every row is multiplied, so the number comes out once for each row.
+fn scaled_determinant(q: &str) -> Option<Solved> {
+    let s: String = q.replace(['×', 'X', '*'], "x").replace("−", "-").chars().filter(|c| !c.is_whitespace()).collect();
+    let low = s.to_lowercase();
+    if !any(&low, &["matrix", "order"]) {
+        return None;
+    }
+    let n = (2..=4).find(|n| low.contains(&format!("{n}x{n}")) || low.contains(&format!("order{n}")))?;
+    let i = low.find("|a|=")?;
+    let d: i128 = low[i + 4..].chars().enumerate().take_while(|(k, c)| c.is_ascii_digit() || *k == 0 && *c == '-').map(|x| x.1).collect::<String>().parse().ok()?;
+    let j = low.match_indices("a|").find_map(|(j, _)| {
+        let h = low[..j].rfind('|')?;
+        low[h + 1..j].parse::<i128>().ok()
+    })?;
+    let p = j.checked_pow(n as u32)?;
+    done("Matrices", "Determinant", vec![
+        st("Every one of the {} rows is multiplied.".replace("{}", &n.to_string()).as_str(), format!("|{j}A| = {j}{} × |A|", crate::maths::sup(&n.to_string())?)),
+        st("Put the numbers in.", format!("{p} × {d} = {}", p * d)),
+    ], format!("{}", p * d), "|kA| = kⁿ|A| for an n × n matrix.")
+}
+
 fn matrices(l: &str) -> Option<Solved> {
     if !l.contains("[[") && !any(l, &["matrix", "determinant"]) {
         return None;
@@ -1824,6 +2063,9 @@ fn matrices(l: &str) -> Option<Solved> {
     let row = |m: &[Vec<Rat>]| m.iter().map(|r| format!("[{}]", r.iter().map(|q| nice(*q)).collect::<Vec<_>>().join(", "))).collect::<Vec<_>>().join(" ");
     let mats: Vec<Vec<Vec<Rat>>> = l.split("]]").filter_map(|p| p.find("[[").and_then(|i| read_m(&p[i..]))).collect();
     let m = mats.first().cloned().or_else(|| after(l, &["matrix", "determinant of", "determinant"]).and_then(read_m))?;
+    if m.len() < 2 && !l.contains("[[") {
+        return None; // a lone number is not a matrix
+    }
     let det = |m: &[Vec<Rat>]| -> Rat {
         fn d(m: &[Vec<Rat>]) -> Rat {
             if m.len() == 1 {
@@ -2066,6 +2308,12 @@ pub fn looks_like_a_sum(q: &str) -> bool {
     numbers(&l).len() >= 2 && any(&l, &["how much", "how many", "how long", "how far", "how fast", "find", "calculate", "what is", "solve", "probability", "total", "ratio", "percent", "%", "area", "volume", "speed", "work out", "determine", "prove"])
 }
 
+/// One particular question to work out, and not a topic to explain.
+pub fn is_a_task(q: &str) -> bool {
+    let l = q.to_lowercase();
+    let n = l.chars().filter(char::is_ascii_digit).count();
+    any(&l, &["∫", "dy/dx", "evaluate", "maximise z", "minimise z"]) || l.contains('=') && n > 1 || n > 1 && any(&l, &["find ", "solve", "calculate", "prove that", "show that", "integrate", "differentiate"])
+}
 /// Worth a slower, more careful model.
 pub fn is_hard(q: &str) -> bool {
     let l = q.to_lowercase();
@@ -2252,7 +2500,7 @@ mod tests {
             // grades 11 to 12
             ("derivative of x^3 - 4x", "dy/dx = 3x² − 4"), ("differentiate x^2 sin x", "dy/dx = x² cos x + 2x sin x"), ("differentiate x^2 at x = 3", "At x = 3, dy/dx = 6"), ("integrate 3x^2 + 2x", "x³ + x² + C"), ("integrate x^2 from 0 to 3", "9"),
             ("∫ x e^x dx", "xeˣ − eˣ + C"), ("limit of sin(x)/x as x approaches 0", "1"), ("lim x->2 (x^2-4)/(x-2)", "4"), ("limit of (3x^2+1)/(x^2-5) as x -> infinity", "3"), ("10C3", "120"), ("how many ways can you choose 3 people from 10", "120"),
-            ("arrangements of the letters in the word MISSISSIPPI", "34650 ways"), ("determinant of [[1,2],[3,4]]", "−2"), ("inverse of [[2,1],[1,1]]", "[1, −1] [−1, 2]"), ("2^(x+1) = 8", "x = 2"), ("log_2(x) = 5", "x = 32"), ("ln x = 2", "x = e² ≈ 7.38906"),
+            ("arrangements of the letters in the word MISSISSIPPI", "34650 ways"), ("determinant of [[1,2],[3,4]]", "−2"), ("If A is a 3 × 3 matrix and |A| = 5, find |2A|.", "40"), ("A train 150 m long is running at 54 km/h. How long will it take to cross a pole?", "10 s"), ("A shopkeeper buys a chair for ₹800 and sells it for ₹920. Find the profit per cent.", "15% profit"), ("A man bought a cycle for Rs 1200 and sold it for Rs 1080. Find his loss percent.", "10% loss"), ("A train 120 m long passes a platform 180 m long at 72 km/h. How much time does it take?", "15 s"), ("Direction cosines of line (1-x)/0 = y = z are", "0, 1/√2, 1/√2 (or all with the opposite sign)"), ("Find the direction ratios of the line (x - 1)/2 = (y + 3)/(-4) = (5 - z)/3", "2, −4, −3"), ("A ladder 10 m long reaches a window 8 m above the ground. How far is the foot of the ladder from the wall?", "6 m"), ("A 13 m long ladder is placed with its foot 5 m from the wall. How high does it reach?", "12 m"), ("inverse of [[2,1],[1,1]]", "[1, −1] [−1, 2]"), ("2^(x+1) = 8", "x = 2"), ("log_2(x) = 5", "x = 32"), ("ln x = 2", "x = e² ≈ 7.38906"),
             ("solve 2 sin x = 1", "x = π/6 (30°)  or  x = 5π/6 (150°)"), ("x^3 - 6x^2 + 11x - 6 = 0", "x = 1  or  x = 2  or  x = 3"), ("sqrt(x+3) = 5", "x = 22"), ("1/x + 1/2 = 1", "x = 2"), ("angle between (1,0) and (1,1)", "θ ≈ 45°"),
             ("x + y + z = 6, x - y + z = 2, 2x + y - z = 1", "x = 1, y = 2, z = 3"), ("y = x + 1 and x^2 + y^2 = 25", "y = −3, x = −4  or  y = 4, x = 3"), ("make r the subject? solve for t: v = u + a t", "t = (v − u)/a"),
         ] {
@@ -2267,7 +2515,7 @@ mod tests {
     #[test]
     fn leaves_other_messages_alone() {
         for q in [
-            "definite integrals", "integrals", "what are derivatives", "hello", "tell me a joke", "who was the first president in 1789?", "I am 12 years old", "what happened in 1969", "write a poem about 3 cats", "give me 5 ideas for dinner", "what is the capital of France", "my phone number is 555 1234",
+            "If A is a square matrix with |A| = 5, what is A inverse?", "definite integrals", "integrals", "what are derivatives", "hello", "tell me a joke", "who was the first president in 1789?", "I am 12 years old", "what happened in 1969", "write a poem about 3 cats", "give me 5 ideas for dinner", "what is the capital of France", "my phone number is 555 1234",
             "A rectangle has a perimeter of 40 cm and its length is 4 cm more than its width. Find its width.", "The probability that it rains is 0.3 each day, independently. What is the probability that it rains on exactly 2 of 3 days?",
             "A particle in a one-dimensional infinite well of width L has ground state energy E. What is the energy of the third level (n=3) in terms of E?", "Two trains start 300 km apart and move towards each other at 70 km/h and 80 km/h. After how many hours do they meet?",
             "Using the ideal gas law, by what factor does the pressure change if the volume halves and the absolute temperature doubles?", "Tom is 4 years older than Ann. In 5 years their ages will add to 40. How old is Ann?", "A tank is filled by one tap in 6 hours and emptied by another in 8 hours. How long to fill it?",

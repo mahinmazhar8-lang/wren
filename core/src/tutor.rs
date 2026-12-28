@@ -118,6 +118,14 @@ fn sound_of(s: Style) -> (f32, f32) {
 
 // ---------- the script ----------
 
+/// Key words get a bullet; a figure is drawn.
+fn written(k: &str) -> String {
+    if k.is_empty() || k.starts_with("region:") || k.starts_with("figure:") { k.into() } else { format!("•{k}") }
+}
+/// The heading over a step.
+fn l_head(l: &Lesson, p: &Point, s: Style) -> String {
+    if l.worked && p.key.starts_with("Step") { l.line(p, s) } else { p.key.clone() }
+}
 /// What the teacher says and draws, in order.
 pub fn script(l: &Lesson, s: Style) -> Vec<Beat> {
     if l.lang.is_hi() {
@@ -128,7 +136,7 @@ pub fn script(l: &Lesson, s: Style) -> Vec<Beat> {
     let mut v = vec![b(if l.worked && cave { "Ugh! Number problem. No fear. Me solve.".into() } else { l.opening(s) })];
     for (i, p) in l.points.iter().enumerate() {
         let mut say = l.line(p, s);
-        if let (true, Some(m)) = (l.worked, p.vis.strip_prefix('=')) {
+        if let (true, Some(m)) = (l.worked && p.key != "The question", p.vis.strip_prefix('=')) {
             if m.chars().count() < 70 && m != p.say {
                 say = format!("{say} {m}");
             }
@@ -136,13 +144,31 @@ pub fn script(l: &Lesson, s: Style) -> Vec<Beat> {
         if cave && i % 2 == 1 {
             say = format!("{} {say}", ["Ooga!", "Ugh.", "Hmm."][i / 2 % 3]);
         }
-        v.push(Beat { say, head: if l.worked && p.key.starts_with("Step") { l.line(p, s) } else { p.key.clone() }, vis: p.vis.clone(), ..Default::default() });
+        // the plain version of the same idea, after the exact one
+        if l.worked && !cave && !p.more.is_empty() {
+            v.push(Beat { say, head: l_head(l, p, s), vis: p.vis.clone(), follows: false, ..Default::default() });
+            v.push(Beat { say: p.more.clone(), vis: written(&p.key_line), pause: 1.3, ..Default::default() });
+            continue;
+        }
+        let more = s == Style::Normal && !l.worked && !p.kid.is_empty() && p.kid != p.say;
+        v.push(Beat { say, head: if l.worked && p.key.starts_with("Step") { l.line(p, s) } else { p.key.clone() }, vis: p.vis.clone(), follows: more, ..Default::default() });
+        if more {
+            v.push(Beat { say: format!("{} {}", ["Think of it like this.", "In simple words:", "Put another way:"][i % 3], p.kid), vis: if p.kid.chars().count() < 75 { format!("•{}", p.kid) } else { String::new() }, ..Default::default() });
+        }
     }
     if !l.remember.is_empty() {
         let r = if cave { caveman(&l.remember) } else { l.remember.clone() };
         v.push(Beat { say: format!("{} {r}", if cave { "You remember this!" } else { "Remember:" }), head: "Remember!".into(), vis: format!("!{r}"), ..Default::default() });
     }
-    if let Some(q) = l.quiz.first() {
+    if l.worked && !cave && !l.tip.1.is_empty() {
+        v.push(Beat { say: l.tip.1.clone(), head: "Careful".into(), vis: "alert-triangle !".into(), ..Default::default() });
+    }
+    if let Some(q) = l.quiz.first().filter(|_| l.worked) {
+        // one to do alone: time to pause the film, then only the answer
+        let (a, b) = if l.lang.is_hi() { ("Ab ek tum karo. Video pause karo, copy uthao, aur yeh solve karo.", "Kar liya? Toh answer milao. Yeh aana chahiye.") } else { ("Now you try one. Pause the video, take your notebook and solve this.", "Done? Compare your answer with this.") };
+        v.push(Beat { say: a.into(), head: if l.lang.is_hi() { "Ab tumhari baari" } else { "Your turn" }.into(), vis: format!("={}", q.ask), pause: 5.0, ..Default::default() });
+        v.push(Beat { say: b.into(), vis: format!("!{}", q.right), ..Default::default() });
+    } else if let Some(q) = l.quiz.first() {
         let mut o: Vec<&String> = q.wrong.iter().chain([&q.right]).collect();
         o.sort();
         let list = o.iter().zip(['A', 'B', 'C', 'D']).map(|(t, c)| format!("{c}) {t}")).collect::<Vec<_>>();
@@ -166,12 +192,13 @@ fn script_hi(l: &Lesson, s: Style) -> Vec<Beat> {
     let tease = || Beat { say: say(&l.roast), vis: "mood-wink ^".into(), ..Default::default() };
     let mut v = vec![b(if l.worked && cave { "Ugh! Number problem. Darna nahi. Hum solve karega.".into() } else { l.opening(s) })];
     let half = l.points.len().div_ceil(2);
+    let key = |k: &str| match k { "The question" => "Sawaal", "Answer" => "Jawab", "See it" => "Aise dikhta hai", k => k }.to_string();
     for (i, p) in l.points.iter().enumerate() {
         if i == half && !l.roast.is_empty() && !l.worked {
             v.push(tease());
         }
         let mut t = l.line(p, s);
-        if let (true, Some(m)) = (l.worked, p.vis.strip_prefix('=')) {
+        if let (true, Some(m)) = (l.worked && p.key != "The question", p.vis.strip_prefix('=')) {
             if m.chars().count() < 70 && m != p.say {
                 t = format!("{t} {m}");
             }
@@ -179,7 +206,12 @@ fn script_hi(l: &Lesson, s: Style) -> Vec<Beat> {
         if cave && i % 2 == 1 {
             t = format!("{} {t}", ["Ooga!", "Ugh.", "Hmm."][i / 2 % 3]);
         }
-        v.push(Beat { say: t, head: if l.worked && p.key.starts_with("Step") { l.line(p, s) } else { p.key.clone() }, vis: p.vis.clone(), ..Default::default() });
+        let more = !cave && !p.more.is_empty();
+        v.push(Beat { say: t, head: if l.worked && p.key.starts_with("Step") { l.line(p, s) } else { key(&p.key) }, vis: p.vis.clone(), follows: more && !l.worked, pause: if p.key == "The question" { 2.5 } else { 0.0 }, ..Default::default() });
+        // why it is so, or where you see it, while the key words are written
+        if more {
+            v.push(Beat { say: p.more.clone(), vis: written(&p.key_line), pause: if l.worked { 1.3 } else { 0.0 }, ..Default::default() });
+        }
     }
     if l.worked && !l.roast.is_empty() {
         v.push(tease());
@@ -187,7 +219,15 @@ fn script_hi(l: &Lesson, s: Style) -> Vec<Beat> {
     if !l.remember.is_empty() {
         v.push(Beat { say: format!("Yaad rakho: {}", say(&l.remember)), head: "Yaad rakho!".into(), vis: format!("!{}", l.remember), ..Default::default() });
     }
-    if let Some(q) = l.quiz.first() {
+    if !cave && !l.tip.1.is_empty() {
+        v.push(Beat { say: l.tip.1.clone(), head: if l.worked { "Dhyan rakho" } else { "Exam tip" }.into(), vis: if l.worked { "alert-triangle !".into() } else { format!("•{}", l.tip.0) }, ..Default::default() });
+    }
+    if let Some(q) = l.quiz.first().filter(|_| l.worked) {
+        // one to do alone: time to pause the film, then only the answer
+        let (a, b) = if l.lang.is_hi() { ("Ab ek tum karo. Video pause karo, copy uthao, aur yeh solve karo.", "Kar liya? Toh answer milao. Yeh aana chahiye.") } else { ("Now you try one. Pause the video, take your notebook and solve this.", "Done? Compare your answer with this.") };
+        v.push(Beat { say: a.into(), head: if l.lang.is_hi() { "Ab tumhari baari" } else { "Your turn" }.into(), vis: format!("={}", q.ask), pause: 5.0, ..Default::default() });
+        v.push(Beat { say: b.into(), vis: format!("!{}", q.right), ..Default::default() });
+    } else if let Some(q) = l.quiz.first() {
         let mut o: Vec<&String> = q.wrong.iter().chain([&q.right]).collect();
         o.sort();
         let list = o.iter().zip(['A', 'B', 'C', 'D']).map(|(t, c)| format!("{c}) {t}")).collect::<Vec<_>>();
@@ -262,11 +302,14 @@ fn caveman_title(t: &str) -> String {
 // ---------- notes ----------
 
 pub fn note_pages(l: &Lesson, s: Style) -> Vec<Vec<u8>> {
-    let parts: Vec<(String, String, String)> = l.points.iter().map(|p| {
+    let parts: Vec<(String, String, String, String)> = l.points.iter().map(|p| {
         let t = l.line(p, s);
-        (if l.worked && p.key.starts_with("Step") { "Step".to_string() + p.key.trim_start_matches("Step") } else { p.key.clone() }, t, p.vis.clone())
+        (if l.worked && p.key.starts_with("Step") { "Step".to_string() + p.key.trim_start_matches("Step") } else { p.key.clone() }, t, if s == Style::Caveman || p.key_line.contains(':') && l.worked { String::new() } else { p.key_line.clone() }, p.vis.clone())
     }).collect();
-    let pages = board::notes(&l.title, &parts, &l.remember);
+    let asks: Vec<(String, String)> = if l.worked { vec![] } else {
+        l.quiz.iter().map(|q| (q.ask.clone(), if q.why.is_empty() { q.right.clone() } else { format!("{}. {}", q.right.trim_end_matches('.'), q.why) })).collect()
+    };
+    let pages = crate::note::pages(l, parts, &asks);
     pages.iter().map(board::png).collect()
 }
 
@@ -412,8 +455,18 @@ pub fn worked(s: &solve::Solved, style: Style) -> String {
         o += &match (say.is_empty(), x.show.is_empty()) {
             (true, _) => format!("{lead}`{}`\n", x.show),
             (_, true) => format!("{lead}{say}\n"),
-            _ => format!("{lead}{say}  \n   `{}`\n", x.show),
+            _ => format!("{lead}{say}  \n{}", x.show.lines().map(|l| format!("   `{}`  \n", l.trim())).collect::<String>().trim_end_matches("  \n").to_string() + "\n"),
         };
+        if !cave && !x.why.is_empty() {
+            o = format!("{}  \n   {}\n", o.trim_end(), x.why);
+        }
+    }
+    if !cave && !s.idea.is_empty() {
+        let (a, r) = o.split_once("\n\n").unwrap_or((&o, ""));
+        o = format!("{a}\n\n**Idea:** {}\n\n{r}", s.idea);
+    }
+    if !cave && !s.trap.is_empty() {
+        o += &format!("\n**Careful:** {}\n", s.trap);
     }
     if !s.check.is_empty() {
         o += &format!("\n**Check:** {}\n", s.check);
@@ -428,7 +481,10 @@ pub fn hinglish(s: &solve::Solved) -> solve::Solved {
     let mut s = s.clone();
     for x in &mut s.steps {
         x.say = hindi::step(&x.say);
+        x.why = hindi::step(&x.why);
     }
+    s.idea = hindi::step(&s.idea);
+    s.trap = hindi::step(&s.trap);
     s
 }
 pub fn worked_hi(s: &solve::Solved, style: Style) -> String {
@@ -439,7 +495,7 @@ pub fn worked_hi(s: &solve::Solved, style: Style) -> String {
     if style == Style::Caveman {
         s.steps.iter_mut().for_each(|x| x.say = hindi::caveman(&x.say));
     }
-    let o = worked(&s, Style::Normal).replace("**Check:**", "**Check karo:**");
+    let o = worked(&s, Style::Normal).replace("**Check:**", "**Check karo:**").replace("**Careful:**", "**Dhyan rakho:**");
     if tip.is_empty() { o } else { format!("{o}\n\n**Yaad rakhne ka tareeka:** {tip}") }
 }
 /// A worked sum as a Hinglish lesson.
@@ -453,6 +509,7 @@ pub fn solved_lesson_hi(s: &solve::Solved, seed: u64, lang: hindi::Lang) -> Less
     l.roast = TEASE[seed as usize % TEASE.len()].into();
     for p in &mut l.points {
         p.say = match p.key.as_str() {
+            "The question" => "Pehle sawaal ko dhyan se padho. Kya diya hai, aur kya poocha hai?".into(),
             "Picture it" => "Chalo, tasveer mein dekhte hain.".into(),
             "Draw it" => "Pehle drawing banao aur numbers likho.".into(),
             "See it" => "Dekho, yeh aisa dikhta hai.".into(),

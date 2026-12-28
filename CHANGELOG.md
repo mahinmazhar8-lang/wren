@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.3.0
+
+- Solve from a photo: with Advanced, Wren looks at the page itself, finds the question you name, shows what it read and solves it
+- Reads handwriting, and checks your working line by line with exact maths to find the first mistake
+- Multiple choice: when the exact answer is one of the options, Wren names the right one
+- New handmade notes: lined paper, coloured boxes, highlighted words, coloured-pencil pictures, questions and an exam tip
+- Hard Class 12 maths, worked exactly with a reason for every step: linear and separable differential equations, King's rule integrals, by parts, partial fractions, shortest distance between lines, Bayes' theorem, linear programming, maxima and minima, tangents and normals, area of an ellipse, largest cone or cylinder in a sphere
+- Videos of a worked question start with the question and the idea, go slower, show the usual mistake and end with one to try
+- Maths on the board is written properly: fractions with a bar, integral signs with limits, roots and determinants
+- Fixed: two kinds of Class 12 question were answered wrongly while marked as exact
+- No video is made of a question Wren can't solve for certain
+- Longer lesson videos: every idea now gets its reason, an everyday example and key words on the board
+- A new voice, made on the phone: any sentence in Hinglish or English, five voices to choose from, one 102 MB download
+- Better Hinglish in free answers, and facts from the lessons are used first
+- Word problems from photos are only marked exact when two methods agree
+- Advanced now downloads the part that sees photos too (365 MB more)
+
 ## 1.2.2
 
 - Fixed: the app closed as soon as it was opened

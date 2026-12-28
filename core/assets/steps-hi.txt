@@ -304,3 +304,21 @@ Use λ² − (sum of the main diagonal)·λ + determinant = 0. | λ² − (main 
 Use: first number + (n − 1) × jump. | Lagao: pehla number + (n − 1) × jump.
 Water freezes at 0 °C = 32 °F and boils at 100 °C = 212 °F. | Paani 0 °C = 32 °F par jamta hai aur 100 °C = 212 °F par ubalta hai.
 Work out the power: {}. | Power nikalo: {1}.
+The ladder is the longest side of a right triangle. | Ladder right triangle ki sabse lambi side hai.
+Every one of the {} rows is multiplied. | {1} mein se har row multiply hoti hai.
+The ladder is always the longest side. | Ladder hamesha sabse lambi side hoti hai.
+Write each part so that x, y and z stand alone with a plus sign. The numbers underneath are the direction ratios. | Har part ko aise likho ki x, y aur z plus ke saath akele hon. Neeche wale numbers direction ratios hain.
+Find the length. | Length nikalo.
+Divide each one by the length. | Har ek ko length se divide karo.
+A 0 underneath means that direction ratio is 0. It is not a division. | Neeche 0 ka matlab hai ki woh direction ratio 0 hai. Yahan 0 se divide nahi kar rahe.
+The numbers under x, y and z are the direction ratios. | x, y aur z ke neeche wale numbers hi direction ratios hain.
+Change km/h to m/s: multiply by 5/18. | km/h ko m/s mein badlo: 5/18 se multiply karo.
+The train must cover its own length and the length of the platform or bridge. | Train ko apni length aur platform ya bridge ki length, dono paar karni hain.
+To pass a pole, the train covers just its own length. | Pole paar karne ke liye train sirf apni length chalti hai.
+Time is distance divided by speed. | Time matlab distance divide speed.
+Pole: own length. Platform: own length plus platform. | Pole ho toh apni length. Platform ho toh apni length plus platform.
+Put everything together. | Ab sabko jodkar likho.
+Selling price is more, so it is a profit. | Selling price zyada hai, matlab profit.
+Selling price is less, so it is a loss. | Selling price kam hai, matlab loss.
+Divide by the cost price and multiply by 100. | Cost price se divide karo aur 100 se multiply karo.
+Profit and loss percent are always on the cost price. | Profit aur loss percent hamesha cost price par nikalta hai.

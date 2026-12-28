@@ -38,7 +38,6 @@ Wren checks each installed model's page on Hugging Face for a new version of the
 cargo test -p wren-core
 ```
 
-To check the recordings too, set `WREN_VOICE` to the full path of `voice/wren-voice-1.bin`.
 
 ## Run it on a computer
 

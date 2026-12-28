@@ -1,7 +1,7 @@
 //! One lesson, many shapes. A lesson is a handful of points, a joke and a quiz; the chat answer,
 //! the video, the notes, the slides and the PDF are all made from it, so they always agree.
 use crate::{board, hindi::{self, Lang}, library, solve::{spoken, Pic, Solved}};
-use std::sync::OnceLock;
+use std::{collections::{HashMap, HashSet}, sync::OnceLock};
 
 #[derive(Clone, Copy, PartialEq, Debug, Default)]
 pub enum Style {
@@ -18,6 +18,9 @@ pub struct Point {
     pub kid: String,
     /// What to draw: see `board::draw`.
     pub vis: String,
+    /// A few words for the board while the reason or an example is told, and what is told.
+    pub key_line: String,
+    pub more: String,
 }
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Quiz {
@@ -37,6 +40,8 @@ pub struct Lesson {
     /// A friendly tease that belongs to the lesson, said while teaching.
     pub roast: String,
     pub remember: String,
+    /// An exam tip: short for the board, and in full.
+    pub tip: (String, String),
     pub quiz: Vec<Quiz>,
     /// The encyclopedia article it came from, if it isn't one of ours.
     pub article: Option<i64>,
@@ -62,7 +67,7 @@ fn all() -> &'static [(Lesson, Vec<Vec<String>>)] {
                 let g = |i: usize| p.get(i).cloned().unwrap_or_default();
                 match k {
                     "h:" => (l.hook, l.kid_hook) = (g(0), g(1)),
-                    "-" => l.points.push(Point { key: g(0), say: g(1), kid: g(2), vis: g(3) }),
+                    "-" => l.points.push(Point { key: g(0), say: g(1), kid: g(2), vis: g(3), ..Default::default() }),
                     "j:" => l.joke = r.into(),
                     "r:" => l.remember = r.into(),
                     "q:" => l.quiz.push(Quiz { ask: g(0), right: g(1), wrong: vec![g(2), g(3)], why: g(4) }),
@@ -116,9 +121,54 @@ fn all_hi() -> &'static [(Lesson, Vec<Vec<String>>)] {
                     _ => {}
                 }
             }
+            // the reasons, examples and exam tips
+            let mut k = 0;
+            for (a, b) in deep().get(title).into_iter().flatten() {
+                match a.split_once(' ') {
+                    Some(("-", w)) if k < l.points.len() => {
+                        (l.points[k].key_line, l.points[k].more) = (w.into(), b.to_string());
+                        k += 1;
+                    }
+                    Some(("x", w)) => l.tip = (w.into(), b.to_string()),
+                    _ => {}
+                }
+            }
             Some((l, names))
         }).collect()
     })
+}
+fn deep() -> &'static HashMap<&'static str, Vec<(&'static str, &'static str)>> {
+    static D: OnceLock<HashMap<&'static str, Vec<(&'static str, &'static str)>>> = OnceLock::new();
+    D.get_or_init(|| include_str!("../assets/deep.txt").trim_start_matches("# ").split("\n# ").filter_map(|b| {
+        let mut l = b.lines();
+        Some((l.next()?, l.filter_map(|x| x.split_once(" | ")).collect()))
+    }).collect())
+}
+/// Something Wren's own lessons say about a question, for the chat model, which knows fewer facts than it thinks.
+pub fn known(question: &str) -> Option<&'static str> {
+    static L: OnceLock<(Vec<(&'static str, HashSet<String>)>, HashMap<String, usize>)> = OnceLock::new();
+    let (lines, seen) = L.get_or_init(|| {
+        let mut n: HashMap<String, usize> = HashMap::new();
+        let l: Vec<_> = [LESSONS, include_str!("../assets/hinglish.txt"), include_str!("../assets/deep.txt")].iter().flat_map(|f| f.lines()).filter(|x| !x.starts_with(['#', 'j', 't'])).map(|x| {
+            let w: HashSet<String> = words(x).into_iter().collect();
+            w.iter().for_each(|w| *n.entry(w.clone()).or_default() += 1);
+            (x.split_once(' ').map_or(x, |s| s.1), w)
+        }).collect();
+        (l, n)
+    });
+    // a word that few lines have says more than a common one
+    let ask: Vec<(String, f32)> = words(question).into_iter().filter_map(|w| seen.get(&w).filter(|n| **n < 40).map(|n| (w.clone(), 1.0 / (1.0 + *n as f32).ln()))).collect();
+    let best = lines.iter().map(|(t, w)| (ask.iter().filter(|a| w.contains(&a.0)).map(|a| a.1).sum::<f32>(), ask.iter().filter(|a| w.contains(&a.0)).count(), *t)).max_by(|a, b| a.0.total_cmp(&b.0))?;
+    (best.1 >= 2 && best.0 > 0.9).then_some(best.2)
+}
+/// A question the Hinglish lessons answer word for word: nothing has to be made up.
+pub fn told(asked: &str) -> Option<&'static str> {
+    let k = known(asked)?;
+    let ask: HashSet<String> = words(asked).into_iter().collect();
+    let have: HashSet<String> = words(k).into_iter().collect();
+    let hit = ask.intersection(&have).count();
+    let say = k.rsplit_once(" | ").map_or(k, |x| x.1);
+    (hit >= 3 && hit * 3 >= ask.len() * 2 && hindi::is_hinglish(say) && k.matches(" | ").count() <= 1).then_some(say)
 }
 /// Every Hinglish lesson, for the tools that check and record them.
 pub fn hinglish() -> impl Iterator<Item = &'static Lesson> {
@@ -295,10 +345,16 @@ impl Lesson {
             if let (Some(eq), Style::Normal) = (p.vis.strip_prefix('='), s) {
                 o += &format!("  \n   `{}`", eq.trim());
             }
+            if s != Style::Caveman && !p.more.is_empty() {
+                o += &format!("  \n   {}", p.more);
+            }
             o += "\n";
         }
         if !self.remember.is_empty() {
             o += &format!("\n**{}** {}\n", if self.lang.is_hi() { "Yaad rakho:" } else { "Remember:" }, if s == Style::Caveman && self.lang.is_hi() { hindi::caveman(&self.remember) } else if s == Style::Caveman { caveman(&self.remember) } else { self.remember.clone() });
+        }
+        if s != Style::Caveman && !self.tip.1.is_empty() {
+            o += &format!("\n**Exam tip:** {}\n", self.tip.1);
         }
         if !self.roast.is_empty() {
             o += &format!("\n😏 {}\n", if s == Style::Caveman { hindi::caveman(&self.roast) } else { self.roast.clone() });
@@ -311,6 +367,9 @@ impl Lesson {
         let mut o = format!("# {}\n\n{}\n\n", self.title, self.opening(s));
         for p in &self.points {
             o += &format!("## {}\n\n{}\n\n", p.key, self.line(p, s));
+            if !p.more.is_empty() {
+                o += &format!("{}\n\n", p.more);
+            }
             if s == Style::Normal && !p.kid.is_empty() && p.kid != p.say && !self.worked {
                 o += &format!("*In short:* {}\n\n", p.kid);
             }
@@ -320,6 +379,9 @@ impl Lesson {
         }
         if !self.remember.is_empty() {
             o += &format!("## {}\n\n{}\n\n", if self.lang.is_hi() { "Yaad rakho" } else { "Remember" }, self.remember);
+        }
+        if !self.tip.1.is_empty() {
+            o += &format!("## Exam tip\n\n{}\n\n", self.tip.1);
         }
         if !self.quiz.is_empty() {
             o += if self.lang.is_hi() { "## Khud ka test lo\n\n" } else { "## Test yourself\n\n" };
@@ -348,20 +410,27 @@ pub fn joke(seed: u64) -> String {
 /// A worked answer as a lesson, so it can become a video or a page of notes.
 pub fn from_solved(s: &Solved, seed: u64) -> Lesson {
     let mut points: Vec<Point> = vec![];
+    if !s.question.is_empty() && s.question.chars().count() < 330 {
+        points.push(Point { key: "The question".into(), say: "First read the question slowly. What is given, and what is asked?".into(), kid: "Read the question first.".into(), vis: format!("={}", s.question), ..Default::default() });
+    }
+    if !s.idea.is_empty() {
+        points.push(Point { key: "Idea".into(), say: s.idea.clone(), kid: s.idea.clone(), vis: "bulb ^".into(), ..Default::default() });
+    }
     match &s.pic {
-        Pic::Count(a, o, b) => points.push(Point { key: "Picture it".into(), say: "Let's see it with real things.".into(), kid: "Let's count together!".into(), vis: format!("count:{a}{o}{b}:apple") }),
-        Pic::Pie(n, d) => points.push(Point { key: "Picture it".into(), say: format!("{n} of {d} equal slices."), kid: format!("Cut it in {d}. Take {n}."), vis: format!("pie:{n}/{d} \"{n}/{d}\"") }),
-        Pic::Shape(k, l) => points.push(Point { key: "Draw it".into(), say: "Draw it and write the numbers on.".into(), kid: "Draw it first!".into(), vis: format!("shape:{k}:{}", l.join(",")) }),
+        Pic::Count(a, o, b) => points.push(Point { key: "Picture it".into(), say: "Let's see it with real things.".into(), kid: "Let's count together!".into(), vis: format!("count:{a}{o}{b}:apple"), ..Default::default() }),
+        Pic::Pie(n, d) => points.push(Point { key: "Picture it".into(), say: format!("{n} of {d} equal slices."), kid: format!("Cut it in {d}. Take {n}."), vis: format!("pie:{n}/{d} \"{n}/{d}\""), ..Default::default() }),
+        Pic::Shape(k, l) => points.push(Point { key: "Draw it".into(), say: "Draw it and write the numbers on.".into(), kid: "Draw it first!".into(), vis: format!("shape:{k}:{}", l.join(",")), ..Default::default() }),
         _ => {}
     }
     for (i, x) in s.steps.iter().enumerate() {
         let say = if x.say.is_empty() { x.show.clone() } else { x.say.clone() };
-        points.push(Point { key: format!("Step {}", i + 1), kid: say.clone(), say, vis: format!("={}", x.show) });
+        points.push(Point { key: format!("Step {}", i + 1), kid: say.clone(), say, vis: format!("={}", x.show), more: x.why.clone(), key_line: x.draw.clone(), ..Default::default() });
     }
     if let Pic::Plot(e, p) = &s.pic {
-        points.push(Point { key: "See it".into(), say: "Here is what it looks like.".into(), kid: "Look, a picture of it!".into(), vis: format!("plot:{}:{}", crate::maths::show(&e.0), p.iter().map(|q| format!("{:.4},{:.4}", q.0, q.1)).collect::<Vec<_>>().join(";")) });
+        points.push(Point { key: "See it".into(), say: "Here is what it looks like.".into(), kid: "Look, a picture of it!".into(), vis: format!("plot:{}:{}", crate::maths::show(&e.0), p.iter().map(|q| format!("{:.4},{:.4}", q.0, q.1)).collect::<Vec<_>>().join(";")), ..Default::default() });
     }
     Lesson {
+        tip: (if s.trap.is_empty() { String::new() } else { "Careful".into() }, s.trap.clone()),
         title: s.title.clone(),
         subject: s.topic.into(),
         hook: format!("Let's solve this one together: {}.", s.title),
@@ -369,7 +438,7 @@ pub fn from_solved(s: &Solved, seed: u64) -> Lesson {
         points,
         joke: joke(seed),
         remember: s.tip.into(),
-        quiz: vec![],
+        quiz: if s.practice.0.is_empty() { vec![] } else { vec![Quiz { ask: s.practice.0.clone(), right: s.practice.1.clone(), ..Default::default() }] },
         article: None,
         worked: true, roast: String::new(), lang: Lang::English,
     }
@@ -377,7 +446,7 @@ pub fn from_solved(s: &Solved, seed: u64) -> Lesson {
 
 /// The part of the lesson that says the final answer.
 pub fn answer_point(s: &Solved) -> Point {
-    Point { key: "Answer".into(), say: format!("So the answer is: {}", s.answer), kid: format!("The answer is {}! Well done!", s.answer), vis: format!("!{}", s.answer) }
+    Point { key: "Answer".into(), say: format!("So the answer is: {}", s.answer), kid: format!("The answer is {}! Well done!", s.answer), vis: format!("!{}", s.answer), ..Default::default() }
 }
 
 fn sentences(t: &str) -> Vec<String> {
@@ -461,9 +530,9 @@ pub fn from_article(title: &str, body: &str, id: i64, seed: u64) -> Option<Lesso
     let points = s.iter().map(|x| {
         let k = keyword(x, &used);
         used.push(k.to_lowercase());
-        Point { key: first_up(&k), say: x.clone(), kid: x.clone(), vis: board::suggest(x, title) }
+        Point { key: first_up(&k), say: x.clone(), kid: x.clone(), vis: board::suggest(x, title), ..Default::default() }
     }).collect();
-    Some(Lesson { title: title.into(), subject: "Encyclopedia".into(), hook: hook.clone(), kid_hook: hook, points, joke: joke(seed), remember: String::new(), quiz: vec![], article: Some(id), worked: false, roast: String::new(), lang: Lang::English })
+    Some(Lesson { tip: Default::default(), title: title.into(), subject: "Encyclopedia".into(), hook: hook.clone(), kid_hook: hook, points, joke: joke(seed), remember: String::new(), quiz: vec![], article: Some(id), worked: false, roast: String::new(), lang: Lang::English })
 }
 /// A word or two that says what a sentence is about.
 fn keyword(s: &str, used: &[String]) -> String {
@@ -499,7 +568,7 @@ pub fn from_lines(title: &str, text: &str, article: Option<i64>, seed: u64) -> O
                 continue;
             }
             let kid = p.get(2).filter(|k| k.split_whitespace().count() > 2).unwrap_or(&p[1]).to_string();
-            l.points.push(Point { key: first_up(p[0]), say: p[1].into(), vis: board::suggest(&format!("{} {}", p[0], p[1]), title), kid });
+            l.points.push(Point { key: first_up(p[0]), say: p[1].into(), vis: board::suggest(&format!("{} {}", p[0], p[1]), title), kid, ..Default::default() });
         }
     }
     if l.points.len() < 2 {
@@ -525,6 +594,19 @@ pub fn aloud(s: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn every_point_has_a_reason_and_every_lesson_a_tip() {
+        for l in hinglish() {
+            assert!(!l.tip.1.is_empty(), "{}", l.title);
+            for p in &l.points {
+                assert!(!p.more.is_empty() && p.key_line.chars().count() < 60, "{}: {}", l.title, p.key);
+            }
+        }
+        assert!(known("Which river is known as the 'Dakshin Ganga'?").unwrap().contains("Godavari"));
+        assert!(known("What is the capital of Peru?").is_none());
+        assert!(told("bijli pehle dikhti hai awaaz baad mein kyun aati hai").unwrap().contains("light bahut tez"));
+        assert!(told("Titanic kyun dooba tha").is_none() && told("mera naam kya hai").is_none());
+    }
     #[test]
     fn lessons_are_complete() {
         assert!(count() >= 90, "{}", count());

@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img alt="Version 1.2.2" src="https://img.shields.io/badge/version-1.2.2-0f6157"></a>
+  <a href="CHANGELOG.md"><img alt="Version 1.3.0" src="https://img.shields.io/badge/version-1.3.0-0f6157"></a>
   <img alt="Android 9 or newer" src="https://img.shields.io/badge/Android-9%2B-0f6157">
   <img alt="Works offline" src="https://img.shields.io/badge/works-offline-0f6157">
   <a href="../../actions/workflows/test.yml"><img alt="Tests" src="https://github.com/mahinmazhar8-lang/wren/actions/workflows/test.yml/badge.svg"></a>
@@ -31,21 +31,21 @@ The voice is an AI voice, and the app says so. The previews above run at triple 
 
 | Class 12 maths, step by step | Lessons with a little teasing | Handwritten notes | Quizzes |
 | :---: | :---: | :---: | :---: |
-| ![A definite integral solved in Hinglish](docs/images/class12.png) | ![Gravity explained in Hinglish](docs/images/chat.png) | ![Handwritten notes on the solar system](docs/images/notes.png) | ![A fractions quiz with the answer explained](docs/images/quiz.png) |
+| ![A definite integral solved in Hinglish](docs/images/class12.png) | ![Gravity explained in Hinglish](docs/images/chat.png) | ![Handmade notes on digestion and electricity, with coloured boxes and pencil drawings](docs/images/notes.png) | ![A fractions quiz with the answer explained](docs/images/quiz.png) |
 
 ## What you can type
 
 | Type this | You get |
 | --- | --- |
 | `x² − 5x + 6 = 0 solve karo`, `integrate x^2 from 0 to 3` | The answer, every step, and a check |
-| `Photosynthesis par video banao` | A one-minute whiteboard video with a voice |
+| `Photosynthesis par video banao` | A whiteboard video that explains each idea, with a voice |
 | `Gravity caveman ki tarah samjhao` | The same idea in very simple words |
 | `Solar system par notes banao` | Handwritten notebook pages, as pictures and PDF |
 | `Climate change par presentation banao` | A PowerPoint file, with photos when you are online |
 | `Fractions par quiz lo` | Five questions, marked at once |
 | `draw a lighthouse at sunset` | A picture in the style you choose (one more download, 0.7 GB) |
 
-Plain English works too. You can also talk to it, or photograph a printed question.
+Plain English works too. You can also talk to it, or photograph a page and say `question 3 solve karo` or `isme galti kahan hai?`
 
 - **No waiting for videos.** You can start watching when 40% is ready, keep chatting, or leave the app. A notification tells you when the video is finished.
 - **Temporary chat.** Tap the ghost at the top of a new chat to ask something private. The chat is erased when you leave it.
@@ -55,20 +55,21 @@ Plain English works too. You can also talk to it, or photograph a printed questi
 
 1. On your Android phone, download **[Wren.apk](https://github.com/mahinmazhar8-lang/wren/raw/main/download/Wren.apk)** (56 MB, Android 9 or newer, 64-bit).
 2. Open it and allow installing from your browser when Android asks.
-3. When it opens, Wren offers **Starter**: chat and its voice in one 188 MB download, which then works offline. Maths, lessons, notes and quizzes work without it.
+3. When it opens, Wren offers **Starter**: chat and its voice in one 251 MB download, which then works offline. Maths, lessons, notes and quizzes work without it.
 
 Wren is an Android app. The file downloads on any device, but iPhones, Windows and Macs can't install it.
 
-| | In the app | Starter (188 MB) | Advanced (1.2 GB) |
+| | In the app | Starter (251 MB) | Advanced (1.6 GB) |
 | --- | --- | --- | --- |
 | School maths, physics, chemistry | Exact solver | Exact solver | Exact solver |
 | Lessons | 97 in English, 109 in Hinglish | The same | Any topic |
 | Encyclopedia | 10,000 short articles | The same | The same |
-| Wren's recorded voice | No | Yes | With Starter |
+| Wren's voice, any sentence, Hinglish and English | No | Yes | With Starter |
+| Solve from a photo, printed or handwritten | Words only | Words only | Sees the page |
 | Free chat | No | English | Hinglish and English |
 | Your own files | No | No | Yes |
 
-**Limits.** Answers marked "Worked out exactly" come from a solver, not from AI. Anything else can be wrong, so check what matters. Wren's recorded voice covers the built-in Hinglish lessons; other answers use the phone's own voice. A voice for English lessons (0.5 GB) and picture making (0.7 GB) are offered when you first use them.
+**Limits.** Answers marked "Worked out exactly" come from a solver, not from AI. Anything else can be wrong, so check what matters. Photos work best when they are sharp, flat and close. Handwriting can be misread, so Wren always shows what it read. Picture making (0.7 GB) is offered when you first use it.
 
 ## How it is put together
 
@@ -77,7 +78,7 @@ Wren is an Android app. The file downloads on any device, but iPhones, Windows a
 | `core/` | Everything the app does, in Rust: chats, downloads, library search, research, choosing engines |
 | `core/assets/lessons.txt` | The lessons. Plain text: see [adding a lesson](docs/LESSONS.md) |
 | `download/` | The app, ready to install |
-| `voice/` | The recorded lesson voice the app downloads |
+| `voice/` | The voice the app downloads (`live/`), and the recordings older versions use |
 | `core/catalog.json` | The models Wren can download |
 | `starter/` | The small chat model, for builds that pack it in (fetched by `scripts/fetch-engines.sh`, not kept in the source) |
 | `src-tauri/gen/android/admob.properties` | The AdMob IDs. Use your own if you build your own version |
@@ -91,4 +92,4 @@ Guides: [building](docs/BUILDING.md) · [adding a lesson](docs/LESSONS.md) · [a
 
 ## Licences
 
-Wren's code is under the [MIT licence](LICENSE). The models have their own: LFM2.5 (LFM Open License 1.0, free for companies under 10 million US dollars in yearly revenue) and the picture model (OpenRAIL++). The voice was made with Chatterbox (MIT) from a VCTK recording (CC BY 4.0). Every other part is listed in [licences.txt](ui/licences.txt).
+Wren's code is under the [MIT licence](LICENSE). The models have their own: LFM2.5 (LFM Open License 1.0, free for companies under 10 million US dollars in yearly revenue) and the picture model (OpenRAIL++). The voice is Supertonic 3 (OpenRAIL-M), and photos are read by Qwen3.5-2B (Apache 2.0). The recordings for older versions were made with Chatterbox (MIT) from a VCTK recording (CC BY 4.0). Every other part is listed in [licences.txt](ui/licences.txt).

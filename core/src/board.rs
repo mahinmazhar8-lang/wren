@@ -275,7 +275,7 @@ impl Op {
             }
         }
     }
-    fn shift(&mut self, dx: f32, dy: f32) {
+    pub(crate) fn shift(&mut self, dx: f32, dy: f32) {
         match self {
             Op::Line { pts, .. } => pts.iter_mut().for_each(|p| {
                 p.0 += dx;
@@ -375,7 +375,7 @@ fn colour(c: &str) -> Option<u32> {
 }
 
 /// One picture centred at (x, y) in a box `size` high.
-fn item(name: &str, mood: Option<char>, x: f32, y: f32, size: f32, o: &mut Vec<Op>) {
+pub(crate) fn item(name: &str, mood: Option<char>, x: f32, y: f32, size: f32, o: &mut Vec<Op>) {
     let (base, arg) = name.split_once(':').unwrap_or((name, ""));
     let r = size / 2.0;
     match base {
@@ -435,7 +435,7 @@ fn arrow(x0: f32, x1: f32, y: f32, o: &mut Vec<Op>) {
 }
 
 /// Splits `sun "sunlight" > leaf ^ "leaf"` into its items, minding the quotes.
-fn items(v: &str) -> Vec<(char, String, Option<char>, String)> {
+pub(crate) fn items(v: &str) -> Vec<(char, String, Option<char>, String)> {
     let mut out: Vec<(char, String, Option<char>, String)> = vec![];
     let mut sep = ' ';
     let mut cur = String::new();
@@ -469,6 +469,17 @@ fn items(v: &str) -> Vec<(char, String, Option<char>, String)> {
 /// Draws a description into a strip that starts at (x, y) and is `w` wide. Returns the height used.
 pub fn draw(vis: &str, x: f32, y: f32, w: f32, o: &mut Vec<Op>) -> f32 {
     let vis = vis.trim();
+    if let Some(t) = vis.strip_prefix('•') {
+        // key words, written while the teacher explains
+        let l = wrap(t.trim(), 54.0, w - 44.0);
+        o.push(Op::Line { pts: (0..=10).map(|i| { let a = i as f32 / 10.0 * std::f32::consts::TAU; (x + 14.0 + a.cos() * 8.0, y + 26.0 + a.sin() * 8.0) }).collect(), c: RED, w: 5.0, fill: Some((RED, 1.0)) });
+        for (i, s) in l.iter().enumerate() {
+            o.push(Op::Text { s: s.clone(), x: x + 40.0, y: y + 45.0 + i as f32 * 52.0, size: 54.0, c: INK });
+        }
+        let end = y + 58.0 + (l.len() as f32 - 1.0) * 52.0;
+        o.push(line(&[(x + 40.0, end), (x + 40.0 + width(l.last().map_or("", |s| s), 54.0), end - 3.0)], RED, 4.0));
+        return end - y + 14.0;
+    }
     if let Some(t) = vis.strip_prefix('=') {
         return equation(t.trim(), x, y, w, 62.0, INK, o);
     }
@@ -479,6 +490,12 @@ pub fn draw(vis: &str, x: f32, y: f32, w: f32, o: &mut Vec<Op>) -> f32 {
         o.extend(inner);
         o.push(Op::Line { pts: wobble(&[(x + 4.0, y + 8.0), (x + w - 4.0, y + 4.0), (x + w - 6.0, y + h), (x + 6.0, y + h + 2.0), (x + 4.0, y + 8.0)], 1.6, 5), c: RED, w: 5.0, fill: None });
         return h + 10.0;
+    }
+    if let Some(t) = vis.strip_prefix("region:") {
+        return region(t, x, y, w, o).unwrap_or(0.0);
+    }
+    if let Some(t) = vis.strip_prefix("figure:") {
+        return in_a_sphere(t == "cone", x, y, w, o);
     }
     if let Some(t) = vis.strip_prefix("count:") {
         return counting(t, x, y, w, o);
@@ -508,7 +525,7 @@ pub fn draw(vis: &str, x: f32, y: f32, w: f32, o: &mut Vec<Op>) -> f32 {
         return 0.0;
     }
     let n = it.len() as f32;
-    let size = (w / (n * 1.62)).min(if n < 3.0 { 176.0 } else { 150.0 }).max(74.0);
+    let size = (w / (n * 1.42)).min(if n < 2.0 { 250.0 } else if n < 3.0 { 214.0 } else { 160.0 }).max(74.0);
     let gap = (w - n * size) / n;
     let cy = y + size / 2.0 + if stamp.is_some() { 58.0 } else { 10.0 };
     let mut low = 0f32;
@@ -553,6 +570,9 @@ fn equation(t: &str, x: f32, y: f32, w: f32, max: f32, c: u32, o: &mut Vec<Op>) 
     if t.contains('\n') {
         return t.lines().fold(0.0, |h, l| h + equation(l, x, y + h, w, max * 0.86, c, o));
     }
+    if crate::formula::needed(t) {
+        return crate::formula::write(t, x + 6.0, y, w - 8.0, max * 0.9, c, o);
+    }
     let mut fs = max;
     // shrink a little before breaking the line
     while width(t, fs) > w && fs > max * 0.66 {
@@ -569,6 +589,81 @@ fn equation(t: &str, x: f32, y: f32, w: f32, max: f32, c: u32, o: &mut Vec<Op>) 
         o.push(Op::Text { s: l.clone(), x: x + 6.0, y: y + fs * 0.85 + i as f32 * fs * 1.05, size: fs, c });
     }
     lines.len() as f32 * fs * 1.05 + 14.0
+}
+
+/// The graph of a linear programme: "a,b,c;…|x,y,label;…" are the lines ax + by = c and the corners.
+fn region(t: &str, x: f32, y: f32, w: f32, o: &mut Vec<Op>) -> Option<f32> {
+    let list = |s: &str| -> Vec<Vec<f32>> { s.split(';').map(|p| p.split(',').filter_map(|v| v.parse().ok()).collect()).collect() };
+    let (l, c) = t.split_once('|')?;
+    let (l, mut c) = (list(l), list(c));
+    c.retain(|p| p.len() == 2);
+    let cuts = l.iter().filter(|p| p.len() == 3).flat_map(|p| [p[2] / p[0], p[2] / p[1]]).filter(|v| v.is_finite());
+    let most = cuts.chain(c.iter().flatten().copied()).fold(1.0f32, f32::max) * 1.14;
+    let size = 330.0f32.min(w * 0.6);
+    let (ox, oy) = (x + (w - size) / 2.0, y + size + 14.0);
+    let at = |a: f32, b: f32| (ox + a / most * size, oy - b / most * size);
+    // the corners in order round their middle
+    let n = c.len() as f32;
+    let (mx, my) = (c.iter().map(|p| p[0]).sum::<f32>() / n, c.iter().map(|p| p[1]).sum::<f32>() / n);
+    c.sort_by(|a, b| (a[1] - my).atan2(a[0] - mx).total_cmp(&(b[1] - my).atan2(b[0] - mx)));
+    arrow(ox - 14.0, ox + size + 16.0, oy, o);
+    o.push(Op::Line { pts: vec![(ox, oy + 12.0), (ox, oy - size - 10.0)], c: RED, w: 4.0, fill: None });
+    o.push(Op::Line { pts: vec![(ox - 9.0, oy - size + 3.0), (ox, oy - size - 10.0), (ox + 9.0, oy - size + 3.0)], c: RED, w: 4.0, fill: None });
+    o.push(Op::Text { s: "x".into(), x: ox + size + 22.0, y: oy + 12.0, size: 34.0, c: INK });
+    o.push(Op::Text { s: "y".into(), x: ox - 30.0, y: oy - size + 6.0, size: 34.0, c: INK });
+    for (k, p) in l.iter().filter(|p| p.len() == 3).enumerate() {
+        let (a, b) = if p[2] == 0.0 { ((0.0, 0.0), if p[0].abs() > p[1].abs() { (-p[1] / p[0] * most, most) } else { (most, -p[0] / p[1] * most) }) } else { ((p[2] / p[0], 0.0), (0.0, p[2] / p[1])) };
+        if [a.0, a.1, b.0, b.1].iter().all(|v| v.is_finite() && *v >= -0.01) {
+            o.push(Op::Line { pts: wobble(&[at(a.0, a.1), at(b.0, b.1)], 1.0, k as u32 + 3), c: if k % 2 == 0 { TEAL } else { 0x2a62c9 }, w: 4.0, fill: None });
+        }
+    }
+    let mut p: Vec<(f32, f32)> = c.iter().map(|p| at(p[0], p[1])).collect();
+    p.push(p[0]);
+    o.push(Op::Line { pts: p, c: 0xe0a100, w: 3.0, fill: Some((0xffd97a, 0.75)) });
+    for p in &c {
+        let (a, b) = at(p[0], p[1]);
+        o.push(Op::Line { pts: (0..=8).map(|i| { let t = i as f32 / 8.0 * std::f32::consts::TAU; (a + t.cos() * 6.0, b + t.sin() * 6.0) }).collect(), c: RED, w: 4.0, fill: Some((RED, 1.0)) });
+        let whole = p.iter().all(|v| (v - v.round()).abs() < 1e-4);
+        if whole {
+            let below = p[1] == 0.0;
+            let s = format!("({}, {})", p[0].round(), p[1].round());
+            let tw = width(&s, 30.0);
+            o.push(Op::Text { x: if below { a - tw / 2.0 } else if p[0] == 0.0 { a - tw - 12.0 } else { a + 12.0 }, y: if below { b + 34.0 } else { b - 6.0 }, s, size: 30.0, c: INK });
+        }
+    }
+    Some(size + 58.0)
+}
+/// A cone or a cylinder inside a sphere, cut through the middle, with its lengths named.
+fn in_a_sphere(cone: bool, x: f32, y: f32, w: f32, o: &mut Vec<Op>) -> f32 {
+    let r = 150.0;
+    let (cx, cy) = (x + w / 2.0, y + r + 12.0);
+    let ring = |cx: f32, cy: f32, a: f32, b: f32| -> Vec<(f32, f32)> { (0..=36).map(|i| { let t = i as f32 / 36.0 * std::f32::consts::TAU; (cx + a * t.cos(), cy + b * t.sin()) }).collect() };
+    o.push(Op::Line { pts: ring(cx, cy, r, r), c: INK, w: 4.5, fill: Some((0xaed3f5, 0.35)) });
+    let mut names = vec![];
+    let mut name = |s: &str, x: f32, y: f32| names.push(Op::Text { s: s.into(), x, y, size: 38.0, c: RED });
+    let l = |a: (f32, f32), b: (f32, f32), c: u32| Op::Line { pts: vec![a, b], c, w: 4.0, fill: None };
+    if cone {
+        // height 4R/3: the base is R/3 below the centre
+        let (d, b) = (r / 3.0, r * (8f32 / 9.0).sqrt());
+        name("R", cx + b * 0.42, cy - 2.0);
+        name("r", cx - b * 0.55, cy + d + 38.0);
+        name("h", cx - 30.0, cy - 40.0);
+        o.push(Op::Line { pts: vec![(cx, cy - r), (cx + b, cy + d), (cx - b, cy + d), (cx, cy - r)], c: TEAL, w: 5.0, fill: Some((0xffd97a, 0.55)) });
+        o.push(Op::Line { pts: ring(cx, cy + d, b, 16.0), c: TEAL, w: 3.0, fill: None });
+        o.push(l((cx, cy - r), (cx, cy + d), INK));
+        o.push(l((cx, cy), (cx + b, cy + d), RED));
+    } else {
+        let (d, b) = (r / 3f32.sqrt(), r * (2f32 / 3.0).sqrt());
+        name("R", cx + b * 0.3, cy + d * 0.2);
+        name("r", cx - b * 0.55, cy + d + 42.0);
+        name("h", cx - 30.0, cy - 30.0);
+        o.push(Op::Line { pts: vec![(cx - b, cy - d), (cx + b, cy - d), (cx + b, cy + d), (cx - b, cy + d), (cx - b, cy - d)], c: TEAL, w: 5.0, fill: Some((0xffd97a, 0.55)) });
+        o.push(l((cx, cy - d), (cx, cy + d), INK));
+        o.push(l((cx, cy), (cx + b, cy + d), RED));
+    }
+    o.push(Op::Line { pts: ring(cx, cy, 5.0, 5.0), c: RED, w: 4.0, fill: Some((RED, 1.0)) });
+    o.extend(names);
+    r * 2.0 + 30.0
 }
 
 /// 3+2, 5-2 or 3*4 with real things to count.
@@ -726,6 +821,8 @@ pub struct Beat {
     pub joke: bool,
     /// Seconds to wait afterwards, so the viewer can think.
     pub pause: f32,
+    /// More is said about this straight away.
+    pub follows: bool,
 }
 
 struct Timed {
@@ -798,7 +895,9 @@ pub fn film(title: &str, note: &str, beats: Vec<Beat>, spans: &[(f32, f32)], sec
             h = l.len().min(3) as f32 * 48.0 + 14.0;
         }
         h += draw(&b.vis, LEFT, h, wide, &mut o) + 22.0;
-        if y + h > FLOOR && y > TOP {
+        // the words that go with a drawing stay on its board
+        let room = if b.vis.starts_with('•') { FLOOR + 6.0 } else { FLOOR - if b.follows { 130.0 } else { 0.0 } };
+        if y + h > room && y > TOP {
             let mut again = vec![];
             head(&mut again);
             pages.push(Page { from: s.0, ops: again.into_iter().map(|op| Timed { op, from: s.0 - 1.0, to: s.0 - 0.9 }).collect() });
@@ -1062,91 +1161,6 @@ fn scaled(o: &Op, k: f32, dx: f32, dy: f32) -> Op {
         Op::Spot { x, y, r, c } => Op::Spot { x: (x + dx) * k, y: (y + dy) * k, r: r * k, c: *c },
         Op::Bar { x, y, w, h, c } => Op::Bar { x: (x + dx) * k, y: (y + dy) * k, w: w * k, h: h * k, c: *c },
     }
-}
-
-/// Handwritten pages on lined paper, like a tidy friend's notebook.
-pub fn notes(title: &str, parts: &[(String, String, String)], remember: &str) -> Vec<Pixmap> {
-    const PW: f32 = 1080.0;
-    const PH: f32 = 1528.0;
-    const RULE: f32 = 54.0;
-    let sheet = |n: usize| {
-        let mut p = Pixmap::new(PW as u32, PH as u32).unwrap();
-        p.fill(rgb(0xfffdf5, 1.0));
-        let mut y = 150.0;
-        while y < PH - 40.0 {
-            p.fill_rect(Rect::from_xywh(0.0, y, PW, 2.0).unwrap(), &paint(0xbcd3ea, 0.75), Transform::identity(), None);
-            y += RULE;
-        }
-        p.fill_rect(Rect::from_xywh(96.0, 0.0, 3.0, PH).unwrap(), &paint(0xe79a94, 0.9), Transform::identity(), None);
-        for k in 0..3 {
-            let c = PathBuilder::from_circle(48.0, 200.0 + k as f32 * 560.0, 17.0).unwrap();
-            p.fill_path(&c, &paint(0xe4e2d8, 1.0), FillRule::Winding, Transform::identity(), None);
-        }
-        let _ = n;
-        p
-    };
-    let (x, w) = (126.0, PW - 126.0 - 50.0);
-    let mut out = vec![sheet(0)];
-    let mut fs = 96.0;
-    while width(title, fs) > w && fs > 48.0 {
-        fs -= 4.0;
-    }
-    let tw = width(title, fs).min(w);
-    for o in [Op::Text { s: title.into(), x, y: 116.0, size: fs, c: 0x1d3f8f }, line(&[(x, 134.0), (x + tw, 128.0)], RED, 6.0), line(&[(x + 10.0, 144.0), (x + tw - 30.0, 139.0)], RED, 4.0)] {
-        o.paint(out.last_mut().unwrap(), 1.0);
-    }
-    // text sits on the lines
-    let mut row = 2usize;
-    let last = ((PH - 40.0 - 150.0) / RULE) as usize;
-    let on = |r: usize| 150.0 + r as f32 * RULE - 9.0;
-    for (i, (head, text, vis)) in parts.iter().enumerate() {
-        let lines = wrap(text, 50.0, w);
-        let mut pic = vec![];
-        let ph = if vis.is_empty() { 0.0 } else { draw(vis, 0.0, 0.0, w * 0.92, &mut pic) };
-        let pic_rows = (ph / RULE).ceil() as usize;
-        let need = 1 + lines.len() + pic_rows;
-        if row + need > last && row > 2 {
-            out.push(sheet(out.len()));
-            row = 0;
-        }
-        let p = out.last_mut().unwrap();
-        let h = format!("{}. {head}", i + 1);
-        Op::Bar { x: x - 6.0, y: on(row) - 40.0, w: width(&h, 60.0) + 16.0, h: 46.0, c: TINTS[i % TINTS.len()] }.paint(p, 1.0);
-        Op::Text { s: h, x, y: on(row), size: 60.0, c: 0x1d3f8f }.paint(p, 1.0);
-        row += 1;
-        for l in lines {
-            if row > last {
-                out.push(sheet(out.len()));
-                row = 0;
-            }
-            Op::Text { s: l, x, y: on(row), size: 50.0, c: 0x26324a }.paint(out.last_mut().unwrap(), 1.0);
-            row += 1;
-        }
-        if !pic.is_empty() {
-            let top = on(row) - 40.0;
-            for mut o in pic {
-                o.shift(x + w * 0.04, top);
-                o.paint(out.last_mut().unwrap(), 1.0);
-            }
-            row += pic_rows;
-        }
-        row += 1;
-    }
-    if !remember.is_empty() {
-        let l = wrap(remember, 54.0, w - 70.0);
-        if row + l.len() + 2 > last {
-            out.push(sheet(out.len()));
-            row = 1;
-        }
-        let p = out.last_mut().unwrap();
-        let (a, b) = (on(row) - 52.0, on(row + l.len()) + 26.0);
-        Op::Line { pts: wobble(&[(x, a), (x + w - 10.0, a - 4.0), (x + w - 6.0, b), (x + 4.0, b + 4.0), (x, a)], 2.0, 8), c: RED, w: 5.0, fill: Some((0xffe9a8, 0.8)) }.paint(p, 1.0);
-        Op::Text { s: "Remember!".into(), x: x + 24.0, y: on(row), size: 58.0, c: RED }.paint(p, 1.0);
-        for (j, t) in l.iter().enumerate() {
-            Op::Text { s: t.clone(), x: x + 24.0, y: on(row + 1 + j), size: 54.0, c: 0x26324a }.paint(p, 1.0);
-        }
-    }
-    out
 }
 
 /// Loudness for the mouth, 50 values a second, 0 to 1.

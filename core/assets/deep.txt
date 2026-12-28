@@ -1,0 +1,633 @@
+# Photosynthesis
+- Patta = solar panel | Socho patta ek chhota solar panel hai. Chlorophyll laal aur neeli light le leta hai, aur green light wapas bhej deta hai. Isiliye patte humein green dikhte hain.
+- Stomata = chhote chhed | Patte ke neeche bahut chhote chhed hote hain, unhe stomata kehte hain. Carbon dioxide yahin se andar aati hai. Aur paani roots se upar aata hai, jaise straw se juice.
+- Sugar = khana + energy | Plant is sugar ko energy ke liye use karta hai. Jo bach jaati hai use starch banakar rakh leta hai. Jo aaloo aap khate ho, woh plant ka bachaya hua khana hai!
+- Oxygen paani se aati hai | Yaad rakho, yeh oxygen paani ke tootne se aati hai, carbon dioxide se nahi. Exam mein log yahin galti karte hain.
+x Balanced equation likho | Exam mein balanced equation zaroor likho, aur saath mein sunlight aur chlorophyll bhi. Inke bina marks kat jaate hain.
+# Cells
+- Ek cell se poora body | Bacteria sirf ek cell ka hota hai, aur aap crores cells ke. Par dono mein kaam wahi hai: khana lena, energy banana, aur badhna.
+- DNA = recipe book | DNA ko recipe book samjho. Nucleus us book ko sambhal kar rakhta hai aur cell ko batata hai ki kaunsa protein kab banana hai.
+- Khana + oxygen → energy | Glucose aur oxygen milkar yahan energy dete hain, jise ATP kehte hain. Isiliye daudne wali muscles mein mitochondria bahut zyada hote hain.
+- Cell wall → plant khada rahta hai | Plant ke paas bones nahi hoti. Uski strong cell wall hi use khada rakhti hai. Aur jab vacuole mein paani kam ho jaata hai, tab plant murjha jaata hai.
+x Diagram mein label likho | Exam mein plant cell aur animal cell ka difference poocha jaata hai. Saaf diagram banao aur har part ka naam likho.
+# Digestion
+- Laar mein enzyme hota hai | Ek roti ka tukda der tak chabao, woh meetha lagne lagega. Kyunki laar ka enzyme starch ko sugar mein tod raha hai. Ghar par try karo!
+- Mucus stomach ko bachata hai | Yeh acid itna tez hai ki germs bhi mar jaate hain. Phir stomach khud kyun nahi jalta? Kyunki andar mucus ki ek layer use bachati hai.
+- Villi = zyada jagah | Small intestine lagbhag chhe metre lambi hoti hai. Villi ki wajah se andar ki jagah bahut badh jaati hai, isliye khana poora absorb ho paata hai.
+- Fibre = pet khush | Jo khana hum pacha nahi paate, jaise fibre, woh yahan se aage badhta hai. Phal aur sabzi mein fibre hota hai, isliye pet saaf rehta hai.
+x Order yaad rakho | Exam mein order poocha jaata hai: mouth, food pipe, stomach, small intestine, large intestine. Liver aur pancreas ka kaam bhi likhna.
+# Heart and blood
+- Right → lungs, left → body | Heart ke chaar kamre hote hain. Upar wale atria blood lete hain, neeche wale ventricles use bahar bhejte hain. Left side zyada strong hai, kyunki use poore body tak push karna hai.
+- Valve = one way gate | Veins mein valves hote hain, jaise one way gate. Woh blood ko wapas neeche girne nahi dete. Capillaries itni patli hain ki cells ek line mein chalte hain.
+- Haemoglobin = laal rang | Red cells mein haemoglobin hota hai, jisme iron hota hai. Wahi oxygen ko pakadta hai aur blood ko laal rang deta hai. Isiliye palak aur chana khana achha hai.
+x Artery = away | Exam trick: A for artery, A for away. Bas pulmonary artery alag hai, usme oxygen kam hoti hai.
+# Breathing
+- Diaphragm neeche → hawa andar | Ek haath pet par rakho aur lambi saans lo. Pet bahar aaya na? Diaphragm neeche gaya, jagah badhi, aur hawa khud andar aa gayi.
+- Alveoli = chhoti thaili | In thailiyon ko alveoli kehte hain. Inki deewar bahut patli hoti hai, isliye gas aaram se paar ho jaati hai. Smoking inhi ko kharab karti hai.
+- Glucose + O₂ → CO₂ + H₂O + energy | Jab aap daudte ho toh cells ko zyada energy chahiye. Isliye saans bhi tez ho jaati hai aur dil bhi tez dhadakta hai.
+x Breathing ≠ respiration | Exam mein dhyan do: breathing matlab hawa andar bahar karna, aur respiration matlab cell mein energy banana. Dono alag hain.
+# Evolution
+- Bachhe thode alag hote hain | Aap apne bhai ya behen jaise ho, par bilkul same nahi. Yahi chhote difference evolution ka pehla step hain.
+- Natural selection | Socho, green grass mein ek green keeda aur ek laal keeda hai. Bird ko laal wala jaldi dikhta hai. Toh green wala bachta hai, aur uske bachhe bhi green hote hain.
+- Giraffe ki lambi gardan | Giraffe ne gardan kheench kar lambi nahi ki. Jinki gardan pehle se lambi thi, unhe upar ke patte mile, isliye wahi zyada bache.
+x Animal khud nahi badalta | Exam mein yeh mat likhna ki animal ne khud ko badal liya. Sahi baat: jo fit the, woh bache aur unke zyada bachhe hue.
+# DNA and genes
+- A–T aur C–G ki jodi | Is seedhi ki steps chaar letters se banti hain: A, T, C aur G. A hamesha T ke saath, aur C hamesha G ke saath. Bas yahi chaar letters poori recipe likhte hain.
+- Ek gene, ek kaam | Jaise ek recipe book mein alag alag dish hoti hain, waise hi alag genes alag kaam karte hain. Koi aankhon ka rang batata hai, koi blood group.
+- 23 + 23 = 46 | Isiliye aapki naak mummy jaisi aur baal papa jaise ho sakte hain. Har bachhe ko alag mix milta hai, isliye bhai behen bhi alag dikhte hain.
+- Dono copy chahiye | Maan lo bada T lambe plant ka gene hai aur chhota t chhote plant ka. T aur t saath hon, toh plant lamba hi hoga. Chhota tabhi hoga jab dono chhote t hon.
+x Punnett square banao | Exam mein cross ka sawaal aaye toh Punnett square banao. Tt aur Tt ka result hota hai teen lambe aur ek chhota.
+# Food chains
+- Plants = producer | Agar sab plants khatam ho jaayein, toh hiran bhookha rahega, phir sher bhi. Isliye plants poori food chain ki neev hain.
+- Khane wala = consumer | Jo plants aur meat dono khata hai use omnivore kehte hain, jaise hum aur crow. Kai food chains judkar food web banati hain.
+- 10% rule | Maan lo grass mein hazaar units energy hai. Tiddi ko sau mili, mendak ko das, aur saanp ko sirf ek! Baaki energy heat ban kar chali gayi.
+- Decomposer = safai team | Socho agar yeh na hote, toh sukhe patte aur mare hue animals ka dher lag jaata. Yeh unhe tod kar mitti ko taakat dete hain.
+x Arrow ki direction | Exam mein arrow khane se khane wale ki taraf banao: grass, phir hiran, phir sher. Arrow batata hai energy kahan ja rahi hai.
+# Germs and immunity
+- Bacteria zinda, virus aadha | Sab bacteria bure nahi hote. Doodh se dahi bacteria hi banate hain! Par virus ko badhne ke liye hamesha kisi ka cell chahiye.
+- Antibody = taala, germ = chaabi | Har antibody ek khaas germ ke liye hoti hai, jaise ek taala ek hi chaabi se khulta hai. Bukhaar bhi body ka tareeka hai, germs ko garmi se harane ka.
+- Memory cells yaad rakhte hain | Kuch white cells germ ko saalon tak yaad rakhte hain. Asli germ aaye toh body turant ladti hai. Isi wajah se polio India se khatam hua.
+- Antibiotic → sirf bacteria | Sardi zukaam virus se hota hai, isliye usme antibiotic kaam nahi aati. Aur doctor ki di hui antibiotic beech mein mat chhodo, warna bacteria strong ho jaate hain.
+x Virus par antibiotic nahi | Exam mein aksar poocha jaata hai: antibiotic virus par kaam kyun nahi karti? Kyunki virus ka apna cell hi nahi hota.
+# The skeleton
+- Bachhe: 300, bade: 206 | Aap jab paida hue the tab lagbhag teen sau bones thi. Bade hote hote kuch jud jaati hain, aur bachti hain do sau chhe. Sabse lambi bone jaangh mein hai.
+- Hinge aur ball and socket | Ghutna darwaze jaisa hai, sirf aage peeche hota hai. Kandha ball jaisa hai, isliye haath gol ghoom jaata hai. Beech mein cartilage hota hai, taaki bones ghise nahi.
+- Biceps khinche, triceps dheela | Haath mod kar dekho. Biceps chhota hokar bone ko kheenchta hai, aur peeche wala triceps dheela ho jaata hai. Haath seedha karo toh ulta hota hai.
+x Tendon aur ligament | Exam mein yaad rakho: tendon muscle ko bone se jodta hai, aur ligament bone ko bone se.
+# The brain
+- Cerebrum, cerebellum, brain stem | Cycle chalate waqt balance cerebellum rakhta hai. Raasta cerebrum sochta hai. Aur saans aap sote waqt bhi lete ho, woh brain stem ka kaam hai.
+- Neuron = taar | Neuron ek taar jaisa hota hai. Do neurons ke beech chhota gap hota hai, jise synapse kehte hain. Wahan message chemical bankar paar jaata hai.
+- Reflex → spinal cord | Agar har baar brain se poochna pade toh haath jal jaaye! Isliye spinal cord khud order de deta hai. Dard aapko uske baad mehsoos hota hai.
+x Reflex arc ka order | Exam mein order likho: receptor, sensory neuron, spinal cord, motor neuron, muscle.
+# Classification of living things
+- Fish, amphibian, reptile, bird, mammal | Mendak amphibian hai, paani aur land dono par rehta hai. Saanp reptile hai, sukhi scales wala. Bird ke pankh hote hain.
+- Insect = 6 pair, makdi = 8 | Trick yaad rakho: insect ke chhe pair hote hain aur spider ke aath. Isliye makdi insect nahi hai!
+- Whale aur bat bhi mammal | Whale paani mein rehti hai par mammal hai, kyunki woh bachhe ko doodh pilati hai. Bat udta hai par woh bhi mammal hai.
+x Whale fish nahi hai | Exam ka favourite sawaal: whale fish kyun nahi hai? Kyunki woh lungs se saans leti hai aur bachhon ko doodh pilati hai.
+# Atoms
+- Atom zyadatar khaali hai | Agar atom ek cricket stadium jitna bada ho, toh nucleus beech mein rakhe matar ke daane jitna hoga. Baaki sab lagbhag khaali jagah!
+- 2, 8, 8 | Sodium ke gyarah electrons hain: pehle do, phir aath, phir ek. Woh akela electron hi sodium ko itna reactive banata hai.
+- Atomic number = protons | Protons plus neutrons ko mass number kehte hain. Carbon mein chhe proton aur chhe neutron hain, toh mass number baarah hua.
+x Neutron = mass − atomic number | Exam mein neutrons nikalne ho toh mass number mein se atomic number ghatao. Sodium: 23 minus 11, yaani 12.
+# The periodic table
+- Period → left se right | Left se right jaao toh har baar ek proton badhta hai. Upar se neeche jaao toh ek nayi shell badhti hai, isliye atom bada hota jaata hai.
+- Metal bijli chalaata hai | Ghar ki taar copper ki hoti hai, kyunki copper bijli ko achhe se jaane deta hai. Non-metals zyadatar right side mein hote hain.
+- Na + Cl → NaCl | Sodium ka ek electron zyada hai aur chlorine ka ek kam. Toh sodium de deta hai, chlorine le leta hai, aur dono khush!
+- Full shell = koi reaction nahi | Balloon mein helium bharte hain, hydrogen nahi, kyunki helium jalta nahi. Neon bhi noble gas hai, dukaan ke chamakte signs mein.
+x Group = outer electrons | Exam trick: main groups mein group number se pata chalta hai ki bahar wali shell mein kitne electrons hain.
+# Chemical bonds
+- Diya + liya = ionic | Sodium electron deta hai toh plus ban jaata hai. Chlorine leta hai toh minus ban jaata hai. Aur plus aur minus ek doosre ko kheenchte hain. Bas, yahi ionic bond hai.
+- Share kiya = covalent | Paani mein oxygen do hydrogen ke saath electrons share karta hai. Isliye formula H₂O hai. Hawa ki oxygen bhi do atoms ka share hai.
+- Electron ka pool | Yeh electrons azaad ghumte hain. Isiliye metal bijli chalaata hai, garmi jaldi pahunchata hai, aur hathode se maaro toh tootta nahi, phailta hai.
+x Kaunsa bond? | Exam trick: metal aur non-metal mile toh ionic. Do non-metal mile toh covalent.
+# Acids and bases
+- Nimbu, sirka, dahi | Lab ke acid jaise sulphuric acid bahut tez hote hain. Yaad rakho: hamesha acid ko paani mein daalo, paani ko acid mein kabhi nahi, warna uchhal sakta hai.
+- Sabun, baking soda | Jo base paani mein ghul jaaye use alkali kehte hain. Base laal litmus ko neela kar deta hai, aur acid neele litmus ko laal.
+- 0 acid ← 7 → 14 base | Har step das guna hota hai! pH 3 wala nimbu, pH 4 wale tamatar se das guna zyada acidic hai. Stomach ka acid lagbhag 2 hota hai.
+- Acid + base → salt + water | Pet mein acidity ho toh antacid khate hain. Woh ek halka base hai, jo zyada acid ko shaant kar deta hai. Yahi neutralisation hai, aapke pet ke andar!
+x Blue → red = acid | Exam trick: acid neele litmus ko laal karta hai. Base laal ko neela karta hai. B for base, B for blue.
+# States of matter
+- Shape fix, volume fix | Solid ko kisi bhi dabbe mein rakho, uska shape nahi badalta. Kyunki particles apni jagah par bandhe hue hain.
+- Shape badalta, volume fix | Ek glass paani ko bowl mein daalo, shape badal gaya, par paani utna hi raha. Yahi liquid ki pehchaan hai.
+- Gas dab jaati hai | Cycle ke pump ko daba kar dekho, hawa dab jaati hai. Kyunki gas ke particles ke beech bahut khaali jagah hoti hai. Solid ko aise nahi daba sakte.
+- Ice 0 °C, steam 100 °C | Jab ice pighal rahi hoti hai tab garmi dene par bhi temperature zero hi rehta hai. Woh garmi particles ko alag karne mein lagti hai. Ise latent heat kehte hain.
+x Naam yaad rakho | Exam mein: solid se liquid melting, liquid se gas evaporation, gas se liquid condensation, aur solid se seedha gas sublimation.
+# Chemical reactions
+- Atoms wahi, jodi nayi | Reaction mein atoms khatam nahi hote, bas apni jodi badal lete hain. Isliye equation ke dono taraf atoms barabar hone chahiye.
+- Ek hatao → aag bujhi | Aag bujhani ho toh teen mein se ek hata do. Paani garmi hatata hai, aur kambal oxygen rok deta hai. Par tel ki aag par paani kabhi mat daalna!
+- Fe + O₂ + H₂O → rust | Rust se bachne ke liye paint karte hain, tel lagate hain, ya zinc ki layer chadhate hain. Teeno ka kaam ek hi hai: hawa aur paani ko door rakhna.
+- Catalyst khud khatam nahi hota | Powder jaldi react karta hai kyunki uska surface zyada hota hai. Aapke body ke enzymes bhi catalyst hain, isliye khana kuch ghanton mein pach jaata hai.
+x Pehle balance karo | Exam mein har equation balance karo. Sirf aage ke number badlo, formula ke andar ke chhote number kabhi nahi.
+# Forces
+- Inertia | Bus achanak ruke toh aap aage jhukte ho. Bus ruk gayi, par aapka body chalta rehna chahta hai. Ise inertia kehte hain. Isiliye seat belt zaroori hai.
+- F = m × a | Khaali trolley ko push karna aasaan hai, bhari hui ko mushkil. Jaise 2 kilogram ki cheez ko 3 ka acceleration dena ho, toh 2 guna 3, yaani 6 newton force chahiye.
+- Action = −Reaction | Tairte waqt aap paani ko peeche push karte ho, paani aapko aage push karta hai. Dhyan do: dono force alag alag cheezon par lagte hain.
+- Friction dushman bhi, dost bhi | Geele floor par fislan hoti hai kyunki friction kam ho jaata hai. Machine mein tel daalte hain taaki friction kam ho, aur tyre par lines banate hain taaki zyada ho.
+x Unit likhna mat bhoolo | Exam mein force ka unit newton likho, mass kilogram mein, aur acceleration metre per second square mein. Unit ke bina marks kat jaate hain.
+# Gravity
+- g ≈ 9.8 m/s² | Upar phenki hui ball neeche isliye aati hai kyunki Earth use kheench rahi hai. Har second uski speed lagbhag 9.8 metre per second badhti hai.
+- Hawa hi difference banati hai | Moon par ek astronaut ne sach mein hathoda aur pankh ek saath giraye, aur dono ek saath gire! Wahan hawa nahi hai jo pankh ko roke.
+- W = m × g | Aapka mass 40 kilogram hai, toh Earth par weight lagbhag 40 guna 9.8, yaani 392 newton. Moon par mass wahi 40, par weight sirf lagbhag 65 newton.
+- Girna + aage badhna = orbit | Rassi se bandhi ball ko ghumao. Rassi chhodi toh ball seedhi udh jaati hai. Moon ke liye woh rassi gravity hai. Satellite bhi aise hi ghumte hain.
+x Mass kg, weight newton | Exam mein sabse common galti: weight ko kilogram mein likhna. Mass kilogram mein hota hai, weight newton mein.
+# Energy
+- KE = ½mv², PE = mgh | Speed double karo toh kinetic energy chaar guna ho jaati hai! Isiliye tez gaadi ko rokne mein bahut zyada doori lagti hai.
+- Ek form → doosri form | Jhoole ko dekho. Upar potential energy sabse zyada, neeche kinetic energy sabse zyada. Bas dono badalti rehti hain, baar baar.
+- Conservation of energy | Mobile garam kyun hota hai? Battery ki kuch energy heat ban jaati hai. Khatam nahi hui, bas aise form mein gayi jo humare kaam ki nahi.
+x Joule mein answer | Exam mein energy ka unit joule hai, aur power ka watt. Power matlab ek second mein kitni energy.
+# Electricity
+- Current = paani ka flow | Socho pipe mein paani beh raha hai. Taar mein current bhi waise hi behta hai. Tap band karo toh paani ruk jaata hai, switch band karo toh current ruk jaata hai.
+- Voltage = push | Paani ki tanki jitni unchi, paani utna tez aata hai. Voltage bhi waisa hi push hai. Pencil cell 1.5 volt ka hota hai, aur ghar ki bijli 230 volt ki.
+- V = I × R | Ek example karte hain. Battery 12 volt ki hai aur resistance 4 ohm. Current matlab 12 divide 4, yaani 3 ampere. Dekha, kitna aasaan!
+- Ghar = parallel | Purani Diwali lights series mein hoti thi: ek bulb kharab, poori ladi band. Ghar mein parallel hai, isliye pankha band karo toh light jalti rehti hai.
+- Fuse aur earthing | Current zyada ho jaaye toh fuse pighal kar circuit tod deta hai. Aur kisi ko current lage toh pehle switch band karo, use haath se mat chhuo.
+x Series jodo, parallel ulta jodo | Exam trick: series mein resistance seedha jodo. Parallel mein one by R jodo, phir ulta karo. Parallel ka answer hamesha sabse chhote se bhi chhota aata hai.
+# Magnets
+- Todo toh bhi do poles | Magnet ko beech se tod do, toh kya north alag mil jaayega? Nahi! Har tukde mein phir se north aur south ban jaate hain.
+- N–S kheenchte, N–N dhakelte | Do magnets ke same poles paas laao, haath mein push mehsoos hoga. Maglev train isi push se track ke upar hawa mein chalti hai!
+- Compass = chhota magnet | Compass ki sui ek chhota sa magnet hai jo aaram se ghoom sakta hai. Purane samay mein nao wale isi se raasta dhoondhte the.
+- Coil + current = magnet | Zyada coil ya zyada current, toh magnet aur strong. Darwaze ki ghanti, speaker aur kabaad uthane wali crane, sab mein electromagnet hota hai.
+x Field lines N → S | Exam mein field lines magnet ke bahar north se south ki taraf banao. Aur dhyan rakho, lines kabhi ek doosre ko kaatti nahi.
+# Light
+- Angle andar = angle bahar | Carrom ki goti deewar se takra kar jaise laut aati hai, light bhi waise hi laut aati hai. Aur mirror mein left right ulta dikhta hai, isliye ambulance ulta likha hota hai.
+- Speed badli → light mudi | Paani mein light ki speed kam ho jaati hai, isliye woh mud jaati hai. Isi wajah se swimming pool jitna gehra hai usse kam gehra dikhta hai. Dhyan se koodna!
+- VIBGYOR | Saat rang yaad rakhne ka tareeka: VIBGYOR. Violet, indigo, blue, green, yellow, orange, red. Red sabse kam mudta hai aur violet sabse zyada.
+- Shaam = laal sky | Shaam ko light ko hawa mein lamba raasta tay karna padta hai. Blue raaste mein hi bikhar jaati hai, aur bachti hai laal aur orange light. Isliye sunset laal hota hai.
+x Normal se angle naapo | Exam mein angle hamesha normal se naapo, mirror se nahi. Normal matlab surface par 90 degree ki line.
+# Sound
+- Gale par haath rakho | Gale par haath rakhkar bolo. Hil raha hai na? Wahi vibration hawa mein wave banati hai, aur aapke kaan ka parda bhi waise hi hilne lagta hai.
+- Pehle chamak, phir awaaz | Bijli pehle dikhti hai aur awaaz baad mein aati hai, kyunki light bahut tez hai. Teen second ka gap matlab bijli lagbhag ek kilometre door giri.
+- Pitch = frequency | Machhar ki awaaz patli hoti hai kyunki uske pankh ek second mein saikdon baar hilte hain. Hum 20 se 20,000 hertz tak sun sakte hain. Dog isse bhi zyada!
+x v = f × λ | Exam ka formula: speed barabar frequency guna wavelength. Echo ke sawaal mein doori ko do se divide karna, kyunki awaaz jaati bhi hai aur aati bhi hai.
+# The solar system
+- Sun ek star hai | Sun itna bada hai ki usme lagbhag 13 lakh Earth aa jaayein. Uski light ko hum tak aane mein aath minute lagte hain.
+- Venus sabse garam | Sabse garam planet Mercury nahi, Venus hai! Uske paas carbon dioxide ki moti chaadar hai jo garmi ko bahar nahi jaane deti.
+- Jupiter sabse bada | Jupiter par ek laal daag dikhta hai. Woh asal mein ek toofan hai, aur Earth se bhi bada hai. Yeh sau saal se bhi zyada samay se chal raha hai.
+- Planet ke teen rules | Planet woh hai jo Sun ka chakkar lagaye, gol ho, aur apne raaste ko saaf kar chuka ho. Pluto teesra rule poora nahi karta.
+x Order ka trick | Order yaad karo: My Very Educated Mother Just Served Us Noodles. Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.
+# Day, night and seasons
+- Rotation = din aur raat | Ek ball ko torch ke saamne ghumao. Aadha hissa chamakta hai, aadha andhera. Ghumate raho toh din raat bante rehte hain. Sun nahi chalta, hum ghumte hain!
+- Revolution = ek saal | Asal mein 365 din aur lagbhag chhe ghante lagte hain. Chaar saal mein yeh ek poora din ban jaata hai. Isliye har chaar saal mein 29 February aati hai.
+- Jhukav → season | Garmi isliye nahi hoti ki hum Sun ke paas hote hain. January mein Earth Sun ke sabse paas hoti hai, phir bhi India mein thand hoti hai! Reason hai jhukav.
+x Doori nahi, jhukav | Exam mein seasons ka reason likho: Earth ka jhuka hua axis aur Sun ke chaaron taraf uska chakkar. Doori likhoge toh galat.
+# Stars and black holes
+- Nebula → star | Gas aur dhool ke is baadal ko nebula kehte hain. Andar temperature crore degree se upar pahunchta hai, tab fusion shuru hota hai.
+- Laal thanda, neela garam | Stars ke rang se unka temperature pata chalta hai. Neela star sabse garam hota hai aur laal sabse thanda. Tap ke rang se bilkul ulta!
+- Hum star ki dhool hain | Aapke blood ka iron aur bones ka calcium kisi purane star ke andar bana tha. Toh sach mein, aap star ki dhool se bane ho!
+- Gravity ka king | Black hole vacuum cleaner nahi hai jo sab kuch kheench le. Bas uske bahut paas mat jaao. Us line ke andar gaye toh wapas aana namumkin.
+- Universe phail raha hai | Balloon par dots banao aur phulao. Har dot doosre se door jaata hai. Galaxies bhi aise hi ek doosre se door ja rahi hain.
+x Light year = doori | Exam mein dhyan do: light year samay nahi, doori hai. Light ek saal mein jitni door jaati hai.
+# Volcanoes and earthquakes
+- Plates saal mein kuch cm | Plates utni hi dheere chalti hain jitne dheere aapke nakhoon badhte hain. India ki plate aaj bhi Asia ko dhakka de rahi hai, isliye Himalaya thoda thoda badh raha hai.
+- Drop, cover, hold on | Earthquake aaye toh table ke neeche jhuko, sir ko bachao aur table ko pakad kar raho. Lift bilkul use mat karna.
+- Magma andar, lava bahar | Volcano ki raakh baad mein mitti ko bahut achha bana deti hai. Isiliye log volcano ke paas bhi kheti karte hain.
+- Paani peeche gaya? Bhaago! | Agar ocean ka paani achanak bahut peeche chala jaaye, toh samajh jaao ki badi wave aane wali hai. Photo mat lo, unchi jagah par jaao.
+x Focus aur epicentre | Exam mein: focus zameen ke andar woh jagah hai jahan earthquake shuru hua. Epicentre uske theek upar, surface par hota hai.
+# The water cycle
+- Evaporation | Geele kapde dhoop mein kaise sukhte hain? Paani steam bankar udh jaata hai. Ped bhi patton se paani chhodte hain, use transpiration kehte hain.
+- Condensation | Thande paani ke glass ke bahar boondein aa jaati hain. Woh glass se nahi nikli, hawa ki steam thandi hokar paani bani. Baadal bhi aise hi bante hain.
+- Precipitation | Baarish, snow aur ole, teeno ko precipitation kehte hain. Upar bahut thand ho toh boond jam jaati hai aur ola ban jaati hai.
+- Kuch paani zameen ke andar | Kuch paani mitti ke andar chala jaata hai, ise groundwater kehte hain. Kuen aur handpump ka paani wahi hai. Isliye baarish ka paani bachana zaroori hai.
+x Chaar words yaad rakho | Exam mein diagram banao aur chaar words likho: evaporation, condensation, precipitation, collection.
+# Climate change
+- Greenhouse effect | Dhoop mein khadi band gaadi andar se kitni garam ho jaati hai! Dhoop andar aati hai par garmi bahar nahi ja paati. Earth ke saath bhi yahi hota hai.
+- CO₂ badh rahi hai | Ped carbon dioxide ko pakad kar rakhte hain. Ped kaato toh woh gas hawa mein aa jaati hai, aur use rokne wala bhi kam ho jaata hai. Double nuksaan!
+- 1–2 degree bhi bahut hai | Aap sochoge ek do degree se kya hoga? Aapke body ka temperature do degree badh jaaye toh tez bukhaar hota hai. Earth ko bhi waise hi bukhaar hai.
+- Chhota kadam, bada asar | Light band karo jab kamre mein koi na ho. Paas jaana ho toh cycle se jaao. Khana barbaad mat karo. Crores log karein toh bahut bada farak padta hai.
+x Cause, effect, solution | Exam mein answer teen hisson mein likho: reason kya hai, asar kya hai, aur hum kya kar sakte hain.
+# Continents and oceans
+- 7 continents | Asia mein duniya ke aadhe se zyada log rehte hain. Aur Antarctica mein koi country nahi hai, wahan sirf scientists aur penguins rehte hain!
+- 5 oceans, Pacific sabse bada | Pacific akela itna bada hai ki saare continents usme sama jaayein. Aur Indian Ocean ka naam hamare India par hai!
+- Pangaea = puzzle | Map mein South America aur Africa ko dekho. Dono puzzle ke tukdon ki tarah fit ho jaate hain. Yahi dekhkar scientists ko idea aaya tha.
+x Bada se chhota | Exam ke liye order: Asia, Africa, North America, South America, Antarctica, Europe, Australia.
+# Maps and directions
+- Subah Sun = East | Subah Sun ki taraf muh karke khade ho jaao. Saamne east, peeche west, left mein north aur right mein south. Bina compass ke direction mil gayi!
+- Equator 0°, Prime Meridian 0° | Equator Earth ko upar aur neeche do hisson mein baantta hai. Prime Meridian London ke paas Greenwich se jaati hai. Dono milkar kisi bhi jagah ka address bata dete hain.
+- 1 : 50,000 | Map par do jagah 4 centimetre door hain, toh asli mein 4 guna 500, yaani 2,000 metre. Matlab do kilometre.
+- India = GMT + 5:30 | Jab London mein dopahar ke 12 bajte hain, tab India mein shaam ke 5:30 bajte hain. India ka time Mirzapur ke paas se jaane wali line se tay hota hai.
+x Latitude aadi, longitude khadi | Exam trick: latitude ko ladder ki steps samjho, woh aadi hoti hain. Longitude upar se neeche lambi hoti hain.
+# Rocks and soil
+- Granite, basalt | Zameen ke andar dheere thanda ho toh bade crystals wala granite banta hai. Bahar jaldi thanda ho toh chikna basalt. Deccan ka pathaar basalt ka hai.
+- Fossil sirf yahan | Marne ke baad animal mitti ki layers mein dab jaata hai. Lakhon saal baad uski hadiyan pathar ban jaati hain. Sandstone, jisse Red Fort bana, isi type ka hai.
+- Purana rock, naya roop | Jaise kachchi mitti ki eent bhatti mein jaakar badal jaati hai, waise hi garmi aur pressure se rock badal jaata hai. Shale se slate banti hai.
+- Core = Sun jitna garam | Abhi tak insaan crust ke paar nahi ja paya. Earth agar seb ho, toh crust uske chhilke jitna patla hai! Yeh sab humein earthquake waves se pata chala.
+x Rock cycle | Exam mein rock cycle ka diagram banao. Har rock doosre type mein badal sakta hai.
+# Weather
+- Weather = mood, climate = nature | Weather mood jaisa hai, roz badalta hai. Climate nature jaisa hai, saalon mein pata chalta hai. Aaj Delhi mein baarish weather hai, Rajasthan sukha hai yeh climate.
+- High → low pressure | Balloon chhodo toh hawa tezi se bahar aati hai, kyunki andar pressure zyada hai. Hawa bhi aise hi chalti hai. Din mein sea se land ki taraf thandi hawa aati hai.
+- Static charge | Sir par plastic ki comb ragdo, phir kaagaz ke tukde uthao. Wahi static charge hai. Baadal mein yahi bahut bade level par hota hai.
+- 30 second rule | Bijli dikhe aur 30 second ke andar awaaz aaye, toh khatra paas hai, turant andar jaao. Aakhri awaaz ke 30 minute baad hi bahar niklo.
+x Instruments yaad rakho | Exam mein: thermometer temperature, barometer pressure, anemometer hawa ki speed, aur rain gauge baarish naapta hai.
+# Fractions
+- 3/4 = 4 mein se 3 | Pizza ke chaar tukde kiye aur teen kha gaye, toh aapne 3 by 4 pizza khaya. Neeche ka number jitna bada, tukda utna chhota!
+- 1/2 = 2/4 = 4/8 | Aadhi roti ya do chauthai roti, pet utna hi bharega. Chhota karna ho toh upar neeche ko same number se divide karo. 6 by 8 ban gaya 3 by 4.
+- 1/2 + 1/3 = 3/6 + 2/6 = 5/6 | 1 by 2 aur 1 by 3 jodna hai. Dono ke liye neeche 6 aa sakta hai. Toh 3 by 6 plus 2 by 6, answer 5 by 6. Neeche wale numbers ko kabhi mat jodna!
+- 2/3 ÷ 4/5 = 2/3 × 5/4 = 5/6 | Divide mein doosra fraction ulta karo. 2 by 3 guna 5 by 4, yaani 10 by 12. Chhota kiya toh 5 by 6. Ho gaya!
+x Answer chhota karo | Exam mein aakhri answer hamesha sabse chhote form mein likho. Warna aadha mark ja sakta hai.
+# Multiplication
+- 3 × 4 = 4 + 4 + 4 = 12 | Teen plate mein chaar chaar laddu. Kul baarah laddu. Multiplication bas jaldi se jodne ka tareeka hai.
+- 3 rows × 4 = 4 rows × 3 | Classroom mein teen lines mein chaar bachhe, ya chaar lines mein teen bachhe, kul baarah hi honge. Isliye 7 guna 8 yaad hai toh 8 guna 7 bhi yaad hai!
+- 14 × 5 = 14 × 10 ÷ 2 = 70 | 5 se multiply karna ho toh 10 se karo aur aadha kar do. 14 guna 10 hua 140, aadha 70. Dimaag mein hi ho gaya!
+x Todkar multiply karo | Exam mein bada number tod lo. 23 guna 4 matlab 20 guna 4 plus 3 guna 4, yaani 80 plus 12, 92.
+# Algebra
+- x + 3 = 10 | Maine ek number socha, usme 3 joda aur 10 aaya. Kaunsa number tha? 7! Dekha, aapne abhi algebra kar liya. x bas us number ka naam tha.
+- Dono taraf barabar | Taraazu ke ek taraf se ek kilo hataya toh doosri taraf se bhi hatana padega, warna woh jhuk jaayega. Equation bhi bilkul aise hi hai.
+- 2x + 5 = 17 → x = 6 | Example dekho. 2x plus 5 barabar 17. Pehle 5 hatao, toh 2x barabar 12. Phir 2 se divide karo, x barabar 6. Check karo: 2 guna 6 plus 5, 17. Sahi!
+x Answer wapas daalo | Exam mein answer ko equation mein wapas daalkar check karo. Dono side barabar aaye toh marks pakke.
+# Quadratic equations
+- Ball ka raasta | Ball ko upar phenko, uska raasta parabola banata hai. a plus ho toh U seedha khulta hai, a minus ho toh ulta ho jaata hai.
+- D = b² − 4ac | Is number ko discriminant kehte hain. D plus ho toh do answers, zero ho toh ek hi, aur minus ho toh koi real answer nahi.
+- x² − 5x + 6 = (x − 2)(x − 3) | Do number dhoondho jo multiply hokar 6 dein aur jodkar minus 5. Woh hain minus 2 aur minus 3. Toh x barabar 2 ya 3. Bas ho gaya!
+- Pehle a, b, c likho | Formula lagane se pehle a, b aur c alag likh lo, sign ke saath. Sabse zyada galti minus sign mein hoti hai.
+x D pehle nikalo | Exam mein nature of roots poocha jaaye toh sirf D nikalo. Poora solve karne ki zaroorat nahi, time bachega.
+# Pythagoras
+- 3, 4, 5 yaad rakho | Kaarigar deewar ka corner seedha hai ya nahi, aise hi check karte hain. Ek taraf 3 foot, doosri taraf 4 foot, aur beech mein theek 5 foot aana chahiye.
+- Hypotenuse = 90° ke saamne | Sabse lambi side hamesha 90 degree wale corner ke saamne hoti hai. Uska naam hypotenuse hai. Formula lagane se pehle use dhoondh lo.
+- c² − b² = a² | Ladder ka sawaal yahi hota hai. Ladder lambi side hai, isliye uske square mein se deewar ka square ghatao. Jodna galat hoga.
+x Triplets se time bachao | Exam trick: 3 4 5, 5 12 13, 8 15 17 yaad kar lo. Inke double bhi chalte hain, jaise 6 8 10.
+# Trigonometry
+- Angle badla → naam badle | Opposite aur adjacent angle par depend karte hain. Doosra angle lo toh dono naam badal jaate hain. Bas hypotenuse wahi rehta hai.
+- sin 30° = 1/2 | Angle same ho toh ratio bhi same rehta hai, triangle chhota ho ya bada. Isiliye sin 30 hamesha aadha hota hai. Yahi trigonometry ka jaadu hai.
+- Height bina chadhe naapo | Building ki unchai naapni ho toh chadhne ki zaroorat nahi. Doori naapo, angle dekho, aur tan laga do. Engineer roz yahi karte hain.
+x 0, 30, 45, 60, 90 ki table | Exam se pehle table yaad karo. Sin ke liye 0, 1, 2, 3, 4 likho, har ek ko 4 se divide karo aur square root lo. Cos ke liye ulta order.
+# Calculus
+- Slope = kitna tez badla | Delhi se Agra 200 kilometre, 4 ghante mein. Average speed 50. Par speedometer jo abhi dikhata hai, woh derivative hai.
+- x⁵ → 5x⁴ | Ek aur karte hain. x ki power 5. 5 aage aaya, power ban gayi 4. Toh answer 5 x ki power 4. Aur akele number ka derivative hamesha zero.
+- Bahut saari patli strips | Tedhe khet ka area kaise nikaloge? Use bahut patli strips mein kaato, har strip ka area nikalo aur jod do. Strips jitni patli, answer utna sahi.
+- ∫ 2x dx = x² + C | x square ka derivative 2x hai. Toh 2x ka integral x square hua. Plus C isliye, kyunki differentiate karte waqt akela number gayab ho gaya tha.
+x + C mat bhoolo | Exam mein indefinite integral ke end mein plus C zaroor likho. Yeh ek letter bhoolne par mark kat jaata hai.
+# Definite integrals
+- Area under y = x² | Pehle hamesha ek chhota sa graph banao. Isse pata chalta hai ki curve axis ke upar hai ya neeche. Neeche ho toh area minus mein aata hai.
+- Check: derivative lo | Sahi kiya ya nahi, aise dekho. x cube by 3 ka derivative lo, x square wapas aaya. Matlab integral sahi hai!
+- F(3) − F(0) | 3 ka cube 27, aur 27 divide 3 hua 9. Dhyan rakho, dono limits ek hi expression mein daalni hain.
+- Plus C yahan nahi | Definite integral mein plus C nahi likhte, kyunki upar minus neeche karte waqt C kat jaata hai. Answer ek pakka number hota hai.
+x Upar − neeche | Exam mein order mat badalna: upar wali limit minus neeche wali. Ulta kiya toh sign galat ho jaayega.
+# Matrices and determinants
+- Do sawaal, do equations | Do cheezein pata nahi hain, toh do equations chahiye. Unhe matrix mein likhne se kaam saaf aur jaldi hota hai. Is tareeke ka naam Cramer's rule hai.
+- ad − bc | Yaad rakhne ka tareeka: pehle diagonal ka guna, minus doosre diagonal ka guna. Agar determinant zero aaye, toh ek pakka answer nahi milta.
+- x ka column badlo | Trick simple hai. x nikalna hai toh x wala column hatao aur wahan right side ke answers rakh do. Phir purane determinant se divide karo.
+- Wapas check karo | x barabar 1 aur y barabar 2 ko dono equations mein daalo. Dono sahi aaye toh answer pakka.
+x Pehle D ≠ 0 likho | Exam mein pehle likho ki determinant zero nahi hai, isliye ek hi answer hai. Is line ka bhi mark hota hai.
+# Statistics and averages
+- (4 + 6 + 8) ÷ 3 = 6 | Teen dost, kisi ke paas 4 toffee, kisi ke paas 6, kisi ke paas 8. Sab milao toh 18. Barabar baanto toh har ek ko 6. Yahi mean hai.
+- Pehle order mein lagao | Agar ginti even ho toh beech mein do numbers aate hain. Un dono ka mean le lo. Order mein lagana bhoole toh answer galat!
+- 3, 5, 5, 9 → mode 5, range 6 | Joote ki dukaan wala mode dekhta hai: kaunsa size sabse zyada bikta hai. Mean size ka joota toh kisi ko fit nahi aayega!
+- Ek ameer, sab average ameer? | Paanch log das hazaar kamate hain aur ek crore. Average nikalo toh sab ameer lagenge. Isliye salary ke liye median behtar hai.
+x Sahi wala chuno | Exam mein extreme value ho toh median likho aur reason bhi do. Reason ka alag mark hota hai.
+# Probability
+- 0 ≤ P ≤ 1 | Agar aapka answer 1 se bada ya minus mein aaye, toh samajh jaao kahin galti hui hai. Probability hamesha 0 aur 1 ke beech hoti hai.
+- Chahiye ÷ total | Thaile mein 3 laal aur 5 neeli ball hain. Laal nikalne ka chance? Total 8, laal 3, toh 3 by 8. Neeli ka 5 by 8.
+- Dono = ×, koi ek = + | Do coin uchhalo. Dono mein head aane ka chance aadha guna aadha, yaani 1 by 4. Pichhli baar head aaya tha, isse agle toss par koi farak nahi padta.
+x 1 − P trick | Exam trick: "at least one" aaye toh ulta karo. 1 mein se "ek bhi nahi" wala chance ghata do.
+# Percentages
+- Percent = sau mein se | Test mein 50 mein se 40 aaye. Yani 40 by 50 guna 100, 80 percent. Matlab sau mein se 80.
+- 80 ka 15% = 8 + 4 = 12 | 15 percent chahiye? 10 percent 8 hua, 5 percent uska aadha yaani 4. Jodo, 12! Calculator ki zaroorat hi nahi.
+- 20% off ₹500 = ₹400 | 500 ki shirt par 20 percent off. 500 guna 0.8, yaani 400 rupaye. Dhyan do: 20 percent badhakar phir 20 percent ghatao, toh purana number wapas nahi aata!
+x Base hamesha purana | Exam mein profit ya loss percent cost price par nikalo, selling price par nahi. Yahi sabse common galti hai.
+# Shapes and angles
+- Ghadi mein angle dekho | 3 baje ghadi ki suiyan right angle banati hain. 1 baje acute. Aur 5 baje obtuse. Agli baar ghadi dekho toh angle batana!
+- 60 + 60 + 60 = 180 | Kaagaz ka triangle kaato, teeno corner faad kar saath rakho. Seedhi line ban jaayegi! Seedhi line matlab 180 degree.
+- Triangles mein kaato | Chaar sides wale shape ko ek line se kaato, do triangles ban gaye. Do guna 180, yaani 360. Formula yahin se aaya hai.
+- V = l × b × h | Dabbe mein kitna saaman aayega? Lambai guna chaudai guna unchai. Cone mein cylinder ka sirf ek tihai aata hai.
+x Area cm², volume cm³ | Exam mein unit dhyan se likho. Area mein square unit, aur volume mein cube unit.
+# Counting and numbers
+- 352 = 300 + 50 + 2 | Zero bhi kaam ka hai! 305 mein zero batata hai ki dahai ki jagah khaali hai. Zero hata do toh 35 ban jaayega, bahut bada farak!
+- 3 + 8 → 8 se shuru | 3 plus 8 karna ho toh 8 se shuru karo: 9, 10, 11. Teen hi kadam. 3 se shuru karte toh aath kadam chalne padte.
+- 12 − 5 = 7, check 7 + 5 = 12 | Ghatane ke baad ulta jodkar dekho. 7 plus 5 barabar 12 aaya, toh answer sahi hai.
+- 0 2 4 6 8 = even | Sirf aakhri number dekho. 0, 2, 4, 6, 8 par khatam ho toh even. 1, 3, 5, 7, 9 par khatam ho toh odd. Number kitna bhi bada ho!
+x Khada karke likho | Exam mein number ko sahi column ke neeche likho: ikai ke neeche ikai, dahai ke neeche dahai.
+# Ancient Egypt
+- Nile = Egypt ki jaan | Egypt ka zyadatar hissa desert hai. Nile ke kinare hi log rehte the, kheti karte the aur nao chalate the. Isliye Egypt ko Nile ka tohfa kehte hain.
+- 23 lakh patthar | Great Pyramid mein lagbhag 23 lakh patthar lage hain. Ise ghulamon ne nahi, balki paise lekar kaam karne wale kaarigaron ne banaya tha. Unki basti bhi mili hai.
+- 70 din ka kaam | Body ko namak mein sukhate the aur isme lagbhag sattar din lagte the. Billi ki bhi mummies mili hain, kyunki woh billi ko bahut maante the!
+- Rosetta Stone | Hazaaron saal tak koi yeh pictures nahi padh paya. Phir ek pathar mila jis par ek hi baat teen tarah se likhi thi. Usi se code khula.
+x River + civilisation | Exam mein likho ki purani civilisations river ke paas kyun bani: paani, achhi mitti, kheti aur safar.
+# Ancient Greece and Rome
+- Democracy = logon ka raaj | Democracy word Greek hai: demos matlab log, kratos matlab power. Yaani logon ki power. Aaj India duniya ki sabse badi democracy hai.
+- Socrates → Plato → Aristotle | Yaad rakho: Socrates Plato ke teacher the, Plato Aristotle ke, aur Aristotle ne Alexander ko padhaya.
+- Roads, aqueducts, law | Roman roads itni achhi thi ki kuch aaj bhi hain. Woh door se paani laane ke liye bade pul banate the. Aur hamare months ke naam, jaise July, Julius Caesar se aaye.
+- 476 CE | Empire bahut bada ho gaya tha, sambhalna mushkil tha. Bahar se attack hue aur andar jhagde. Bada hona hamesha strong hona nahi hota!
+x BCE ulta chalta hai | Exam mein dhyan do: 500 BCE, 300 BCE se purana hai. BCE mein bada number matlab zyada purana.
+# Ancient civilisations
+- Do rivers ke beech | Mesopotamia matlab do rivers ke beech ki land: Tigris aur Euphrates. Hammurabi ne yahan duniya ke sabse purane laws mein se ek likhwaya.
+- Naaliyan har ghar mein | Mohenjo-daro mein Great Bath tha, aur ghar pakki eent ke the. Unki likhai aaj tak koi nahi padh paya. Shayad ek din aap padh lo!
+- Kaagaz, compass, barood | Socho, kaagaz na hota toh aapki copy bhi na hoti, aur homework bhi nahi! China ne deewar bhi banayi, hazaaron kilometre lambi.
+- Mansa Musa | Mali ka raja Mansa Musa itna ameer tha ki uske safar mein itna sona baanta gaya ki Egypt mein sone ka daam gir gaya!
+x Town planning | Exam mein Indus Valley ka sawaal aaye toh likho: grid jaisi roads, dhaki hui naaliyan, pakki eent aur Great Bath.
+# World War 1
+- MAIN | Reasons yaad rakho MAIN se: Militarism, Alliances, Imperialism, Nationalism. Franz Ferdinand ka murder bas chingaari thi, baarood pehle se jama tha.
+- Khaai ki zindagi | Mahinon tak ek hi khaai mein, baarish, chuhe aur bimaari. Kabhi kabhi kuch metre land ke liye hazaaron log maare jaate the.
+- 11/11 ko 11 baje | Ladai gyarahve mahine ki gyarah tareekh ko gyarah baje ruki. Delhi ka India Gate unhi Indian soldiers ki yaad mein bana hai.
+- Treaty of Versailles, 1919 | Germany ko bahut paisa dena pada aur land chhodni pada. Log gusse mein the, aur isi gusse ka faayda baad mein Hitler ne uthaya.
+x Long aur short reason | Exam mein do tarah ke reasons likho: lambe samay ke, aur turant wala, yaani Sarajevo ka murder.
+# World War 2
+- Hitler kaise aaya? | Germany mein naukri nahi thi aur log pareshaan the. Hitler ne jhoothe vaade kiye aur sabka dosh yahudiyon par daal diya. Log uski baaton mein aa gaye.
+- Axis vs Allies | India ke bhi lagbhag 25 lakh soldiers is war mein the. America 1941 mein shaamil hua, jab Japan ne Pearl Harbor par attack kiya.
+- Nafrat ka end | Yeh ek din mein nahi hua. Pehle mazaak, phir alag rules, phir hinsa. Isliye kisi group ke khilaf nafrat dikhe toh shuru mein hi roko.
+- Hiroshima, Nagasaki | 6 aur 9 August 1945 ko Japan par atom bomb gire. Lakhon log mare. Tab duniya ne decide kiya ki aisi war dobara nahi honi chahiye, aur United Nations bana.
+x 1939 → 1945 | Exam ke liye dates: September 1939 mein start, May 1945 mein Europe mein end, aur September 1945 mein poori tarah khatam.
+# Colonialism and independence
+- Trade se raaj tak | East India Company India mein vyapaar karne aayi thi. 1757 mein Plassey ki ladai jeeti, aur dheere dheere raaj karne lagi.
+- Kachcha maal gaya, kapda aaya | India se cotton sasta le jaate the, Britain ki factory mein kapda banta, aur wahi mehnga bechte the. Hamare bunkar bekaar ho gaye. Bengal mein bhayankar akaal bhi pade.
+- Partition ka dard | Azaadi ke saath batwaara bhi hua. Lagbhag dedh crore logon ko apna ghar chhodna pada. Khushi aur dukh, dono ek saath aaye.
+- Year of Africa | 1960 ko Africa ka saal kehte hain. Ghana 1957 mein hi azaad ho gaya tha. South Africa mein Nelson Mandela ne 27 saal jail mein kaate.
+x Drain of wealth | Exam mein Dadabhai Naoroji ka naam likho. Unhone samjhaya ki India ka paisa Britain kaise ja raha tha.
+# The Industrial Revolution
+- Koyla + steam = power | Pehle kaam haath, ghode ya paani se hota tha. Steam engine ne machine ko kahin bhi chalane ki taakat de di. India mein pehli passenger train 1853 mein Mumbai se Thane chali.
+- Kapda sabse pehle | Shuruaat kapde ki machines se hui. Ek machine kai logon ka kaam karti thi, isliye kapda sasta hua aur sheher badhte gaye.
+- Bachhe bhi factory mein | Aapki umar ke bachhe din mein baarah ghante kaam karte the. Aaj India mein 14 saal se chhote bachhe se kaam karwana crime hai.
+x Achha aur bura, dono | Exam mein dono side likho: sasta saaman aur naye inventions, par pollution aur mazdooron ka shoshan bhi.
+# The Islamic Golden Age
+- Duniya ki library | Yahan Aryabhata aur Brahmagupta ki Indian maths bhi translate hui. Alag alag dharm ke scholars saath baith kar kaam karte the.
+- Al-jabr = algebra | Al-jabr matlab toote hue ko jodna. Agli baar algebra ka homework mile toh ab pata hai kisko yaad karna hai!
+- Pehle test, phir vishwas | Ibn al-Haytham ne kaha ki kisi baat ko sirf isliye mat maano ki kisi bade ne kahi. Experiment karo. Yahi scientific method hai.
+- 0 to 9 India se | Isliye duniya inhe Hindu-Arabic numbers kehti hai. Roman mein 88 likhne ke liye LXXXVIII likhna padta tha. Zero ne maths aasaan kar diya!
+x Naam + kaam | Exam mein har scholar ke naam ke saath uska kaam likho. Sirf naam likhne se poore marks nahi milte.
+# The Renaissance
+- Florence se shuruaat | Florence ke ameer parivaar, jaise Medici, artists ko paise dete the. Log phir se Greece aur Rome ki purani kitaabein padhne lage.
+- Leonardo = sab kuch | Leonardo painter bhi the, engineer bhi aur scientist bhi. Unhone udne wali machine ka design banaya, plane se 400 saal pehle! Unki copy ulti likhi hoti thi.
+- 1440 ke aas paas | Pehle ek kitaab haath se likhne mein mahine lagte the. Printing press ne ek din mein saikdon page chhaap diye. Woh us zamaane ka internet tha!
+x Renaissance = rebirth | Exam mein matlab, jagah aur teen badlaav likho: art, science aur printing.
+# The French and American revolutions
+- No taxation without representation | Boston Tea Party mein logon ne gusse mein chai ke 342 dabbe sea mein phenk diye. George Washington America ke pehle president bane.
+- Teen Estates | France mein pehle do estates, yaani church aur nobles, tax nahi dete the. Saara tax teesre estate par tha, jisme aam log the. Roti tak mehngi ho gayi thi.
+- Liberty, equality, fraternity | Yeh teen words hamare Constitution ki pehli page par bhi hain. Dekho, ek country ka idea poori duniya tak kaise pahunch gaya!
+- 1793–94 Terror | Raja ko hata kar bhi shaanti nahi aayi. Hazaaron logon ko guillotine par maar diya gaya. Seekh yeh hai ki power par hamesha check hona chahiye.
+x 1776 aur 1789 | Exam ke liye do dates pakki karo: 1776 America, aur 1789 France.
+# Government and democracy
+- India: 18 saal = vote | India mein 18 saal ke har citizen ko vote ka right hai, ameer ho ya gareeb, sabka vote barabar. Lok Sabha ka election har paanch saal mein hota hai.
+- Legislature, executive, judiciary | School jaisa socho. Ek team rules banati hai, principal unhe lagu karte hain, aur jhagda ho toh koi teesra faisla karta hai. Isse koi ek zyada powerful nahi hota.
+- India: 26 January 1950 | Hamara Constitution duniya ke sabse lambe likhe hue constitutions mein se hai. Isme change ho sakta hai, par sakht rules ke saath.
+- Right + duty | Saaf school aapka right hai, aur use saaf rakhna aapki duty. Dono saath chalte hain, jaise cycle ke do pahiye.
+x Example do | Exam mein har branch ke saath India ka example likho: Parliament, Prime Minister aur cabinet, aur Supreme Court.
+# Supply and demand
+- Opportunity cost | Aapke paas 50 rupaye hain. Ice cream lo ya comic? Ice cream li toh comic chhodni padi. Jo chhoda, use opportunity cost kehte hain.
+- Aam sasta kab? | Garmi mein aam bahut aate hain, isliye saste. Sardi mein kam milte hain, isliye mehnge. Cricket final ki ticket mehngi kyun? Seat kam, log zyada!
+- ₹100 ki taakat ghati | Dadi se poocho unke time mein doodh kitne ka tha. Paisa wahi hai, par usse kam cheezein aati hain. Yahi inflation hai.
+- GDP sab kuch nahi batata | GDP badhne ka matlab yeh nahi ki har insaan khush hai. Per person GDP dekho, aur health aur padhai bhi.
+x Curve ki direction | Exam mein demand curve upar se neeche jaata hai, aur supply curve neeche se upar. Jahan milte hain, wahi equilibrium price.
+# Money and saving
+- 50 / 30 / 20 | Maan lo 1,000 rupaye mile. 500 zaroorat par, 300 mann ki cheezon par, aur 200 bachat. Pehle bachao, phir kharch karo!
+- 24 ghante ruko | Kuch khareedne ka mann ho toh ek din ruko. Kal bhi utna hi mann ho, tab lo. Aadhi cheezein toh aap bhool hi jaoge!
+- ₹1,000 @ 10% → ₹1,100 → ₹1,210 | Hazaar rupaye par 10 percent, toh ek saal baad 1,100. Doosre saal interest 1,100 par lagega, toh 1,210. Ise compound interest kehte hain. Jaldi shuru karo!
+- Jaldi ameer = jaldi fraud | Fraud wale jaldi karwate hain: abhi karo, warna mauka gaya! Yahi pehchaan hai. Ruko, aur ghar mein kisi bade se poocho.
+x SI = P × R × T ÷ 100 | Exam ka formula: simple interest barabar P guna R guna T, divide 100. T hamesha saal mein.
+# Starting a business
+- Problem = mauka | Bade business aise hi shuru hue. Kisi ko cab nahi mil rahi thi, kisi ko khana ghar par chahiye tha. Apne school mein dekho, kis baat se sab pareshaan hain?
+- Cost, price, profit | Ek glass nimbu paani banane mein 6 rupaye lage aur 10 mein becha. Profit 4 rupaye. 50 glass beche toh 200 rupaye. Par stall ka kharcha bhi ghatana!
+- 4P ka example | Product: thanda nimbu paani. Price: 10 rupaye. Place: cricket ground ke paas. Promotion: bada sa board. Ho gaya aapka plan!
+- Chhota try | Pehle din 100 glass mat banao. 10 banao, logon se poocho, namak kam hai ya chini. Fail hona galat nahi, seekhna band karna galat hai.
+x Revenue ≠ profit | Exam mein yaad rakho: revenue matlab kul kitna aaya, profit matlab kharcha hatakar kitna bacha.
+# How computers work
+- GHz = speed | 3 GHz ka CPU ek second mein teen arab baar tick karta hai. Par woh khud sochta nahi, bas wahi karta hai jo program kehta hai.
+- RAM = table, storage = almari | Zyada apps kholne par phone slow kyun hota hai? Table par jagah khatam ho gayi! Isliye RAM jitni zyada, utne kaam ek saath.
+- 5 = 101 | Computer ke switch sirf on ya off hote hain, isliye 0 aur 1. 5 ko binary mein 101 likhte hain: 4 plus 0 plus 1.
+- Input → process → output | Keyboard se likha, yeh input. CPU ne kaam kiya, yeh process. Screen par dikha, yeh output. Operating system in sabka manager hai.
+x KB → MB → GB → TB | Exam mein order yaad rakho: byte, KB, MB, GB, TB. Har step lagbhag hazaar guna.
+# Coding
+- Chai ka algorithm | Chai banane ke steps likho: paani, patti, doodh, chini, ubaalo, chhaano. Order badla toh chai kharab! Computer ko bhi har step saaf batana padta hai.
+- score = 0 | Game mein score ek variable hai. Shuru mein zero, aur coin mila toh score mein das jod do. Dabba wahi, andar ki value badal gayi.
+- if … else | Agar score 100 se zyada hai toh "Jeet gaye" dikhao, warna "Phir try karo". If ke saath else bhi hota hai, yaani warna.
+- for i in 1 to 10 | 2 ki table chaapni hai? Das lines likhne ki jagah ek loop chala do, 1 se 10 tak. Table ho gayi do line mein!
+- Ek baar mein ek badlaav | Bug word ki mazedaar kahani hai: 1947 mein ek computer mein sach mein ek keeda mila tha! Ghabrao mat, bade coders bhi roz bugs theek karte hain.
+x Dry run karo | Exam mein program ko kaagaz par chalao. Har line ke baad variable ki value likhte jaao, answer khud mil jaayega.
+# The internet and AI
+- Packets = postcard | Ek lambi chitthi ko das postcard mein bhejo, number daalkar. Kuch alag raaste se aaye, par number se wapas jod liye. Internet yahi karta hai, aur ocean ke neeche ki cables se!
+- https = taala | Aapka phone client hai aur website ka computer server. Address mein https ho toh beech mein koi aapki baat nahi padh sakta.
+- AI guess karta hai | AI ne bahut saare billi ke photos dekhe, isliye billi pehchaan leta hai. Par use samajh nahi hai jaise aapko hai. Isliye zaroori baat hamesha check karo, meri bhi!
+- Strong password | Password mein apna naam ya birthday mat rakho. Teen chaar alag words jodo aur number daalo. Aur kisi anjaan ko apni photo mat bhejo.
+x Internet ≠ web | Exam mein: internet computers ka network hai, aur web us par chalne wali websites. Dono same nahi hain.
+# Parts of speech
+- Proper, common, abstract | Delhi proper noun hai, sheher common noun hai. Aur pyaar, jise chhoo nahi sakte, woh abstract noun hai. Proper noun ka pehla letter hamesha capital.
+- Is, am, are bhi verb | Har sentence mein ek verb zaroor hota hai. "Riya happy" galat hai. "Riya is happy" sahi hai. Is bhi verb hai!
+- Slow car, slowly drove | "He is a good player" mein good adjective hai. "He plays well" mein well adverb hai. "He plays good" mat likhna!
+- FANBOYS | Conjunctions yaad rakho FANBOYS se: for, and, nor, but, or, yet, so. Yeh do sentences ko jodte hain.
+x Kaam dekho, word nahi | Exam mein word ka kaam dekho. "I run" mein run verb hai, par "a long run" mein run noun hai.
+# Tenses
+- Kal, aaj, aane wala kal | Hindi mein "kal" dono ke liye hai, par English mein verb se pata chalta hai. Yesterday aaye toh past, tomorrow aaye toh future.
+- am / is / are + ing | She is eating. They are eating. I am eating. Abhi chal raha kaam, isliye "now" ke saath yahi use karte hain.
+- have / has + third form | He, she, it ke saath has, aur I, you, we, they ke saath have. "She has eaten." Par yesterday ho toh have nahi, seedha past: She ate.
+- go – went – gone | Roz paanch verbs ki teeno forms yaad karo: eat, ate, eaten. See, saw, seen. Ek mahine mein 150 ho jaayengi!
+x Time word pakdo | Exam trick: pehle time word dhoondho. Yesterday, now, since, tomorrow. Tense wahi bata dega.
+# Writing an essay
+- Hook se shuru | "Pollution ek badi problem hai" boring hai. "Kal subah mujhe Sun nahi dikha, sirf dhuaan" mazedaar hai! Sawaal ya chhoti kahani se bhi shuru kar sakte ho.
+- PEEL | PEEL yaad rakho: Point, Evidence, Explain, Link. Pehle baat, phir saboot, phir matlab, phir topic se jodo.
+- Aakhri line yaad rehti hai | Conclusion mein lagbhag do teen lines kaafi hain. Ek umeed ya sawaal par khatam karo, padhne wala yaad rakhega.
+- 5 minute bachao | Likhne se pehle paanch minute plan karo aur aakhir mein paanch minute check. Spelling, full stop, aur kya har paragraph topic par hai?
+x Pehle outline | Exam mein rough page par chaar points likh lo. Beech mein idea khatam nahi hoga.
+# Poetry and figures of speech
+- like / as = simile | "Uska dil pathar jaisa hai" simile hai. "Uska dil pathar hai" metaphor. Ek word ka farak, par effect zyada!
+- Baadal ro rahe the | Baadal sach mein nahi rote, par sunte hi baarish ki udaasi mehsoos hoti hai. Isi wajah se poets ise itna use karte hain.
+- Onomatopoeia | Dhadaam, chhap chhap, tik tik: jo word khud awaaz jaisa lage, use onomatopoeia kehte hain. Bolne mein bhi mushkil aur likhne mein bhi!
+- 5 + 7 + 5 = 17 | Abhi ek banao: taali bajakar syllables gino. Pehli line paanch, doosri saat, teesri paanch. Aksar haiku nature par hota hai.
+x Effect likho | Exam mein sirf naam mat likho. Yeh bhi likho ki us line se kya mehsoos hota hai. Marks wahi se aate hain.
+# Shakespeare
+- Naye words banaye | Unke plays mein bahut saare words pehli baar likhe mile, jaise lonely. Aur Globe theatre mein log khade hokar, chilla chilla kar play dekhte the!
+- Macbeth, Hamlet = tragedy | Tragedy mein hero apni hi kisi kami ki wajah se girta hai. Macbeth ka laalach, Hamlet ki der. Comedy ke end mein aksar shaadi hoti hai.
+- Verona, Italy | Agar ek chitthi time par pahunch jaati toh dono bach jaate. Hamare yahan Maqbool Macbeth se bani, Omkara Othello se, aur Haider Hamlet se.
+x Quote + matlab | Exam mein ek chhoti si line quote karo aur uska matlab apne words mein samjhao.
+# How to learn a language
+- Chunks yaad karo | Akela word nahi, poora chhota sentence yaad karo. "Can I have water, please?" Ek hi baar mein grammar bhi aa gaya!
+- Roz > kabhi kabhi | Brush roz karte ho, hafte mein ek baar do ghante nahi! Language bhi waisi hai. Brain sote waqt naye words ko pakka karta hai.
+- Galti = seekhna | Chhota bachha galat bolkar hi bolna seekhta hai, aur sab khush hote hain. Mirror ke saamne ya mere saath bolo, main hasungi nahi. Wada!
+- Shadowing | Kisi ki line suno aur turant usi andaaz mein dohrao. Ise shadowing kehte hain. Subtitle bhi usi language ka rakho.
+x Roz 5 naye words | Plan banao: roz paanch naye words, ek sentence mein use karo, aur teen din baad dohrao.
+# Hello around the world
+- Bonjour = achha din | French mein bon matlab achha aur jour matlab din. Italian mein ciao ka matlab hi aur bye dono hota hai!
+- Namaste = aapko pranaam | China mein ni hao, Japan mein konnichiwa, aur Korea mein annyeonghaseyo. India mein hi har kuch sau kilometre par hello badal jaata hai.
+- Jambo! | Swahili mein safari word ka matlab hai safar. Aur hakuna matata ka matlab hai koi chinta nahi! The Lion King yaad aaya?
+x Smile sab samajhte hain | Kisi nayi jagah jaao toh teen words seekh lo: hello, thank you aur sorry. Log turant khush ho jaate hain.
+# World religions
+- Church aur masjid | Christmas Jesus ke janam ka din hai. Muslims din mein paanch baar namaz padhte hain aur Ramzan mein roza rakhte hain. India mein dono dharm bahut purane hain.
+- Mandir aur Bodh Gaya | Buddha pehle rajkumar the, naam tha Siddhartha. Dukh dekhkar unhone mahal chhoda, aur Bodh Gaya mein ped ke neeche gyaan mila.
+- Torah aur Guru Granth Sahib | Amritsar ke Golden Temple ke langar mein roz lagbhag pachaas hazaar se ek lakh log muft khana khate hain. Koi bhi aa sakta hai, sab saath baithkar khate hain.
+- Golden rule | Aur Jain dharm ka sabse bada rule hai ahimsa: kisi ko chot mat pahunchao. Alag raaste, par baat ek jaisi. Isliye sabka respect karo.
+x Respect ke saath likho | Exam mein har dharm ke liye kitaab, prayer ki jagah aur ek main belief likho. Kisi ko behtar ya kharab mat batao.
+# Philosophy
+- Sapna ya sach? | Aapko kaise pata ki aap abhi sapna nahi dekh rahe? Descartes ne yahi socha aur kaha: main soch raha hoon, matlab main hoon.
+- "Mujhe pata hai ki mujhe nahi pata" | Agli baar koi kuch kahe toh pyaar se poocho: aisa kyun? Kaise pata? Yahi Socratic method hai. Par mummy par zyada try mat karna!
+- Trolley problem | Ek trolley paanch logon ki taraf ja rahi hai. Lever kheencho toh ek mar jaayega, paanch bachenge. Aap kya karoge? Alag soch, alag answer. Aur sochna hi point hai.
+- Wajah do, awaaz mat badhao | "Tum chhote ho, tumhe kya pata" daleel nahi hai, insaan par attack hai. Achha jawab hai: "Main sehmat nahi, kyunki..."
+x Dono side likho | Exam mein ek view, uske khilaf ek view, aur phir apni raay wajah ke saath likho.
+# Memory and learning
+- Padhna ≠ yaad karna | Dobara dobara padhne se lagta hai sab aata hai, par exam mein gayab! Kyunki aapne brain se nikalne ki practice nahi ki. Khud se sawaal poocho.
+- 1 din, 3 din, 1 hafta, 1 mahina | Brain bhoolne wala hota hai tabhi yaad dilao, toh baat pakki ho jaati hai. Ek raat mein sab ratne se teen din mein sab saaf.
+- Feynman trick | Scientist Feynman kehte the: agar aasaan words mein nahi samjha sakte, toh aapne samjha nahi. Mujhe bhi samjha sakte ho, main sunungi!
+- 8–10 ghante | Raat bhar jaagkar padhna aisa hai jaise file likhkar save na karna. Bachhon ko nau se gyarah ghante ki neend chahiye.
+x Phone door rakho | Padhte waqt phone doosre kamre mein rakho. Saamne pada band phone bhi dhyan kheenchta hai.
+# Emotions and mental health
+- Gussa, dar, sharm | Aksar gusse ke neeche koi aur feeling hoti hai, jaise dukh ya dar. Khud se poocho: asal mein kya hua? Feeling galat nahi hoti, use dikhane ka tareeka sahi ya galat hota hai.
+- 4 – 4 – 6 | Lambi saans chhodne se dil ki dhadkan dheemi hoti hai. Body ko message milta hai ki khatra nahi hai. Exam hall mein bhi kar sakte ho, kisi ko pata nahi chalega.
+- "Mujhe help chahiye" | Pair toote toh doctor ke paas jaate ho na? Mann pareshaan ho toh bhi waise hi madad lo. Bas ek line bolo: mujhe kuch baat karni hai.
+- Tele-MANAS 14416 | India mein Tele-MANAS ka number 14416 hai, din raat aur muft. Aap akele nahi ho, aur baat karne se raasta milta hai.
+x Dost ki madad | Koi dost udaas ho toh salaah mat do, pehle suno. Aur khatre ki baat ho toh kisi bade ko zaroor batao.
+# Healthy eating
+- Rainbow thaali | Thaali mein alag alag rang rakho: laal tamatar, orange gajar, green palak. Har rang alag vitamin deta hai. Orange gajar mein vitamin A, nimbu mein vitamin C.
+- Protein = body ki eent | Protein se muscles, baal aur nakhoon bante hain. Daal aur chawal saath khao, toh protein aur achha ho jaata hai. Dadi ko pehle se pata tha!
+- Label padho | Packet ke peeche chini aur namak zaroor dekho. Ek chhoti cold drink ki bottle mein lagbhag chhe se saat chammach chini hoti hai!
+- Pyaas = der ho gayi | Pet hamesha paani kam hone par sir dard ho sakta hai aur dhyan bhi kam lagta hai. School mein bottle saath rakho aur beech beech mein piyo.
+x Deficiency yaad karo | Exam mein: vitamin C se scurvy, vitamin D se rickets, iron se anaemia, aur iodine se goitre.
+# First aid
+- 112 aur 108 | Phone par teen baatein batao: kahan ho, kya hua, aur kitne log hain. Phone pehle mat kaato, saamne wale ko kaatne do.
+- 20 minute paani | Ice se skin aur kharab ho sakti hai, aur toothpaste garmi andar band kar deta hai. Bas saaf thanda paani. Chhaala phodna nahi.
+- Dabao aur upar uthao | Kapda bheeg jaaye toh use hatao mat, upar doosra kapda rakho. Aur naak se blood aaye toh sir peeche mat karna, aage jhukna.
+- 30 dabao, 2 saans | CPR mein zor se aur tez dabana sabse zaroori hai. Seekhne ke liye class lo, kyunki yeh kisi ki jaan bacha sakta hai.
+x Pehle khud safe | Madad karne se pehle dekho ki jagah safe hai: bijli, aag ya traffic. Aap theek rahoge tabhi madad kar paoge.
+# Exercise and sport
+- Endorphins | Daudne ke baad mann khush kyun hota hai? Brain endorphins naam ke chemical banata hai. Aur padhai se pehle das minute chalna, dhyan badha deta hai.
+- 60 minute, thoda thoda | Ek saath 60 minute zaroori nahi. School tak chalna, recess mein khelna, shaam ko cricket, sab ginti mein aata hai.
+- Thande muscles tootte hain | Thandi chewing gum kheencho toh toot jaati hai, garam ho toh khinchti hai. Muscles bhi waise hi hain, isliye warm up karo.
+- Haarna bhi training hai | Sachin bhi zero par out hue hain! Haarne ke baad haath milao, aur ek cheez likho jo agli baar behtar karoge.
+x Paani aur aaram | Khelte waqt har 15 se 20 minute mein thoda paani piyo. Dard ho toh ruko, zabardasti mat karo.
+# Colours and art
+- Red + yellow = orange | Red plus blue purple. Yellow plus blue green. Bas teen rang se poora box ban jaata hai! Screen alag hai, wahan red, green aur blue hote hain.
+- Complementary colours | Colour wheel par aamne saamne wale rang dekho: red aur green, blue aur orange. Isiliye blue sky par orange patang itni chamakti hai!
+- Billi = gol + triangle | Billi banani hai? Ek bada gol, ek chhota gol, do triangle kaan. Phir detail. Halki pencil se shuru karo, taaki mita sako.
+- Vanishing point | Railway track ko dekho, door jaakar dono lines ek point par milti dikhti hain. Use vanishing point kehte hain. Paper par lagao, picture gehri lagne lagegi.
+x Light kahan se? | Shadow banane se pehle tay karo ki light kis side se aa rahi hai. Phir saari shadows ulti side mein.
+# Music
+- Saptak | Saat sur ke baad phir Sa aata hai, bas uncha. Uski frequency theek double hoti hai! Isliye dono ek jaise lagte hain.
+- Taal = teen taal, 16 beats | Gaana suno aur pair thapthapao. Jo barabar chal raha hai woh beat hai. Teen taal mein solah beats hoti hain: dha dhin dhin dha.
+- 1, 1/2, 1/4, 1/8 | Yeh toh fractions hain! Ek whole note mein do half, chaar quarter, aath eighth. Music aur maths dost hain.
+- Raag = mood | Hamare raag bhi mood se jude hain. Subah ka Bhairav shaant lagta hai, aur Megh raag baarish yaad dilata hai.
+x Roz 10 minute | Instrument seekhna ho toh dheere bajao, sahi bajao, phir tez karo. Tez galat bajane se galti pakki ho jaati hai.
+# The environment and recycling
+- Reduce sabse pehle | Recycle teesre number par hai, kyunki usme bhi energy lagti hai. Sabse achha hai ki cheez kam lo. Purane jar mein masala, purani T-shirt ka jhola!
+- Microplastic | Plastic poori tarah khatam nahi hota, chhote tukdon mein tootta rehta hai. Fish use kha leti hai, aur phir woh hamari plate tak aa jaata hai!
+- Renewable vs non-renewable | Coal banne mein crores saal lage, aur hum kuch sau saal mein jala denge. Rajasthan mein itne bade solar park hain ki unhe space se bhi dekh sakte ho.
+- Ek gaya, sab hile | Madhumakkhi khatam ho jaaye toh phal aur sabzi bhi kam ho jaayenge, kyunki pollen wahi le jaati hai. Har chhota animal bhi zaroori hai.
+x Geela aur sukha | Ghar mein do dustbin rakho: green mein geela kachra, blue mein sukha. Geele se compost ban jaata hai.
+# Farming and food
+- NPK | Nitrogen patton ke liye, phosphorus roots ke liye, aur potassium taakat ke liye. Zyada chemical fertiliser mitti ko dheere dheere thaka deta hai.
+- Boond boond | Khule khet mein paani bhar do toh bahut sa udh jaata hai. Drip mein boond boond seedha root ko milta hai. Isse paani bhi bachta hai aur weeds bhi kam.
+- Rhizobium | Daal ki roots mein Rhizobium naam ke bacteria rehte hain, jo hawa ki nitrogen ko mitti mein bandh dete hain. Muft ka fertiliser!
+- Kharif aur Rabi | Kharif crop, jaise chawal, baarish mein boya jaata hai. Rabi crop, jaise wheat, sardi mein. Har roti ke peeche mahinon ki mehnat hai, isliye khana mat chhodo.
+x Kharif = monsoon | Exam mein: kharif June se October, chawal aur makka. Rabi October se March, wheat aur chana.
+# Cooking
+- Germs ka rasta roko | Kachche chicken wale chaaku se salad mat kaato, germs seedhe plate mein aa jaayenge. Phal sabzi bhi dhokar khao.
+- Maillard reaction | Tawe par roti par jo brown daag aate hain, usse khushboo aur taste aata hai. Use Maillard reaction kehte hain. Paani mein ubalo toh kabhi brown nahi hota!
+- Steam roti ko phulati hai | Roti ke andar ka paani steam ban jaata hai aur use balloon ki tarah phula deta hai. Kitchen bhi ek science lab hai!
+- Namak zyada? Nimbu ya aaloo | Namak zyada ho jaaye toh thoda paani, dahi ya nimbu daalo. Taste chakhte raho, end mein nahi, beech beech mein.
+x Kisi bade ke saath | Gas, chaaku aur garam tel ke paas kisi bade ko saath rakho. Handle andar ki taraf ghumakar rakho.
+# Simple machines
+- Load, effort, fulcrum | Kainchi, bottle opener aur see-saw, sab lever hain. Fulcrum se jitni door dabaoge, utni kam taakat lagegi. Darwaza bhi handle ki taraf se isiliye aasaani se khulta hai!
+- Kaam wahi, force kam | Pahaadi road gol gol kyun hoti hai? Seedhi road bahut khadi hoti. Lamba raasta, par engine par kam zor. Screw bhi gol lipta hua ramp hai.
+- 1 pulley = direction, 2 = aadhi taakat | Ek pulley sirf direction badalti hai. Do pulley saath lagao toh aadhi force se kaam ho jaata hai, par rassi double kheenchni padti hai.
+- Chadhai par low gear | Cycle par chadhai aaye toh low gear lagao. Pair zyada ghumenge, par zor kam lagega. Kuch bhi muft nahi milta!
+x MA = load ÷ effort | Exam ka formula: mechanical advantage barabar load divide effort. 100 newton uthane mein 25 laga, toh MA 4.
+# Law and rights
+- Rule sabke liye same | Constitution kehta hai ki law ke saamne sab barabar hain. Minister ho ya mazdoor, red light par sabko rukna hai.
+- FIR → police | Mobile chori hua toh police mein FIR karo, yeh criminal hai. Makaan maalik se paise ka jhagda, toh civil court. FIR likhwana aapka right hai, aur muft hai.
+- Free lawyer | Jiske paas paise nahi hain, use sarkar muft mein vakeel deti hai. Kyunki ek innocent ko saza milna sabse badi galti hai.
+- 1098 | 6 se 14 saal ke har bachhe ko muft padhai ka right hai. Koi aapko ya kisi dost ko chot pahunchaye, toh kisi bade ko batao. Galti aapki nahi hai.
+x Article 21A | Exam mein right to education ke saath Article 21A likho. Extra mark milta hai.
+# News and thinking critically
+- Forward ≠ sach | "Forwarded many times" likha ho toh aur dhyan do. WhatsApp par aayi baat news nahi hoti. Pehle dhoondho ki asli source kaun hai.
+- Do alag jagah | Sach news kai jagah milti hai. Sirf ek anjaan website par ho toh ruko. PIB Fact Check par bhi dekh sakte ho.
+- Fact ya raay? | "Baarish hui" fact hai. "Mausam kharab hai" raay hai. Jis news se turant gussa ya dar aaye, usi ko sabse pehle check karo.
+- Reverse image search | Photo ko search karo, pata chalega ki woh kab ki hai. AI photo mein aksar ungliyan, kaan ya likhe hue words ajeeb hote hain. Par ab woh bhi kam galti karta hai!
+x Share se pehle 3 sawaal | Yaad rakho: kisne kaha, saboot kya hai, aur unhe kya chahiye? Teeno theek ho tabhi share karo.
+# Sociology and culture
+- India: ek country, kai culture | Kerala mein Onam, Punjab mein Baisakhi, Assam mein Bihu. Khana alag, kapde alag, par cricket par sab ek saath chillate hain!
+- Lift mein sab saamne dekhte hain | Lift mein peeche muh karke khade ho jaao, sab ajeeb nazar se dekhenge! Koi rule likha nahi hai, phir bhi sab maante hain. Yahi norm hai.
+- Pehla school = ghar | Namaste karna, line mein lagna, thank you bolna, yeh sab kisi ne kitaab se nahi sikhaya. Dekh dekh kar seekha. Ise socialisation kehte hain.
+- Raja Ram Mohan Roy, Savitribai Phule | Raja Ram Mohan Roy ne sati ke khilaf awaaz uthayi. Savitribai Phule ne ladkiyon ke liye school khola, jab log un par keechad phenkte the. Ek insaan bhi samaaj badal sakta hai.
+x Apna example do | Exam mein apne ghar ya mohalle ka example likho. Sociology mein apna example sabse achha hota hai.
+# Inventions
+- Gol cheez ka kamaal | Pahiya simple lagta hai, par nature mein kahin nahi milta. Isliye ise sochna bahut badi baat thi. Usi se gaadi, ghadi aur pankha bane.
+- 1,000 baar fail | Edison se poocha gaya ki aap itni baar fail hue? Woh bole: main fail nahi hua, maine woh tareeke dhoondhe jo kaam nahi karte. Bulb kai logon ki mehnat se bana.
+- Cycle ki dukaan se sky tak | Wright brothers cycle theek karte the, koi badi degree nahi thi! Unhone birds ko dekhkar wings mode karna seekha.
+- Web sabko muft diya | Tim Berners-Lee chahte toh ameer ban jaate, par unhone web sabko muft de diya. Isiliye aaj har koi website bana sakta hai.
+x Invention ≠ discovery | Exam mein: invention nayi cheez banana hai, jaise bulb. Discovery pehle se hui cheez ko dhoondhna hai, jaise gravity.
+# Space travel
+- Newton ka teesra rule | Balloon mein hawa bharkar chhodo, woh udh jaata hai. Rocket bhi yahi hai, bas bahut bada! Khaali tanki raaste mein gira dete hain, taaki halka ho jaaye.
+- Rakesh Sharma, 1984 | Rakesh Sharma space jaane wale pehle Indian the. Jab unse poocha ki India kaisa dikhta hai, unhone kaha: Saare jahan se achha!
+- Girte rehna = weightless | Astronaut isliye nahi tairte ki wahan gravity nahi hai. Station aur woh dono saath mein gir rahe hain! Jaise lift achanak neeche jaaye toh pet halka lagta hai.
+x Escape velocity 11.2 km/s | Exam mein Earth ki escape velocity 11.2 kilometre per second likho. Orbit ke liye lagbhag 7.9 kaafi hai.
+# Dinosaurs
+- Insaan bahut baad mein aaye | Earth ki poori kahani ko ek din maano, toh dinosaur raat ke lagbhag 11 baje aaye, aur insaan aakhri kuch second mein! Dono kabhi mile hi nahi.
+- T-rex ke chhote haath | T-rex meat khata tha, par sabse bade dinosaur plants khate the! Gujarat mein Rajasaurus ke fossils mile hain, yaani India ka apna dinosaur raja!
+- Mexico ka gaddha | Asteroid Mexico ke paas gira tha aur wahan lagbhag 180 kilometre chauda gaddha hai. India mein usi samay bade volcano bhi phat rahe the.
+- Murgi ke pair dekho | Murgi ke pair dhyan se dekho, bilkul T-rex jaise lagte hain! Bones ki banawat bhi milti hai. Isliye scientists birds ko dinosaur maante hain.
+x Fossil kaise bana? | Exam mein steps likho: maut, mitti mein dabna, layers ka pressure, aur hadiyon ka pathar banna.
+# Alcohol and the body
+- Khaali pet = aur jaldi | Pet khaali ho toh alcohol aur jaldi blood mein jaati hai. Phir blood use brain, dil aur liver, har jagah pahuncha deta hai.
+- Reaction time badhta hai | Gaadi chalate waqt aadha second ki der bhi accident kara sakti hai. Isliye peekar gaadi chalana crime hai. Koi piye ho toh uski gaadi mein mat baitho.
+- Liver ko chot | Saalon tak zyada peene se liver sakht ho jaata hai, ise cirrhosis kehte hain. Coffee ya thande paani se liver tez nahi hota. Sirf time lagta hai.
+- Bachhon ka brain ban raha hai | Brain lagbhag 25 saal tak banta rehta hai. Isliye kam umar mein alcohol zyada nuksaan karti hai. Koi zor de toh seedha bolo: nahi, mujhe nahi chahiye.
+x Madad milti hai | Ghar mein kisi ki aadat ho toh yeh aapki galti nahi hai. National helpline 14446 par muft madad milti hai.
+# Pressure and floating
+- Ice paani par tairti hai | Ek litre paani ka mass ek kilogram hai. Ice ki density thodi kam hai, isliye tairti hai. Loha zyada bhaari hai, isliye keel doob jaati hai.
+- Archimedes: Eureka! | Balti mein paani bharkar ball ko andar dabao. Upar push mehsoos hua? Archimedes ko yeh nahate waqt samajh aaya aur woh Eureka chillate hue bahar bhaage!
+- Loha + khaali jagah | Plasticine ki goli doob jaati hai, par uski nao banao toh tairti hai. Mass wahi, bas shape badli aur zyada paani hataya. Submarine paani bharkar doobti aur nikaalkar upar aati hai.
+x P = F ÷ A | Exam ka formula: pressure barabar force divide area. Isliye tez chaaku achha kaatta hai: area kam, pressure zyada.
+# Nuclear energy and radioactivity
+- Chain reaction | Ek neutron ek nucleus todta hai, usse do teen neutron nikalte hain, woh aur todte hain. Dominoes ki tarah! Power plant mein control rods ise kaabu mein rakhte hain.
+- Sun: H → He | Fusion ke liye crores degree garmi chahiye. Scientists Earth par chhota Sun banane ki koshish kar rahe hain, aur India bhi us project ITER mein hai.
+- 80 → 40 → 20 → 10 | 80 gram hai aur half-life 5 saal. 15 saal mein teen half-life, toh 80, 40, 20, 10. Isi se purani hadiyon ki umar bhi pata karte hain, carbon-14 se.
+- c² bahut bada number | c light ki speed hai, aur uska square itna bada hai ki thoda sa mass bhi bahut energy deta hai. Ek gram mass mein ek chhote sheher jitni bijli!
+x Alpha, beta, gamma | Exam mein: alpha ko kaagaz rok deta hai, beta ko aluminium, aur gamma ko mota lead.
+# Quantum physics
+- E = h × f | Neeli light ke packet mein laal se zyada energy hoti hai. Isiliye neeli light metal se electron nikaal sakti hai, par laal nahi. Einstein ko Nobel isi baat ke liye mila tha.
+- Double slit | Electrons ko do patli slits se bhejo, toh wave jaisa pattern banta hai. Par dekho ki kis slit se gaya, toh pattern gayab! Scientists bhi isse hairaan hain.
+- Heisenberg | Yeh hamari machine ki kami nahi hai, nature hi aisa hai. Cricket ball ke liye yeh itna chhota hai ki kabhi pata nahi chalta. Electron ke liye bahut bada.
+- Bit vs qubit | Normal bit ya 0 hai ya 1. Qubit dono ka mix ho sakta hai. Isliye kuch khaas sawaal quantum computer bahut tezi se kar sakta hai, sab nahi.
+x λ = h ÷ p | Exam mein de Broglie wavelength ka formula: h divide momentum. Mass zyada toh wavelength kam.
+# Reproduction and growth
+- Pollination → fertilisation | Phool itne rangeen aur khushbudaar kyun hote hain? Madhumakkhi ko bulane ke liye! Badle mein use nectar milta hai. Fertilisation ke baad ovary phal ban jaati hai.
+- Pehle root, phir shoot | Geele cotton mein rajma rakho aur roz dekho. Pehle root neeche jaati hai, phir patta upar aata hai. Shuru mein light ki zaroorat nahi, khana seed ke andar hi hota hai.
+- Anda → caterpillar → pupa → butterfly | Caterpillar din raat sirf khata hai. Pupa ke andar uska poora body dobara banta hai. Mendak bhi badalta hai: pehle tadpole, phir mendak.
+- Sabka time alag | Awaaz badalna, lambai badhna, mood badalna, sab hormones ki wajah se hota hai. Kisi ka jaldi, kisi ka der se. Sawaal ho toh kisi bade se bina sharam poocho.
+x Phool ke parts | Exam mein label karo: stamen, yaani anther aur filament, male part hai. Pistil, yaani stigma, style aur ovary, female part.
+# Indian freedom struggle
+- Kaaran kai the | Cartridge ki charbi sirf turant ka reason tha. Asli gussa pehle se tha: zyada tax, raaj chheenna, aur sipahiyon ke saath bura bartaav. Iske baad Company ka raaj khatam hua aur Crown ka shuru.
+- Dandi: 385 km namak ke liye | Gandhi ji 24 din paidal chale aur sea ke kinare namak uthaya. Namak hi kyun? Kyunki gareeb se gareeb insaan bhi namak khata hai, aur us par bhi tax tha!
+- Har umar, har state | Bhagat Singh sirf 23 saal ke the. Assam ki Kanaklata Barua sirf 17 ki. Aur Sardar Patel ne baad mein 560 se zyada riyasaton ko India mein joda.
+- Tryst with destiny | Aadhi raat ko Nehru ji ne wo mashhoor speech di. Us waqt Gandhi ji Delhi mein nahi, Calcutta mein the, dange rokne ke liye.
+x Timeline banao | Exam ke liye dates ek line mein likho: 1857, 1885, 1905, 1919, 1920, 1930, 1942, 1947. Order yaad, toh aadha chapter yaad.
+# Constitution of India
+- 2 saal 11 mahine 18 din | Constitution banane mein lagbhag teen saal lage, aur use haath se likha gaya tha! Prem Behari Raizada ne likha, aur Nandalal Bose ki team ne sajaya.
+- 6 fundamental rights | Equality, freedom, exploitation ke khilaf right, dharm ki azaadi, culture aur padhai ka right, aur Article 32, yaani court jaane ka right. Ambedkar ji ne use Constitution ki aatma kaha.
+- 1976 mein jode gaye | Fundamental duties shuru mein nahi thi. 42 number ke amendment ne 1976 mein jodi. Flag aur anthem ka respect, aur school ki property ko nuksaan na pahunchana bhi duty hai.
+- Checks and balances | Parliament galat law banaye toh Supreme Court use hata sakta hai. Isse koi bhi ek raja nahi ban sakta.
+x Preamble yaad karo | Exam mein Preamble ke words likho: sovereign, socialist, secular, democratic, republic. Aur justice, liberty, equality, fraternity.
+# Mughal Empire
+- Kam sena, behtar taktik | Lodi ki army bahut badi thi, par Babur ke paas top thi aur behtar plan. Badi army hamesha nahi jeetti, dimaag bhi chahiye!
+- Navratna | Akbar ke darbar mein nau khaas log the, jaise Birbal, Tansen aur Todar Mal. Unhone non-Muslims par laga jizya tax hata diya aur sab dharmon ki baat suni.
+- 20,000 kaarigar | Sangmarmar Makrana, Rajasthan se aaya, lagbhag hazaar haathi saaman dhote the. Subah gulabi, din mein safed, aur chaandni mein neela sa dikhta hai.
+- Bahut bada, bahut mehnga | Aurangzeb Deccan mein lambi ladai ladte rahe. Khazana khaali hua, Marathas strong hue, aur phir British aa gaye.
+x Babur se Aurangzeb | Order yaad karo: Babur, Humayun, Akbar, Jahangir, Shah Jahan, Aurangzeb. Trick: bha-ja-sa.
+# Maurya Empire and Ashoka
+- Arthashastra | Chanakya, jinhe Kautilya bhi kehte hain, ne raaj chalane par Arthashastra likhi. Capital Pataliputra tha, aaj ka Patna.
+- Jeet kar bhi haara | Lagbhag ek lakh log maare gaye. Ashoka jeet gaya, par use khushi nahi hui. Usne kaha ki asli jeet dilon ki jeet hai.
+- Dhamma | Usne raaste par ped lagwaye, kuen khudwaye, aur animals ke liye bhi hospital banwaye. Uske messages aam logon ki language Prakrit mein the, taaki sab samjhein.
+- 24 spokes | Ashoka Chakra mein 24 spokes hain. Aur emblem mein asal mein chaar sher hain, par photo mein teen hi dikhte hain! Neeche likha hai: Satyameva Jayate.
+x Source likho | Exam mein likho ki yeh sab humein kaise pata: Ashoka ke edicts, Megasthenes ki Indica, aur Arthashastra.
+# Monsoon and rivers of India
+- Land jaldi garam hoti hai | Beach par dopahar mein ret jalti hai par paani thanda rehta hai. Land jaldi garam hoti hai, hawa upar uthti hai, aur ocean ki geeli hawa uski jagah aa jaati hai.
+- Do branches | Ek branch Arabian Sea se aati hai aur sabse pehle Kerala mein 1 June ke aas paas pahunchti hai. Doosri Bay of Bengal se. Lagbhag aadhi kheti isi baarish par hai.
+- Rain shadow | Pahaad ke ek taraf zyada baarish, doosri taraf sukha. Isliye Mumbai mein tez baarish hoti hai, aur Pune mein kam. Ise rain shadow kehte hain.
+- Godavari = Dakshin Ganga | Himalaya ki rivers saal bhar behti hain kyunki ice pighalti rehti hai. Godavari peninsula ki sabse lambi river hai, isliye use Dakshin Ganga kehte hain.
+x East ya west? | Exam mein: zyadatar peninsula rivers east mein Bay of Bengal jaati hain. Narmada aur Tapi west mein Arabian Sea jaati hain.
+# ISRO and Chandrayaan
+- Cycle aur bullock cart | Shuru mein rocket ke parts cycle par aur ek satellite bullock cart par le jaaya gaya tha! Wahan se shuru karke hum Moon tak pahunche.
+- Film se bhi sasta | Mangalyaan lagbhag 450 crore rupaye mein bana. Kai Hollywood space films isse mehngi hoti hain! Kam paise mein bada kaam, yahi ISRO ki pehchaan hai.
+- Shiv Shakti Point | Chandrayaan-2 ka lander 2019 mein gir gaya tha. Team ne galtiyan theek ki aur chaar saal baad safal hui. Lander ka naam Vikram, aur rover ka naam Pragyan.
+- Aditya-L1 | Cyclone aane se pehle satellite bata deta hai, isse lakhon log bach jaate hain. Aditya-L1 Sun ko dekh raha hai, aur Gaganyaan se Indian astronaut space jaayenge.
+x Naam aur saal | Exam mein: Aryabhata 1975, Chandrayaan-1 2008, Mangalyaan launch 2013, Chandrayaan-3 2023.
+# Green Revolution
+- Ship to mouth | Tab India America se wheat mangwata tha. Ship aati thi aur grains seedha logon tak jaate the. Isliye kehte the: ship to mouth. Country ko khud ugana tha.
+- HYV seeds | In seeds ke plants chhote aur strong the, isliye daane zyada hone par bhi girte nahi the. Par inhe zyada paani aur fertiliser chahiye tha.
+- 1.2 crore → 2 crore tonne | Kuch hi saal mein wheat ki yield lagbhag double ho gayi. India jo grains maangta tha, woh khud ugane laga. Doodh ke liye White Revolution alag tha, Verghese Kurien ka.
+- Zameen thak gayi | Punjab mein groundwater har saal neeche ja raha hai. Isliye ab millets, drip irrigation aur crop badalne par zor hai.
+x Fayde aur nuksaan | Exam mein dono likho: zyada grains aur kam import, par paani ki kami, mitti kharab, aur chhote farmers ko kam fayda.
+# UPI and online safety
+- NPCI ne banaya | UPI India ne khud banaya hai. Har mahine arabon payments hote hain, aur ab doosre countries bhi ise apna rahe hain. Chai wala bhi QR rakhta hai!
+- PIN = paise gaye | Koi kahe "aapko cashback mila hai, PIN daalo", toh samajh jaao fraud hai. QR scan karna bhi paise dene ke liye hota hai, lene ke liye nahi.
+- Bank kabhi nahi poochta | Asli bank kabhi OTP nahi maangta. Koi dara kar bole "account band ho jaayega", toh phone kaato aur bank ke asli number par khud call karo.
+- Pehla ghanta golden | Jitni jaldi 1930 par call karoge, paisa rukne ka chance utna zyada. Sharmao mat, padhe likhe log bhi phanste hain. Screenshot sambhal kar rakho.
+x "Digital arrest" jhooth hai | Police video call par kisi ko arrest nahi karti. Aisa call aaye toh turant kaato aur ghar mein batao.
+# Board exam preparation
+- Weightage se plan | Jis chapter ke marks zyada, use pehle karo. Ek kaagaz par saare chapters likho aur teen rang lagao: aata hai, thoda aata hai, nahi aata.
+- Break mein phone nahi | Break mein paani piyo, chalo, stretch karo. Phone uthaya toh das minute ka break ek ghanta ban jaata hai. Sach bolo, hota hai na?
+- Mistake copy | Exam se ek din pehle poori kitaab nahi, bas woh mistake copy padho. Wahi aapki sabse kaam ki kitaab hai, kyunki woh sirf aapke liye bani hai.
+- 15 minute reading time | Paper milte hi 15 minute padho aur tay karo kaunsa sawaal pehle. Jo aata hai woh pehle karo. Koi sawaal atke toh aage badho, baad mein aana.
+x Har step ke marks | Maths mein poora answer na aaye toh bhi steps likho. CBSE mein step ke bhi marks milte hain. Khaali mat chhodo!
+# Cricket rules
+- 22 gaj ki pitch | Pitch 22 yards lambi hoti hai, yaani lagbhag 20 metre. Tez bowler ki ball 150 ki speed se aati hai, toh batter ke paas aadhe second se bhi kam time hota hai!
+- Free hit | No ball par ek run extra, aur limited overs mein agli ball free hit. Free hit par bowled ya caught hone par bhi out nahi! Wide par bhi ek run extra milta hai.
+- LBW aasaan words mein | Ball stump par lagne wali thi, par bat ki jagah pair beech mein aa gaya, toh LBW. Agar ball leg stump ke bahar giri thi, toh out nahi.
+- Strike rate aur economy | Strike rate matlab 100 ball par kitne run. 30 ball par 45 run, toh 150. Economy matlab bowler ne ek over mein kitne run diye. Dekho, maths yahan bhi hai!
+x Run rate nikalo | Run rate barabar run divide over. 20 over mein 160 run, toh 8. Yeh sawaal exam mein bhi aata hai!
+# Festivals of India
+- Diya aur gulaal | Diwali par Ram ji ke Ayodhya lautne ki khushi mein diye jalate hain. Holi par Holika jalti hai aur Prahlad bach jaata hai. Matlab, sach hamesha jeetta hai.
+- Sewaiyan, cake, kada prasad | Eid par sewaiyan, Christmas par cake, Gurpurab par langar. Eid ki date har saal badalti hai kyunki woh chaand ke calendar se chalti hai.
+- Ek hi samay, alag naam | January mein Tamil Nadu mein Pongal, Gujarat mein Uttarayan, Punjab mein Lohri, Assam mein Bihu. Fasal kati, sab khush! Naam alag, khushi same.
+- Safe aur saaf | Patakhe kam, diye zyada. Holi par animals par rang mat daalo. Aur jiske paas kam hai, uske saath mithai baanto, tyohaar double ho jaayega.
+x Essay ke liye | Festival par essay ho toh likho: kab, kyun, kaise manate hain, aur aapki ek apni yaad. Apni yaad se essay alag lagta hai.
+# Indian economy
+- Kaam kahan, kamai kahan | Lagbhag aadhe log kheti karte hain, par GDP ka sabse bada hissa services se aata hai, aadhe se zyada. Isliye skill seekhna itna zaroori hai.
+- CGST + SGST | Biscuit ka packet kharido aur bill dekho. Usme CGST aur SGST likha hoga: ek hissa centre ka, ek state ka. Pehle har state ka alag tax tha, isliye truck border par ruke rehte the.
+- Repo rate | Inflation badhe toh RBI repo rate badhata hai. Loan mehnga hota hai, log kam kharch karte hain, aur daam rukte hain. Ek rupaye ka note alag hai, use sarkar chhaapti hai.
+- Kharcha > kamai = deficit | Agar kharcha kamai se zyada ho toh use fiscal deficit kehte hain, aur sarkar udhaar leti hai. Ghar ke budget jaisa hi, bas lakhon crore mein!
+x Primary, secondary, tertiary | Exam mein teen sectors ke saath example likho: kheti primary, factory secondary, aur bank ya school tertiary.

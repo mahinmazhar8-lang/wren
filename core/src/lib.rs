@@ -2,10 +2,12 @@
 //! The interface calls `App::call(command, args)` and listens for events.
 pub mod board;
 pub mod catalog;
+pub mod check;
 pub mod device;
 pub mod engine;
 pub mod files;
 pub mod intent;
+pub mod formula;
 pub mod hindi;
 pub mod lesson;
 pub mod library;
@@ -13,9 +15,11 @@ pub mod maths;
 pub mod net;
 pub mod pdf;
 pub mod science;
-pub mod recorded;
+pub mod note;
+pub mod photo;
 pub mod slides;
 pub mod solve;
+pub mod twelve;
 pub mod tutor;
 pub mod video;
 pub mod voice;
@@ -106,8 +110,6 @@ pub struct App {
     film_turn: Mutex<()>,
     /// What can already be watched of them, as a stream.
     early: Mutex<HashMap<i64, Vec<u8>>>,
-    /// The recorded lessons, once downloaded.
-    recorded: Mutex<Option<recorded::Pack>>,
     hush: AtomicBool,
 }
 
@@ -167,13 +169,12 @@ impl App {
             ram,
             voice: Default::default(),
             speech: Default::default(),
-            recorded: Default::default(),
             films: Default::default(),
             film_turn: Default::default(),
             early: Default::default(),
             hush: AtomicBool::new(false),
         });
-        app.open_lessons();
+        app.drop_old_voices();
         // a temporary chat left open when the app was closed
         let _ = app.end_temp();
         // the encyclopedia that comes with the app takes a second or two to index, once
@@ -294,7 +295,7 @@ impl App {
             }
             "set" => {
                 let (k, v) = (a["key"].as_str().unwrap_or(""), a["value"].as_str().unwrap_or(""));
-                if !["theme", "web", "auto_update", "speak", "voice", "lang", "photos", "size", "terms"].contains(&k) {
+                if !["theme", "web", "auto_update", "speak", "voice", "girl", "lang", "photos", "size", "terms"].contains(&k) {
                     return Err("Unknown setting".into());
                 }
                 self.set(k, v)?;
@@ -344,6 +345,7 @@ impl App {
                 "lang_chosen": self.setting("lang").is_some(),
                 "terms": self.setting("terms").unwrap_or_default(),
                 "size": self.setting("size").unwrap_or("4".into()),
+                "girl": self.setting("girl").unwrap_or(voice::FIRST.to_string()),
                 "photos": self.setting("photos").unwrap_or("on".into()),
                 "voice": self.setting("voice").unwrap_or("wren".into()),
             },
@@ -448,8 +450,8 @@ impl App {
         json!({
             "unlocked": self.unlocked(),
             // the two downloads people see: everything Wren needs, and one larger model
-            "basic": (|voice: bool| item("starter", "Starter", "Chat and Wren’s voice", cat.starter.size + recorded::size(), "", voice && self.starter.exists(), true))(lock(&self.recorded).is_some()),
-            "advanced": cat.get(DESI).map(|m| { let have = self.installed(DESI).is_some(); item(DESI, "Advanced", "One larger model", m.size, &m.licence, have, have) }),
+            "basic": (|voice: bool| item("starter", "Starter", "Chat and Wren’s voice", cat.starter.size + voice::SIZE, "", voice && self.starter.exists(), true))(self.voice_here()),
+            "advanced": cat.get(DESI).map(|m| { let (brain, have) = (self.installed(DESI).is_some(), self.installed(DESI).is_some() && self.eyes().exists()); item(DESI, "Advanced", "One larger model", if brain && !have { photo::EYES_SIZE } else { m.size + photo::EYES_SIZE }, &m.licence, have, have) }),
             "talking": self.active("chat").map(|m| m.id),
             "starter": {"name": cat.starter.name, "ready": self.starter.exists(), "active": self.active("chat").is_some_and(|m| m.id == "starter"), "licence": cat.starter.licence,
                 "id": "starter", "about": "For free chat in English", "size": cat.starter.size, "installed": self.starter.exists(), "update": false,
@@ -458,8 +460,7 @@ impl App {
             "chat": list(&cat.chat[..1], "chat"),
             "thinker": cat.get(THINKER).map(|m| { let have = self.installed(THINKER).is_some(); item(&m.id, &m.name, &m.about, m.size, &m.licence, have, have) }),
             "image": list(&cat.image, "image"),
-            "voice": (|have: bool| item("voice", "English voice", "For English lessons and chat", voice::SIZE, "MIT", have, have))(self.setting("voice_ready").as_deref() == Some("yes")),
-            "lessons": (|have: bool| item("lessons", "Wren’s voice", "For Hinglish videos and lessons", recorded::size(), "MIT", have, have))(lock(&self.recorded).is_some()),
+            "voice": (|have: bool| item("voice", "Wren’s voice", "Speaks Hinglish and English, on any topic", voice::SIZE, "OpenRAIL-M", have, have))(self.voice_here()),
             "desi": cat.chat.iter().find(|m| m.id == DESI).map(|m| { let have = self.installed(DESI).is_some(); item(DESI, &m.name, &m.about, m.size, &m.licence, have, have) }),
             "library": library,
             "old": old,
@@ -482,10 +483,10 @@ impl App {
         if running(id) {
             return Ok(Value::Null);
         }
-        if id == "lessons" && running("starter") {
+        if id == "voice" && running("starter") {
             return Err("Wren’s voice is already coming with the Starter download.".into());
         }
-        if id == "starter" && running("lessons") {
+        if id == "starter" && running("voice") {
             return Err("Wait a moment: Wren’s voice is still downloading.".into());
         }
         let flag = Arc::new(AtomicBool::new(false));
@@ -503,9 +504,10 @@ impl App {
                 if id == "starter" {
                     me.get_starter(&flag)
                 } else if id == "voice" {
-                    me.get_voice(&flag)
-                } else if id == "lessons" {
-                    me.get_lessons("lessons", 0, &flag)
+                    me.get_voice("voice", 0, &flag)
+
+                } else if id == DESI {
+                    me.get_advanced(&flag)
                 } else if id == "upgrade" {
                     me.get_upgrade(&flag)
                 } else if lib {
@@ -586,9 +588,9 @@ impl App {
         const SHA: &str = "430fbec5b1b355e9bb12cd0638c9f2a8f21fedd6eafb4103e42c7e88887daa73";
         let part = self.dir.join("models").join("starter.part");
         // the voice first: it is small, and videos need it
-        let voice = recorded::size();
+        let voice = voice::SIZE;
         self.track("starter", |t| t.total = m.size + voice);
-        if lock(&self.recorded).is_none() && !self.get_lessons("starter", 0, flag)? {
+        if !self.voice_here() && !self.get_voice("starter", 0, flag)? {
             return Ok(false);
         }
         self.track("starter", |t| t.done = voice);
@@ -606,13 +608,43 @@ impl App {
         Ok(true)
     }
 
+    /// The part of the Advanced model that sees photos.
+    fn eyes(&self) -> PathBuf {
+        self.dir.join("models").join(format!("eyes-{}.gguf", &photo::EYES_SHA[..12]))
+    }
+    /// The larger model and its eyes, as one download.
+    fn get_advanced(self: &Arc<Self>, flag: &AtomicBool) -> R<bool> {
+        let size = lock(&self.catalog).get(DESI).map_or(0, |m| m.size);
+        let brain = if self.installed(DESI).is_none() || lock(&self.updates).contains_key(DESI) { size } else { 0 };
+        self.track(DESI, |t| t.total = brain + photo::EYES_SIZE);
+        if brain > 0 {
+            if !self.get_model(DESI, DESI, 0, flag)? {
+                return Ok(false);
+            }
+            self.track(DESI, |t| (t.state, t.done) = ("get", brain));
+        }
+        if self.eyes().exists() {
+            return Ok(true);
+        }
+        let part = self.dir.join("models").join("eyes.part");
+        self.need_space(photo::EYES_SIZE.saturating_sub(fs::metadata(&part).map(|x| x.len()).unwrap_or(0)))?;
+        {
+            let mut meter = self.meter(DESI, brain, flag);
+            if let net::Got::Paused = net::download(photo::EYES, &part, photo::EYES_SIZE, photo::EYES_SHA, &mut meter)? {
+                return Ok(false);
+            }
+        }
+        fs::rename(&part, self.eyes()).map_err(e)?;
+        Ok(true)
+    }
+
     fn get_model(self: &Arc<Self>, id: &str, shown: &str, base: u64, flag: &AtomicBool) -> R<bool> {
         let m = lock(&self.catalog).get(id).cloned().ok_or("That model is no longer offered.")?;
         let r = net::list(&m.repo)?.into_iter().find(|f| f.path == m.file).ok_or("That model is no longer offered.")?;
         let part = self.dir.join("models").join(format!("{id}.part"));
         let have = fs::metadata(&part).map(|x| x.len()).unwrap_or(0);
         self.need_space(r.size.saturating_sub(have))?;
-        if shown == id {
+        if shown == id && id != DESI {
             self.track(id, |t| t.total = r.size);
         }
         let mut meter = self.meter(shown, base, flag);
@@ -721,6 +753,11 @@ impl App {
         }
         lock(&self.transfers).remove(id);
         lock(&self.updates).remove(id);
+        if id == DESI {
+            *lock(&self.engines) = Engines::default();
+            let _ = fs::remove_file(self.eyes());
+            let _ = fs::remove_file(self.dir.join("models").join("eyes.part"));
+        }
         if id == "starter" {
             *lock(&self.engines) = Engines::default();
             let _ = fs::remove_file(&self.starter);
@@ -728,14 +765,7 @@ impl App {
             if self.setting("use_chat").as_deref() == Some("starter") {
                 self.set("use_chat", "")?;
             }
-            return self.remove("lessons");
-        }
-        if id == "lessons" {
-            *lock(&self.recorded) = None;
-            let _ = fs::remove_file(self.lessons_file());
-            let _ = fs::remove_file(self.dir.join("models").join("lesson-voice.part"));
-            self.changed();
-            return Ok(Value::Null);
+            return self.remove("voice");
         }
         if id == "voice" {
             *lock(&self.speech) = None;
@@ -1103,6 +1133,96 @@ impl App {
         (self.emit)("step", json!({"id": id, "text": text}));
     }
 
+    /// The photo this message is about: its own, or the last one in the chat for "and question 2?".
+    fn photo_for(&self, chat: i64, user: i64, asked: &str) -> Option<PathBuf> {
+        let one = |sql: &str| -> Option<String> { lock(&self.db).query_row(sql, params![chat, user], |r| r.get(0)).optional().ok()? };
+        let f = one("SELECT json_extract(meta,'$.photo') FROM messages WHERE chat=? AND id=? AND json_extract(meta,'$.photo') IS NOT NULL")
+            .or_else(|| photo::follows(asked).then(|| one("SELECT json_extract(meta,'$.photo') FROM messages WHERE chat=? AND id<? AND id>?2-12 AND json_extract(meta,'$.photo') IS NOT NULL ORDER BY id DESC LIMIT 1")).flatten())?;
+        self.image_path(&f).ok().filter(|p| p.exists())
+    }
+    /// Shows a photo to the Advanced model. `live`: write the answer into the chat as it comes.
+    fn see(&self, reply: i64, photo: &Path, ask: &str, max: i32, live: bool) -> R<String> {
+        let bytes = fs::read(photo).map_err(|_| "That photo is no longer on this phone.")?;
+        let eyes = self.eyes();
+        let m = self.installed(DESI).ok_or("NEED:text")?.0;
+        self.with_model(reply, m, |c| {
+            let p = c.params.turn("user", &format!("<__media__>\n{ask}")) + &c.params.answer_start();
+            let mut out = String::new();
+            c.see(&eyes, &bytes, &p, max, &mut |ev| {
+                if let Event::Text(t) = ev {
+                    out.push_str(t);
+                    if live {
+                        (self.emit)("token", json!({"id": reply, "text": t}));
+                    }
+                }
+                self.stop.load(SeqCst)
+            })?;
+            Ok(out.trim().to_string())
+        })
+    }
+
+    /// Says an English answer again in Hinglish. The model thinks far better in English,
+    /// so it answers there first and only then changes the language.
+    fn in_hinglish(&self, reply: i64, text: &str) -> R<String> {
+        self.step(reply, "Hinglish mein likh rahi hoon…");
+        let m = self.installed(DESI).ok_or("NEED:text")?.0;
+        let mut out = String::new();
+        self.with_model(reply, m, |c| {
+            let mut told: Vec<String> = vec![];
+            for (i, line) in text.split('\n').enumerate() {
+                if i > 0 {
+                    out.push('\n');
+                    (self.emit)("token", json!({"id": reply, "text": "\n"}));
+                }
+                // one sentence at a time: in a long piece the model loses its way
+                for (k, part) in photo::sentences(line).into_iter().enumerate() {
+                    if k > 0 {
+                        out.push(' ');
+                        (self.emit)("token", json!({"id": reply, "text": " "}));
+                    }
+                    let words = part.split_whitespace().count();
+                    // sums, formulas and headings stay as they are
+                    if words < 4 || part.trim_start().starts_with(['|', '`', '$']) || part.chars().filter(|c| c.is_alphabetic()).count() * 2 < part.chars().count() {
+                        out += part;
+                        (self.emit)("token", json!({"id": reply, "text": part}));
+                        continue;
+                    }
+                    let ask = format!("Rewrite in Hinglish the way Indian students chat: Hindi words in English letters, keep science words, names and numbers in English. Write only the new line.\nExample: Plants make their own food using sunlight. -> Plants sunlight ki madad se apna khana khud banate hain.\nExample: Iron rusts when it meets air and water. -> Iron ko hawa aur paani mile toh us par rust lag jaata hai.\nExample: The ship sank because it hit an iceberg at night. -> Ship isliye doobi kyunki woh raat ko iceberg se takra gayi.\nExample: Light is faster than sound, so we see it first. -> Light sound se tez hai, isliye woh pehle dikhti hai.\nNow: {part} ->");
+                    let p = c.params.turn("user", &ask) + &c.params.answer_start();
+                    let mut o = String::new();
+                    c.generate(&p, (words * 4 + 24) as i32, Some(0.0), &mut |ev| {
+                        if let Event::Text(t) = ev {
+                            if o.is_empty() && t.trim().is_empty() {
+                                return self.stop.load(SeqCst);
+                            }
+                            // one line only, and never Devanagari on the screen
+                            if t.contains('\n') {
+                                return true;
+                            }
+                            o += &hindi::latin(t);
+                        }
+                        self.stop.load(SeqCst)
+                    })?;
+                    if self.stop.load(SeqCst) {
+                        return Ok(());
+                    }
+                    let o = o.trim().trim_start_matches("->").trim().to_string();
+                    // a line that lost its numbers is not to be trusted, and one that was already said is not said again
+                    let digits = |s: &str| s.chars().filter(char::is_ascii_digit).count();
+                    let o = if o.is_empty() || digits(&o) < digits(part) { part.to_string() } else { o };
+                    if told.contains(&o) {
+                        continue;
+                    }
+                    out += &o;
+                    (self.emit)("token", json!({"id": reply, "text": o}));
+                    told.push(o);
+                }
+            }
+            Ok(())
+        })?;
+        Ok(out)
+    }
+
     /// Loads the chat model if needed. On phones with less memory, only one engine stays loaded.
     fn with_chat<T>(&self, id: i64, f: impl FnOnce(&mut engine::Chat) -> R<T>) -> R<T> {
         self.with_model(id, self.best("chat").ok_or("NEED:text")?, f)
@@ -1178,13 +1298,97 @@ impl App {
         let mut lang = self.lang_of(&asked);
         let in_hindi = hindi::has_deva(&asked) || hindi::is_hinglish(&asked);
         let (style, question) = self.style_of(chat, user, &question);
+        // a photo of a book or a notebook: read the question first, then solve what was read
+        let mut question = question;
+        let mut read = None;
+        let mut checked: Option<solve::Solved> = None;
+        let mut hint: Option<String> = None;
+        if let Some(f) = self.photo_for(chat, user, &asked) {
+            if self.installed(DESI).is_none() || !self.eyes().exists() {
+                // the phone's own text reader is enough for a clear sum; anything else needs eyes
+                if let Some(s) = solve::solve(&question) {
+                    return self.save_answer(reply, &if lang.is_hi() { tutor::worked_hi(&s, style) } else { tutor::worked(&s, style) }, &json!({"solved": s.topic}));
+                }
+                let t = if lang.is_hi() { "Photo se sawaal samajhne ke liye mujhe **Advanced** chahiye. Ek baar download kar lo, phir bina internet ke bhi chalega." } else { "To understand questions in a photo I need **Advanced**. You download it once, then it works without internet." };
+                return self.save_answer(reply, t, &json!({"need": DESI}));
+            }
+            if photo::checks(&asked) {
+                self.step(reply, "Reading the working…");
+                let t = photo::tidy(&self.see(reply, &f, "Write out the working in this photo exactly as written, line by line. Write only that.", 420, false)?)?;
+                if self.stop.load(SeqCst) {
+                    return self.save_answer(reply, "", &json!({"stopped": true}));
+                }
+                if let Some(v) = check::check(&t) {
+                    return self.save_answer(reply, &check::words(&v, lang.is_hi()), &json!({"read": t, "solved": "Checked"}));
+                }
+                // not something exact maths can judge: say what was read, and be honest about it
+                let say = if lang.is_hi() { "Maine jo padha woh upar hai, par ise pakka check nahi kar paayi. Ek hi sawaal ka saaf photo lo, har line alag dikhe, ya line yahan type kar do." } else { "What I read is above, but I couldn’t check it for certain. Take a clear photo of just one question with each line apart, or type the lines here." };
+                return self.save_answer(reply, say, &json!({"read": t}));
+            }
+            if photo::about_it(&asked) {
+                self.step(reply, "Looking at the photo…");
+                let t = self.see(reply, &f, &format!("{} Be brief and correct. If you can't read a part, say so.", clean(&asked)), 500, !lang.is_hi())?;
+                let t = photo::plain(&t);
+                if self.stop.load(SeqCst) {
+                    return self.save_answer(reply, "", &json!({"stopped": true}));
+                }
+                let t = if lang.is_hi() { self.in_hinglish(reply, &t)? } else { t };
+                return self.save_answer(reply, &t, &json!({"looked": true}));
+            }
+            self.step(reply, "Reading the photo…");
+            let mut t = photo::tidy(&self.see(reply, &f, &photo::copy_ask(&asked), 420, false)?)?;
+            // "… is called" needs its choices: ask for them by name
+            if photo::unfinished(&t) && !self.stop.load(SeqCst) {
+                let n = photo::number(&asked).filter(|n| n != "last").map_or("the question".into(), |n| format!("question {n}"));
+                let more = photo::one_question(&self.see(reply, &f, &format!("Copy {n} with all of its options (A), (B), (C) and (D)."), 260, false)?);
+                if let Ok(m) = photo::tidy(&more) {
+                    if photo::has_options(&m) {
+                        t = m;
+                    }
+                }
+            }
+            if self.stop.load(SeqCst) {
+                return self.save_answer(reply, "", &json!({"stopped": true}));
+            }
+            question = photo::unnumbered(&t).to_string();
+            meta["read"] = json!(t);
+            self.step(reply, "Solving it…");
+            // the exact solver never slips; with options it can't tell which letter is right
+            if photo::has_options(&question) {
+                if let Some(s) = solve::solve(photo::stem(&question)) {
+                    // the exact answer is one of the choices: nothing is left to guess
+                    if let Some(o) = photo::pick(&question, &s.answer, s.title.starts_with("Direction co")) {
+                        let w = if lang.is_hi() { tutor::worked_hi(&s, style) } else { tutor::worked(&s, style) };
+                        let t = if lang.is_hi() { format!("**Sahi option: {o}**\n\n{w}") } else { format!("**The right option is {o}**\n\n{w}") };
+                        return self.save_answer(reply, &t, &json!({"solved": s.topic, "read": question}));
+                    }
+                    hint = Some(s.answer);
+                }
+            }
+            let exact = if photo::has_options(&question) { None } else { solve::solve(&question) };
+            if let Some(s) = exact {
+                // a story can be misunderstood, so there the model works it out as well and the two must agree
+                let sure = ["Algebra", "Calculus", "Numbers", "Matrices", "Vectors"].contains(&s.topic) || question.split_whitespace().count() < 9;
+                if !sure {
+                    checked = Some(s);
+                } else {
+                    return self.save_answer(reply, &if lang.is_hi() { tutor::worked_hi(&s, style) } else { tutor::worked(&s, style) }, &json!({"solved": s.topic, "read": t}));
+                }
+            }
+            read = Some(t);
+        }
         // exact answers and ready lessons come first: they are instant and don't guess
-        if self.chat_docs(chat, user)?.is_empty() && self.quick(reply, &asked, lang, &question, style, research, again)? {
+        if read.is_none() && self.chat_docs(chat, user)?.is_empty() && self.quick(reply, &asked, lang, &question, style, research, again)? {
             return Ok(());
         }
+        if lang.is_hi() && read.is_none() && !research && !again && style != lesson::Style::Caveman && self.chat_docs(chat, user)?.is_empty() {
+            if let Some(t) = lesson::told(&asked) {
+                return self.save_answer(reply, t, &json!({"solved": "Lesson"}));
+            }
+        }
         if lang.is_hi() && !self.speaks_hindi() {
-            if in_hindi && self.chat_docs(chat, user)?.is_empty() {
-                let t = "Is sawaal ka achha jawab dene ke liye mujhe **Advanced** chahiye. Ek baar download kar lo (1.2 GB), phir bina internet ke bhi chalega.\n\nAbhi ke liye main yeh sab kar sakta hoon:\n- School topics: “gravity samjhao”, “samvidhan kya hai”\n- Maths: “2x + 3 = 7 solve karo”\n- Video, notes, slides, quiz: “magnets par video banao”";
+            if in_hindi && read.is_none() && self.chat_docs(chat, user)?.is_empty() {
+                let t = "Is sawaal ka achha jawab dene ke liye mujhe **Advanced** chahiye. Ek baar download kar lo (1.6 GB), phir bina internet ke bhi chalega.\n\nAbhi ke liye main yeh sab kar sakta hoon:\n- School topics: “gravity samjhao”, “samvidhan kya hai”\n- Maths: “2x + 3 = 7 solve karo”\n- Video, notes, slides, quiz: “magnets par video banao”";
                 return self.save_answer(reply, t, &json!({"need": DESI}));
             }
             lang = hindi::Lang::English;
@@ -1192,7 +1396,18 @@ impl App {
         if self.active("chat").is_none() {
             return self.no_chat_yet(reply);
         }
-        let mut sent = clean(if in_hindi { &asked } else { &question });
+        let work = (read.is_some() || self.smart()) && (solve::is_hard(&question) || question.chars().filter(char::is_ascii_digit).count() > 1 || question.contains(['=', '∫', '√', '²']));
+        let mut sent = clean(if in_hindi && read.is_none() { &asked } else { &question });
+        if read.is_some() {
+            let letter = if photo::has_options(&question) { " with the letter of the right option" } else { "" };
+            sent = if work { format!("{sent}\n\nSolve this for a school student. Show the steps briefly, then give the final answer{letter}. Check your answer before you finish.") } else { format!("{sent}\n\nAnswer this school question{letter}, correctly and briefly, with the reason.") };
+        }
+        if let Some(h) = hint {
+            sent = format!("{sent}\n\nWorked out exactly, the answer is: {h}.  Pick the option that says the same.");
+        }
+        if let Some(k) = lesson::known(&question).filter(|_| !work && !self.chat_docs(chat, user).is_ok_and(|d| !d.is_empty())) {
+            sent = format!("From the textbook: {k}\n\nQuestion: {sent}");
+        }
 
         // files attached anywhere in this chat stay available to later questions
         let docs = self.chat_docs(chat, user)?;
@@ -1227,15 +1442,27 @@ impl App {
                 meta["fact"] = json!({"title": p.title, "article": p.article});
             }
         }
-        if lang.is_hi() {
+        // The model is far better in English. It answers there first, and that is then said again in Hinglish.
+        // Working stays in simple English, the way it is written in an exam: changing it could spoil a number.
+        let twice = lang.is_hi() && !work && style != lesson::Style::Caveman;
+        if lang.is_hi() && !work && !twice {
             sent += "\n\n(Jawab Hinglish mein do, English letters mein.)";
+        } else if twice {
+            sent += "\n\n(Answer in simple English, correctly, in at most 90 words.)";
         }
         lock(&self.db).execute("UPDATE messages SET meta=json_set(meta,'$.sent',?) WHERE id=?", params![sent, user]).map_err(e)?;
         if meta["sources"].is_array() || meta["fact"].is_object() {
             (self.emit)("sources", json!({"id": reply, "meta": meta}));
         }
 
-        let system = self.system(chat, style, lang);
+        let mut system = self.system(chat, style, if twice { hindi::Lang::English } else { lang });
+        if twice || read.is_some() {
+            system = format!("You are Wren, a friendly school teacher in India. Answer the question directly in two to five short sentences of simple English. Give the real reason. Only correct facts; if you are not sure, say so.{}", if style == lesson::Style::Kid { " Explain it so a six-year-old understands." } else { "" });
+        }
+        // sums go wrong when the answer has to come before the working
+        if work {
+            system = "You are Wren, a careful school teacher in India. Work it out step by step in simple English, one short step per line, and only then give the final answer on its own line in bold. Use plain signs like x², √ and 1/2, not LaTeX.".into();
+        }
         let mut history: Vec<(String, String, String)> = {
             let db = lock(&self.db);
             let mut s = db
@@ -1301,7 +1528,7 @@ impl App {
             self.step(reply, if style == lesson::Style::Caveman { "Me thinking…" } else { "Thinking…" });
             let mut started = false;
             let mut n = 0;
-            c.generate(&prompt, most, None, &mut |ev| {
+            c.generate(&prompt, most, if work { Some(0.0) } else { None }, &mut |ev| {
                 match ev {
                     Event::Text(t) if thinks && !out.contains("</think>") => {
                         out.push_str(t);
@@ -1316,7 +1543,7 @@ impl App {
                     Event::Text(t) if !t.is_empty() => {
                         out.push_str(t);
                         started = true;
-                        if style != lesson::Style::Caveman {
+                        if style != lesson::Style::Caveman && !twice {
                             (self.emit)("token", json!({"id": reply, "text": hindi::latin(&t)}));
                         }
                     }
@@ -1338,11 +1565,19 @@ impl App {
         if style == lesson::Style::Caveman {
             out = teach::caveman_answer(&out);
         }
+        if work || read.is_some() {
+            out = photo::plain(&out);
+        }
+        if twice && end != End::Stopped && !out.trim().is_empty() {
+            out = self.in_hinglish(reply, out.trim())?;
+        }
         if end == End::Length {
             meta["cut"] = json!(true);
         }
         if end == End::Stopped {
             meta["stopped"] = json!(true);
+        } else if let Some(s) = checked.filter(|s| photo::agree(&s.answer, &out)) {
+            meta["solved"] = json!(s.topic); // two different ways gave the same answer
         } else if solve::looks_like_a_sum(&question) && docs.is_empty() {
             meta["unsure"] = json!(true);
         }

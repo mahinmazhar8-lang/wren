@@ -169,71 +169,34 @@ impl App {
         if !self.wants_own() || lines.is_empty() {
             return (false, None);
         }
-        if lang.is_hi() {
-            if style == Style::Caveman || !lines.iter().all(|l| recorded::covers(l)) {
-                return (false, None);
-            }
-            let ready = lock(&self.recorded).as_ref().is_some_and(|p| lines.iter().all(|l| p.has(l)));
-            return (ready, (!ready).then_some("lessons"));
-        }
-        let ready = self.setting("voice_ready").as_deref() == Some("yes") && voice::FILES.iter().all(|f| self.voice_dir().join(format!("{f}.onnx")).exists());
+        let _ = (lang, style);
+        let ready = self.voice_here();
         (ready, (!ready).then_some("voice"))
     }
-    /// The voice to offer before making this video, if one would help and isn't here.
-    pub(crate) fn voice_for_video(&self, chat: Option<i64>, typed: &str) -> Option<&'static str> {
-        let lang = self.lang_of(typed);
-        if !lang.is_hi() {
-            return self.own_voice(lang, Style::Normal, &["Hello."]).1;
-        }
-        let chat = chat.unwrap_or(-1);
-        let (style, rest) = self.style_of(chat, i64::MAX, typed);
-        let topic = tutor::wants(&rest).map(|w| w.1).unwrap_or_else(|| tutor::topic(&rest));
-        let topic = if topic.trim().is_empty() { self.talked_about(chat, i64::MAX)? } else { topic };
-        if solve::solve(&topic).is_some() {
-            return None;
-        }
-        let script = tutor::script(&lesson::find_for(&topic, lang)?, style);
-        self.own_voice(lang, style, &script.iter().map(|b| b.say.as_str()).collect::<Vec<_>>()).1
+    pub(crate) fn voice_here(&self) -> bool {
+        self.setting("voice_ready").as_deref() == Some("live") && voice::FILES.iter().all(|f| self.voice_dir().join(format!("{}.onnx", f.0)).exists())
     }
-    /// The recorded lessons, kept beside the models. The name changes with the recordings.
-    pub(crate) fn lessons_file(&self) -> PathBuf {
-        self.dir.join("models").join(format!("lesson-voice-{}.bin", &recorded::sha()[..12]))
+    /// The voice to offer before making this video, if it isn't here.
+    pub(crate) fn voice_for_video(&self, _chat: Option<i64>, typed: &str) -> Option<&'static str> {
+        self.own_voice(self.lang_of(typed), Style::Normal, &["Hello."]).1
     }
-    pub(crate) fn open_lessons(&self) {
-        *lock(&self.recorded) = recorded::Pack::open(&self.lessons_file()).ok();
+    fn girl(&self) -> usize {
+        self.setting("girl").and_then(|g| g.parse().ok()).unwrap_or(voice::FIRST)
     }
-    /// Fetches the recorded lessons. Resumes where it stopped.
-    pub(crate) fn get_lessons(self: &Arc<Self>, shown: &str, base: u64, flag: &AtomicBool) -> R<bool> {
-        let (to, size) = (self.lessons_file(), recorded::size());
-        let part = self.dir.join("models").join("lesson-voice.part");
-        self.need_space(size)?;
-        if shown == "lessons" {
-            self.track(shown, |t| t.total = size);
-        }
-        {
-            let mut meter = self.meter(shown, base, flag);
-            if let net::Got::Paused = net::download(&recorded::url(), &part, size, &recorded::sha(), &mut meter)? {
-                return Ok(false);
-            }
-        }
-        // recordings from an earlier version of the app
-        for f in fs::read_dir(self.dir.join("models")).map_err(e)?.flatten() {
-            let n = f.file_name().to_string_lossy().into_owned();
-            if n.starts_with("lesson-voice-") {
+    /// Voices from earlier versions of the app only take up room now.
+    pub(crate) fn drop_old_voices(&self) {
+        let dir = self.dir.join("models");
+        let _ = fs::remove_dir_all(dir.join("voice"));
+        for f in fs::read_dir(dir).into_iter().flatten().flatten() {
+            if f.file_name().to_string_lossy().starts_with("lesson-voice") {
                 let _ = fs::remove_file(f.path());
             }
         }
-        fs::rename(&part, &to).map_err(e)?;
-        *lock(&self.recorded) = Some(recorded::Pack::open(&to)?);
-        Ok(true)
     }
     pub(crate) fn voice_dir(&self) -> PathBuf {
-        self.dir.join("models").join("voice")
+        self.dir.join("models").join("voice-live")
     }
-    pub(crate) fn speak(&self, text: &str, style: Style, lang: Lang, stop: &dyn Fn() -> bool) -> R<Option<video::Track>> {
-        if lang.is_hi() {
-            return Ok(lock(&self.recorded).as_ref().and_then(|p| p.say(text, style)));
-        }
+    pub(crate) fn speak(&self, text: &str, style: Style, lang: Lang, pace: f64, stop: &dyn Fn() -> bool) -> R<Option<video::Track>> {
         if self.ram < KEEP_BOTH {
             *lock(&self.engines) = Engines::default();
         }
@@ -241,7 +204,9 @@ impl App {
         if s.is_none() {
             *s = Some(voice::Speech::load(&self.voice_dir())?);
         }
-        s.as_mut().unwrap().say(&voice::feel(text), style, stop)
+        let v = s.as_mut().unwrap();
+        v.pace = pace;
+        v.say(text, style, lang, self.girl(), stop)
     }
     /// Reading an answer aloud: what to say, a breath at a time.
     pub(crate) fn voice_plan(&self, md: &str) -> Value {
@@ -249,13 +214,7 @@ impl App {
         let lang = voice_lang(md);
         let lines = spoken_lines(md);
         let (own, get) = self.own_voice(lang, Style::Normal, &lines.iter().map(|l| l.0.as_str()).collect::<Vec<_>>());
-        let v: Vec<Value> = if !own {
-            vec![]
-        } else if lang.is_hi() {
-            lines.iter().map(|l| json!({"text": l.0, "hindi": true})).collect()
-        } else {
-            lines.iter().flat_map(|l| voice::breaths(&l.0)).map(|t| json!({"text": t})).collect()
-        };
+        let v: Vec<Value> = if own { lines.iter().flat_map(|l| voice::breaths(&l.0)).map(|t| json!({"text": t, "hindi": lang.is_hi()})).collect() } else { vec![] };
         json!({"own": own, "lines": v, "get": get})
     }
     pub(crate) fn voice_line(&self, a: &Value) -> R<Value> {
@@ -263,47 +222,41 @@ impl App {
             return Ok(Value::Null);
         }
         let style = match a["style"].as_str() { Some("caveman") => Style::Caveman, Some("kid") => Style::Kid, _ => Style::Normal };
-        let t = self.speak(a["text"].as_str().unwrap_or(""), style, if a["hindi"] == true { Lang::Hinglish } else { Lang::English }, &|| self.hush.load(SeqCst))?;
+        let t = self.speak(a["text"].as_str().unwrap_or(""), style, if a["hindi"] == true { Lang::Hinglish } else { Lang::English }, 1.0, &|| self.hush.load(SeqCst))?;
         Ok(t.map_or(Value::Null, |t| json!(base64::engine::general_purpose::STANDARD.encode(t.to_wav()))))
     }
 
     /// Fetches the voice, file by file. Resumes where it stopped.
-    pub(crate) fn get_voice(self: &Arc<Self>, flag: &AtomicBool) -> R<bool> {
+    pub(crate) fn get_voice(self: &Arc<Self>, shown: &str, base: u64, flag: &AtomicBool) -> R<bool> {
         let dir = self.voice_dir();
         fs::create_dir_all(&dir).map_err(e)?;
-        let all = net::list(voice::REPO)?;
-        let mut want = vec![];
-        for f in voice::FILES {
-            for end in ["onnx", "onnx_data"] {
-                let name = format!("{f}.{end}");
-                want.push((all.iter().find(|r| r.path == format!("onnx/{name}")).cloned().ok_or("That voice is no longer offered.")?, name));
-            }
+        self.need_space(voice::SIZE)?;
+        if shown == "voice" {
+            self.track("voice", |t| t.total = voice::SIZE);
         }
-        let total: u64 = want.iter().map(|w| w.0.size).sum();
-        self.need_space(total)?;
-        self.track("voice", |t| t.total = total);
-        let mut base = 0;
-        for (r, name) in want {
-            let (to, part) = (dir.join(&name), dir.join(format!("{name}.part")));
-            if fs::metadata(&to).map(|m| m.len()).ok() != Some(r.size) {
-                let mut meter = self.meter("voice", base, flag);
-                if let net::Got::Paused = net::download(&net::file_url(voice::REPO, &r.path), &part, r.size, &r.sha, &mut meter)? {
+        let mut done = base;
+        for (name, size, sha) in voice::FILES {
+            let (to, part) = (dir.join(format!("{name}.onnx")), dir.join(format!("{name}.part")));
+            if fs::metadata(&to).map(|m| m.len()).ok() != Some(size) {
+                let mut meter = self.meter(shown, done, flag);
+                if let net::Got::Paused = net::download(&voice::url(name), &part, size, sha, &mut meter)? {
                     return Ok(false);
                 }
                 drop(meter);
                 fs::rename(&part, &to).map_err(e)?;
             }
-            base += r.size;
+            done += size;
         }
         // it has to say something here before it is trusted
-        self.track("voice", |t| t.state = "check");
+        self.track(shown, |t| t.state = "check");
         self.hush.store(false, SeqCst);
         let mut s = voice::Speech::load(&dir)?;
-        let ok = s.say("Hello! I am ready.", Style::Normal, &|| false)?.is_some_and(|t| t.seconds() > 0.5);
+        let ok = s.say("Hello! I am ready.", Style::Normal, Lang::English, self.girl(), &|| false)?.is_some_and(|t| t.seconds() > 0.5);
         if !ok {
             return Err("The voice doesn’t work on this phone.".into());
         }
-        self.set("voice_ready", "yes")?;
+        self.set("voice_ready", "live")?;
+        self.track(shown, |t| t.state = "get");
         Ok(true)
     }
 
@@ -396,6 +349,10 @@ impl App {
         }
         if let Some(s) = solve::solve(&topic) {
             return Ok(if lang.is_hi() { tutor::solved_lesson_hi(&s, seed(), lang) } else { tutor::solved_lesson(&s, seed()) });
+        }
+        // A film explains one way of doing it from start to end. If that way might be wrong, it's better not made.
+        if solve::is_a_task(&topic) {
+            return Err(if lang.is_hi() { "Yeh sawaal main pakka solve nahi kar paayi, isliye iska video nahi banaungi. Galat video se achha hai koi video nahi. Ise chat mein poochho, ya sawaal poora likho." } else { "I couldn’t work this one out for certain, so I won’t make a video of it: no video is better than a wrong one. Ask it in the chat, or type the whole question." }.into());
         }
         if let Some(l) = lesson::find_for(&topic, lang) {
             return Ok(l);
@@ -506,13 +463,14 @@ impl App {
                 let script = tutor::script(&l, style);
                 let own = self.own_voice(lang, style, &script.iter().map(|b| b.say.as_str()).collect::<Vec<_>>()).0;
                 let phone = lock(&self.voice).clone().unwrap_or_else(|| Arc::new(|_, _| false));
-                let share = if own && !lang.is_hi() { 0.8 } else if own { 0.03 } else { 0.25 };
+                let share = if own { 0.4 } else { 0.25 };
                 // Everything that needs the chat model is done. From here the film is made in the background:
                 // other chats go on, and only this film's own flag stops it.
                 let halt = self.start_film(chat, reply, &l.title);
                 let voice: tutor::Voice = if own {
                     let (me, halt) = (self.clone(), halt.clone());
-                    Arc::new(move |l, out| match me.speak(l.text, style, lang, &|| halt.load(SeqCst)) {
+                    let pace = if l.worked { voice::CAREFUL } else { 1.0 };
+                    Arc::new(move |l, out| match me.speak(l.text, style, lang, pace, &|| halt.load(SeqCst)) {
                         Ok(Some(t)) => fs::write(out, t.to_wav()).is_ok(),
                         Ok(None) => false,
                         Err(_) => phone(l, out),

@@ -24,6 +24,7 @@ serde_json = "1"
 sha2 = { version = "0.10", features = ["asm"] }
 tiny-skia = { version = "0.12", default-features = false, features = ["std", "simd"] }
 ttf-parser = "0.25"
+unicode-normalization = "0.1"
 ureq = { version = "3", features = ["json"] }
 zip = { version = "2", default-features = false, features = ["deflate"] }
 

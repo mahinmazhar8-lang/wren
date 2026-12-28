@@ -147,6 +147,21 @@ impl Chat {
     }
 }
 
+impl Chat {
+    /// Looks at a photo. `prompt` has "<__media__>" where the photo goes.
+    pub fn see(&mut self, eyes: &std::path::Path, photo: &[u8], prompt: &str, max: i32, f: &mut dyn FnMut(Event) -> bool) -> R<End> {
+        type F = unsafe extern "C" fn(*mut c_void, *const c_char, *const u8, c_int, *const u8, c_int, c_int, c_int, Cb, *mut c_void, *mut u8, c_int) -> c_int;
+        let e = CString::new(eyes.to_string_lossy().as_bytes()).map_err(|e| e.to_string())?;
+        let mut sink = Sink { f, partial: vec![] };
+        let mut err = [0u8; 512];
+        let rc = unsafe {
+            let g = self.lib.get::<F>(b"wren_chat_see\0").map_err(|e| e.to_string())?;
+            g(self.h, e.as_ptr(), photo.as_ptr(), photo.len() as c_int, prompt.as_ptr(), prompt.len() as c_int, max, device::threads(), relay, &mut sink as *mut _ as *mut c_void, err.as_mut_ptr(), 512)
+        };
+        end(rc, &err)
+    }
+}
+
 impl Drop for Chat {
     fn drop(&mut self) {
         unsafe {
