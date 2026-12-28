@@ -4,6 +4,8 @@ Ads come from Google AdMob, on Android only.
 
 A banner sits in a strip at the top of the chat from the first message on, and hides on every other screen. `src-tauri/gen/android/app/src/main/java/app/wren/mobile/Ads.kt` explains why it is there: AdMob warns against ads beside a chat text box, ads that move, and ads that push content around.
 
+Ads need the internet. They start by themselves when the phone comes online, without restarting the app, and leave no gap when it is offline. Nothing is requested before the person accepts the terms.
+
 After one finished reply in four, a small picture ad also appears under the reply. It is only shown while nothing on the page moves. Because children use Wren, ads are requested as child-directed with a G rating; Google Play's Families policy asks for this.
 
 The IDs in `src-tauri/gen/android/admob.properties` are Google's public test IDs, which show "Test Ad" and earn nothing. To earn money:

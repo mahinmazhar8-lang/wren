@@ -255,11 +255,13 @@ function liveBody(m, l) {
 // message, so from the moment Wren starts thinking, and hides on every other screen.
 let stripOn = null;
 function adStrip() {
-  const on = view.name === 'chat' && S.msgs.length > 0;
+  const on = view.name === 'chat' && S.msgs.length > 0 && navigator.onLine;
   if (on === stripOn) return;
   stripOn = on;
   native('ads_show', { on })?.catch?.(() => {});
 }
+// If Google had no ad to give, ask again a minute later. This does nothing while one is showing.
+setInterval(() => { if (stripOn && navigator.onLine && !document.hidden && !$('.shell.full')) native('ads_show', { on: true })?.catch?.(() => {}); }, 60000);
 // A small Google picture ad after one finished reply in four. The page keeps a labelled space for it, and the
 // native ad is shown there only while nothing moves (see Ads.kt).
 const EVERY = 4;
@@ -959,6 +961,9 @@ function dailyCheck() {
   if (navigator.onLine && S.state.settings.auto_update !== 'off' && Date.now() - (localStorage.checked || 0) > 20 * 36e5) checkUpdates().catch(() => {});
 }
 window.addEventListener('online', dailyCheck);
+// Ads need the internet: they come by themselves when the phone is online, and leave no gap when it isn't.
+window.addEventListener('online', () => { if (agreed()) { startAds(); stripOn = null; adStrip(); } });
+window.addEventListener('offline', () => { noCard(); adStrip(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.state) dailyCheck(); });
 
 /** The built-in chat model sits packed inside the app; unpack it when there is no better one. */

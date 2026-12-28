@@ -73,8 +73,6 @@ class WrenPlugin(private val activity: Activity) : Plugin(activity) {
   private var films = 0
   @Volatile private var front = true
 
-  override fun onResume() { super.onResume(); front = true }
-  override fun onPause() { super.onPause(); front = false }
 
   /** A video starts or ends. Called from Rust, so it works while the page is asleep. */
   @Command
@@ -192,9 +190,9 @@ class WrenPlugin(private val activity: Activity) : Plugin(activity) {
       ?: invoke.reject("Ads are not available.")
   }
 
-  override fun onPause(activity: AppCompatActivity) { ads?.pause() }
+  override fun onPause(activity: AppCompatActivity) { front = false; ads?.pause() }
 
-  override fun onResume(activity: AppCompatActivity) { ads?.resume() }
+  override fun onResume(activity: AppCompatActivity) { front = true; ads?.resume() }
 
   override fun onDestroy(activity: AppCompatActivity) {
     ads?.clear()
