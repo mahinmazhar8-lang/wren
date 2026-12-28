@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1
+
+- Ads start by themselves when the phone comes online, and leave no gap when it is offline
+
 ## 1.2.0
 
 - Hinglish: 109 lessons, two of them worked Class 12 problems, maths steps, videos, notes, slides and quizzes, in English letters

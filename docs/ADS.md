@@ -8,7 +8,7 @@ Ads need the internet. They start by themselves when the phone comes online, wit
 
 After one finished reply in four, a small picture ad also appears under the reply. It is only shown while nothing on the page moves. Because children use Wren, ads are requested as child-directed with a G rating; Google Play's Families policy asks for this.
 
-The IDs in `src-tauri/gen/android/admob.properties` are Google's public test IDs, which show "Test Ad" and earn nothing. To earn money:
+The IDs in `src-tauri/gen/android/admob.properties` belong to Wren. If you build your own version, replace them with your own:
 
 1. In [AdMob](https://apps.admob.com), add the app (Android) and create two **Banner** ad units, one for the strip and one for the picture ad. Set its refresh to 60 seconds or more; AdMob allows 30 to 150.
 2. Under Privacy & messaging, create the European consent message. Without it, no ads show in Europe and the UK.

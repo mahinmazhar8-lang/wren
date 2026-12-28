@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img alt="Version 1.2.0" src="https://img.shields.io/badge/version-1.2.0-0f6157"></a>
+  <a href="CHANGELOG.md"><img alt="Version 1.2.1" src="https://img.shields.io/badge/version-1.2.1-0f6157"></a>
   <img alt="Android 9 or newer" src="https://img.shields.io/badge/Android-9%2B-0f6157">
   <img alt="Works offline" src="https://img.shields.io/badge/works-offline-0f6157">
   <a href="../../actions/workflows/test.yml"><img alt="Tests" src="https://github.com/mahinmazhar8-lang/wren/actions/workflows/test.yml/badge.svg"></a>
@@ -80,7 +80,7 @@ Wren is an Android app. The file downloads on any device, but iPhones, Windows a
 | `voice/` | The recorded lesson voice the app downloads |
 | `core/catalog.json` | The models Wren can download |
 | `starter/` | The small chat model, for builds that pack it in (fetched by `scripts/fetch-engines.sh`, not kept in the source) |
-| `src-tauri/gen/android/admob.properties` | Your AdMob IDs |
+| `src-tauri/gen/android/admob.properties` | The AdMob IDs. Use your own if you build your own version |
 | `ui/ads/` | Your own ads, if you ever sell them yourself (empty now) |
 | `native/` | Small C++ bridges to [llama.cpp](https://github.com/ggml-org/llama.cpp) and [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp) |
 | `ui/` | The interface: plain HTML, CSS and JavaScript |
