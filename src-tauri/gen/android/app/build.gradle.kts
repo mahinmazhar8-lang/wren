@@ -64,8 +64,10 @@ android {
         }
         getByName("release") {
             signingConfig = signingConfigs.findByName("release")
+            // Not shrunk: shrinking saves a few MB, but it removed classes that libraries make by name,
+            // and the app then stopped as soon as it opened.
             optimization {
-               enable = true
+               enable = false
             }
             proguardFiles(
                 *fileTree(".") {

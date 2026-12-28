@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.2
+
+- Fixed: the app closed as soon as it was opened
+- Fixed: the app could close when a video was cancelled or finished very quickly
+
 ## 1.2.1
 
 - Ads start by themselves when the phone comes online, and leave no gap when it is offline

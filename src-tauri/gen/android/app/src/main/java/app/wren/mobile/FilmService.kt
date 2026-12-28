@@ -26,7 +26,16 @@ class FilmService : Service() {
     } catch (_: Exception) {
       stopSelf()
     }
+    // Android stops the whole app if a service is ended before it has shown its notification,
+    // so a video that is over already ends it from here.
+    up = true
+    if (!wanted) stopSelf()
     return START_NOT_STICKY
+  }
+
+  override fun onDestroy() {
+    up = false
+    super.onDestroy()
   }
 
   override fun onTimeout(startId: Int) = stopSelf()
@@ -34,6 +43,10 @@ class FilmService : Service() {
   companion object {
     private const val WORKING = "working"
     private const val READY = "ready"
+
+    // both are only touched on the main thread
+    private var wanted = false
+    private var up = false
 
     private fun note(c: Context, channel: String, title: String, text: String): Notification.Builder {
       val m = c.getSystemService(NotificationManager::class.java)
@@ -46,13 +59,15 @@ class FilmService : Service() {
     }
 
     fun start(c: Context, name: String) {
+      wanted = true
       try {
         c.startForegroundService(Intent(c, FilmService::class.java).putExtra("name", name))
       } catch (_: Exception) { /* not allowed right now: the video is still made while the app is open */ }
     }
 
     fun stop(c: Context) {
-      c.stopService(Intent(c, FilmService::class.java))
+      wanted = false
+      if (up) c.stopService(Intent(c, FilmService::class.java))
     }
 
     fun ready(c: Context, id: Int, name: String) {

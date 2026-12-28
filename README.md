@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img alt="Version 1.2.1" src="https://img.shields.io/badge/version-1.2.1-0f6157"></a>
+  <a href="CHANGELOG.md"><img alt="Version 1.2.2" src="https://img.shields.io/badge/version-1.2.2-0f6157"></a>
   <img alt="Android 9 or newer" src="https://img.shields.io/badge/Android-9%2B-0f6157">
   <img alt="Works offline" src="https://img.shields.io/badge/works-offline-0f6157">
   <a href="../../actions/workflows/test.yml"><img alt="Tests" src="https://github.com/mahinmazhar8-lang/wren/actions/workflows/test.yml/badge.svg"></a>
@@ -53,7 +53,7 @@ Plain English works too. You can also talk to it, or photograph a printed questi
 
 ## Install
 
-1. On your Android phone, download **[Wren.apk](https://github.com/mahinmazhar8-lang/wren/raw/main/download/Wren.apk)** (49 MB, Android 9 or newer, 64-bit).
+1. On your Android phone, download **[Wren.apk](https://github.com/mahinmazhar8-lang/wren/raw/main/download/Wren.apk)** (56 MB, Android 9 or newer, 64-bit).
 2. Open it and allow installing from your browser when Android asks.
 3. When it opens, Wren offers **Starter**: chat and its voice in one 188 MB download, which then works offline. Maths, lessons, notes and quizzes work without it.
 
