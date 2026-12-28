@@ -73,6 +73,7 @@ Plain English works too. You can also talk to it, or photograph a printed questi
 | --- | --- |
 | `core/` | Everything the app does, in Rust: chats, downloads, library search, research, choosing engines |
 | `core/assets/lessons.txt` | The lessons. Plain text: see [adding a lesson](docs/LESSONS.md) |
+| `voice/` | The recorded lesson voice the app downloads |
 | `core/catalog.json` | The starter and what the upgrade downloads |
 | `starter/` | The built-in chat model (fetched by `scripts/fetch-engines.sh`, not kept in the source) |
 | `src-tauri/gen/android/admob.properties` | Your AdMob IDs |

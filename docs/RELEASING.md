@@ -22,4 +22,4 @@ Phones only accept an update signed with the same key as the installed app. Keep
 
 ## The lesson voice
 
-The app downloads `wren-voice.bin` from the release named `voice-1` and checks its fingerprint against `core/assets/voice-list.bin`. Never replace that file. If the recordings change, publish a new release (`voice-2`) and change the address in `core/src/recorded.rs`.
+The app downloads `voice/wren-voice-1.bin` from this repository and checks its fingerprint against `core/assets/voice-list.bin`. Never change or move that file: installed apps depend on it. If the recordings change, add `voice/wren-voice-2.bin` and change the address in `core/src/recorded.rs`.

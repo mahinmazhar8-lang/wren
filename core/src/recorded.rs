@@ -4,7 +4,7 @@ use crate::{hindi, lesson::Style, video::{Track, RATE}, voice::breaths, R};
 use std::{collections::{HashMap, HashSet}, fs::File, io::{Read, Seek, SeekFrom}, path::Path, sync::{Mutex, OnceLock}};
 
 /// Where the recordings are published. The app checks the file against `sha()` before using it.
-const URL: &str = "https://github.com/mahinmazhar8-lang/wren/releases/download/voice-1/wren-voice.bin";
+const URL: &str = "https://raw.githubusercontent.com/mahinmazhar8-lang/wren/main/voice/wren-voice-1.bin";
 /// What the download holds: its size, its SHA-256, and the fingerprint of every line in it.
 static LIST: &[u8] = include_bytes!("../assets/voice-list.bin");
 
@@ -94,7 +94,7 @@ mod tests {
     use super::*;
     #[test]
     fn every_lesson_is_recorded() {
-        // the recordings themselves are not in the project; point WREN_VOICE at the file to check those too
+        // point WREN_VOICE at voice/wren-voice-1.bin to check the recordings themselves too
         let pack = std::env::var("WREN_VOICE").ok().map(|p| Pack::open(Path::new(&p)).unwrap());
         assert_eq!(sha().len(), 64);
         let mut n = 0;
