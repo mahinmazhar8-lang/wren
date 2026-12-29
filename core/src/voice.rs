@@ -19,6 +19,8 @@ pub fn url(name: &str) -> String {
 }
 /// How fast she explains a worked question.
 pub const CAREFUL: f64 = 0.88;
+/// And a lesson: slower than chatting, so there is time to look.
+pub const THEORY: f64 = 0.92;
 /// The girls to choose from, and the one people hear first.
 pub const GIRLS: usize = 5;
 pub const FIRST: usize = 2;

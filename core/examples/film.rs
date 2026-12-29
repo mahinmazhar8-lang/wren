@@ -12,9 +12,7 @@ fn main() {
     let voice: tutor::Voice = Arc::new(move |l, out| {
         let Some(me) = &me else { return false };
         let mut v = me.lock().unwrap();
-        if worked {
-            v.pace = voice::CAREFUL
-        }
+        v.pace = if worked { voice::CAREFUL } else { voice::THEORY };
         v.say(l.text, Style::Normal, lang, voice::FIRST, &|| false).unwrap().is_some_and(|t| std::fs::write(out, t.to_wav()).is_ok())
     });
     let (t, mut v, mut ready, mut parts) = (Instant::now(), 0.0, 0.0, vec![]);

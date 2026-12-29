@@ -184,7 +184,7 @@ fn seq(c: &[char], i: &mut usize, end: Option<char>) -> Vec<Bit> {
                 }
             }
             o.push(Over(bare(top), bare(under)));
-        } else if "+−-=×÷·<>≤≥≈→,;:|".contains(x) {
+        } else if "+−-=×÷·<>≤≥≈≠→,;:|".contains(x) {
             o.push(Sign(x));
         } else {
             match o.last_mut() {
@@ -318,7 +318,7 @@ fn said(w: &str) -> Say {
     }
 }
 fn sign(c: char) -> Say {
-    Say::Name(match c { '+' => "plus", '−' | '-' => "minus", '=' => "equal", '×' => "into", '÷' => "divided", '·' => "dot", '<' => "less", '>' => "greater", '≤' => "lesseq", '≥' => "greatereq", '≈' => "about", '→' => "so", _ => return Say::Quiet })
+    Say::Name(match c { '+' => "plus", '−' | '-' => "minus", '=' => "equal", '×' => "into", '÷' => "divided", '·' => "dot", '<' => "less", '>' => "greater", '≤' => "lesseq", '≥' => "greatereq", '≈' => "about", '≠' => "unequal", '→' => "so", _ => return Say::Quiet })
 }
 fn lay(v: &[Bit], fs: f32, c: u32) -> Laid {
     let mut o = Laid { toks: vec![], w: 0.0, up: fs * 0.72, down: fs * 0.2, ops: vec![] };

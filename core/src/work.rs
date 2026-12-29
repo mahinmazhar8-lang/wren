@@ -176,6 +176,57 @@ fn line(prev: Option<&str>, l: &str, first: bool) -> Step {
     Step { say: say(&format!("{e}{r}"), &format!("{h}{r}")), show: l.into(), ..Default::default() }
 }
 
+/// Small sums that show why a line is wrong: its answer put back into the line before.
+fn proof(all: &[String], i: usize, equation: bool, exact: Option<&Solved>) -> Vec<String> {
+    let l = &all[i];
+    // two numbers that are not the same
+    let v: Vec<(String, f64)> = l.split('=').filter_map(|p| amount(p).map(|x| (p.trim().to_string(), x))).collect();
+    if let Some(w) = v.windows(2).find(|w| !close(w[0].1, w[1].1)) {
+        let mut o = vec![];
+        for (t, x) in w {
+            if *t != num(*x) && t.chars().count() < 22 {
+                o.push(format!("{t} = {}", num(*x)));
+            }
+        }
+        o.push(format!("{} ≠ {}", num(w[0].1), num(w[1].1)));
+        return o;
+    }
+    if let (true, Some(p)) = (equation, i.checked_sub(1).map(|k| &all[k])) {
+        // what the wrong line says x is, put into the line before
+        let x = solve::roots(l.split(" or ").next().unwrap_or(l)).and_then(|r| r.first().copied());
+        if let (Some(x), Some((a, b))) = (x, p.split_once('=')) {
+            let f = |s: &str| std::panic::catch_unwind(|| read(s).map(|t| t.e())).ok().flatten();
+            if let (Some(a), Some(b)) = (f(a), f(b)) {
+                let mut c = vec![];
+                a.vars(&mut c);
+                b.vars(&mut c);
+                if let Some(c) = c.first() {
+                    let (m, n) = (a.at(*c, x), b.at(*c, x));
+                    if m.is_finite() && n.is_finite() && !close(m, n) {
+                        let short = |v: f64| num((v * 100.0).round() / 100.0);
+                        let left = p.split_once('=').map_or("", |q| q.0).trim();
+                        let mut o = vec![format!("{c} = {}", short(x))];
+                        if left.chars().count() < 14 {
+                            o.push(format!("{left} = {}", short(m)));
+                        }
+                        o.push(format!("{} ≠ {}", short(m), short(n)));
+                        return o;
+                    }
+                }
+            }
+        }
+        return vec![];
+    }
+    // a wrong end after right lines: the sum again
+    if let (Some(x), Some(p)) = (v.last().map(|v| v.1), i.checked_sub(1).map(|k| &all[k])) {
+        if let Some((t, y)) = p.rsplit('=').next().and_then(|t| amount(t).map(|y| (t.trim().to_string(), y))).filter(|q| !close(q.1, x)) {
+            return vec![format!("{t} = {}", num(y)), format!("{} ≠ {}", num(y), num(x))];
+        }
+    }
+    // the formula: what it should be
+    exact.and_then(|e| e.steps.iter().find(|x| x.say.starts_with("Choose the formula"))).map(|x| vec![x.show.clone()]).unwrap_or_default()
+}
+
 /// None when the work can't be judged for certain.
 pub fn teach(text: &str) -> Option<Solved> {
     let text = text.strip_prefix(MARK).unwrap_or(text);
@@ -237,7 +288,10 @@ fn build(question: &str, equation: bool, all: &[String], good: usize, exact: Opt
         let l = &all[good];
         let mark = if l.contains('|') { l.clone() } else { format!("{{/{l}|This line}}") };
         let (me, mh) = if l.contains('|') { ("This line".to_string(), "Yeh line".to_string()) } else { (mark, format!("{{/{l}|Yeh line}}")) };
-        steps.push(Step { say: say("Now look at the next line in your working.", "Ab tumhari agli line dekho."), show: l.clone(), why: say(&format!("{me} is wrong. {e}"), &format!("{mh} galat hai. {h}")), ..Default::default() });
+        // the mistake is proved on the rough side
+        let r: String = proof(all, good, equation, exact.as_ref()).iter().map(|x| format!(" [[{x}]]")).collect();
+        let (te, th) = if r.is_empty() { (String::new(), String::new()) } else { (format!(" Let's check it in the rough work.{r} So it can't be right."), format!(" Chalo, rough mein check karke dekhte hain.{r} Dekha? Barabar nahi aaya, isliye yeh line galat hai.")) };
+        steps.push(Step { say: say("Now look at the next line in your working.", "Ab tumhari agli line dekho."), show: l.clone(), why: say(&format!("{me} is wrong. {e}{te}"), &format!("{mh} galat hai. {h}{th}")), ..Default::default() });
         // go on from the last right line, else from the question
         let from = good.checked_sub(1).map(|k| all[k].clone());
         let next = from.as_ref().filter(|f| f.contains('=') && f.chars().any(|c| c.is_ascii_lowercase())).and_then(|f| solve::solve(f)).filter(|_| equation).or(exact);
@@ -298,7 +352,7 @@ mod tests {
     #[test]
     fn finds_the_wrong_line_and_goes_on() {
         let s = t("3x − 7 = 11\n3x = 11 − 7\n3x = 4\nx = 4/3");
-        assert!(s.title.contains("checked") && s.steps[0].why.contains("{/3x = 11 − 7|") && s.answer.contains('6'), "{s:?}");
+        assert!(s.title.contains("checked") && s.steps[0].why.contains("{/3x = 11 − 7|") && s.steps[0].why.contains("≠ 11]]") && s.answer.contains('6'), "{s:?}");
         let s = t("A wave has frequency 500 Hz and wavelength 0.6 m. Find its speed.\nAns: v = f/λ\nv = 500/0.6\nv = 833.3 m/s");
         assert!(s.trap.contains("right formula is v = f × λ") && s.steps[0].why.contains("{/v = f/λ|") && s.answer.contains("300"), "{s:?}");
         let s = t("Find the force needed to give a mass of 5 kg an acceleration of 3 m/s²\nSolution\nF = ma\nF = 5 × 3\nF = 18 N");

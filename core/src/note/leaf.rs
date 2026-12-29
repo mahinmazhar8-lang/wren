@@ -25,6 +25,8 @@ pub struct Leaf {
     pub words: Vec<Word>,
     /// Parts of the picture, by name.
     pub spots: Vec<(String, f32, f32)>,
+    /// Where the picture lies: left, top, width, height.
+    pub photo: Option<(f32, f32, f32, f32)>,
     /// Room for what the teacher writes by hand.
     pub note: Option<(f32, f32, f32)>,
     /// Where each answer or line to remember starts: a tick goes there.
@@ -100,6 +102,7 @@ fn photo(leaf: &mut Leaf, p: &Photo, x: f32, y: f32, w: f32, tall: f32) -> f32 {
         }
         middle(&mut leaf.px, Pen::Body, &c, x + w / 2.0, y + dh + 24.0, 17.0, 0x7b8494);
     }
+    leaf.photo = Some((dx, y, dw, dh));
     leaf.spots.extend(p.spots.iter().map(|s| (s.0.clone(), dx + s.1 * dw, y + s.2 * dh)));
     dh + 34.0
 }
@@ -144,7 +147,7 @@ pub(super) fn sentences(t: &str) -> Vec<String> {
     o
 }
 fn new(about: About) -> Leaf {
-    Leaf { px: sheet(), about, words: vec![], spots: vec![], note: None, ticks: vec![] }
+    Leaf { px: sheet(), about, words: vec![], spots: vec![], photo: None, note: None, ticks: vec![] }
 }
 
 fn cover(l: &Lesson, pic: Option<&Photo>) -> Leaf {

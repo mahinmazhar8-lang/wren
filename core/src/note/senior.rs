@@ -34,7 +34,7 @@ impl Pad {
             y += lead;
         }
         px.fill_rect(Rect::from_xywh(left - 14.0, 0.0, 2.0, h).unwrap(), &paint(EDGE, 1.0), Transform::identity(), None);
-        Pad { leaf: Leaf { px, about, words: vec![], spots: vec![], note: None, ticks: vec![] }, w, h, fs, lead, left, right: 26.0, y: lead * 2.0 }
+        Pad { leaf: Leaf { px, about, words: vec![], spots: vec![], photo: None, note: None, ticks: vec![] }, w, h, fs, lead, left, right: 26.0, y: lead * 2.0 }
     }
     fn room(&self) -> f32 {
         self.w - self.left - self.right
@@ -161,6 +161,7 @@ impl Pad {
         self.leaf.px.fill_rect(Rect::from_xywh(x - 6.0, y - 4.0, w + 12.0, h + 8.0).unwrap(), &paint(0xffffff, 1.0), Transform::identity(), None);
         let q = PixmapPaint { quality: tiny_skia::FilterQuality::Bicubic, ..Default::default() };
         self.leaf.px.draw_pixmap(0, 0, img.as_ref(), &q, Transform::from_row(k, 0.0, 0.0, k, x, y), None);
+        self.leaf.photo = Some((x, y, w, h));
         self.leaf.spots.extend(p.spots.iter().map(|s| (s.0.clone(), x + s.1 * w, y + s.2 * h)));
         let f = self.fs * 0.78;
         let cx = self.left + self.room() / 2.0;

@@ -50,6 +50,43 @@ pub fn of(l: &Lesson, i: usize) -> Option<Photo> {
     let i = l.points.get(i).map_or(i, |p| p.place.unwrap_or(i));
     table().iter().find(|(k, _)| k.0 == from && k.1 == i).map(|(_, r)| Photo { data: DATA[r.at.0..r.at.1].into(), credit: r.credit.into(), spots: r.spots.clone(), best: r.best })
 }
+/// One step of a walk through a diagram: a place to circle or a way to draw, and what is said meanwhile.
+pub type Stop = (Vec<(f32, f32)>, String);
+/// The walk through the diagram of a lesson's idea, in Hinglish.
+pub fn tour(l: &Lesson, i: usize) -> &'static [Stop] {
+    static T: OnceLock<HashMap<String, Vec<Stop>>> = OnceLock::new();
+    let t = T.get_or_init(|| {
+        let mut m: HashMap<String, Vec<Stop>> = HashMap::new();
+        let mut same = vec![];
+        for b in format!("\n{}", include_str!("../assets/tours.txt")).split("\n# ").skip(1) {
+            let mut lines = b.lines();
+            let head = lines.next().unwrap_or("");
+            if let Some((a, b)) = head.split_once(" = ") {
+                same.push((a.to_string(), b.to_string()));
+                continue;
+            }
+            let v = lines.filter_map(|x| {
+                let (at, say) = x.split_once(" | ")?;
+                let p: Option<Vec<(f32, f32)>> = at.split('>').map(|q| { let (x, y) = q.split_once(',')?; Some((x.trim().parse::<f32>().ok()? / 100.0, y.trim().parse::<f32>().ok()? / 100.0)) }).collect();
+                Some((p?, say.trim().to_string()))
+            }).collect();
+            m.insert(head.to_string(), v);
+        }
+        for (a, b) in same {
+            if let Some(v) = m.get(&b).cloned() {
+                m.insert(a, v);
+            }
+        }
+        m
+    });
+    // a picture found on the internet is another one
+    if !l.lang.is_hi() || l.photos.iter().any(|p| p.0 == i) {
+        return &[];
+    }
+    let from = if l.from.is_empty() { &l.title } else { &l.from };
+    let i = l.points.get(i).map_or(i, |p| p.place.unwrap_or(i));
+    t.get(&format!("{from}|{}", i + 1)).map_or(&[], Vec::as_slice)
+}
 pub fn count() -> usize {
     table().len()
 }

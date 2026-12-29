@@ -41,6 +41,8 @@ The number at the end of the first line is the class. Up to class 5 the pages ar
 
 Pictures are in `core/assets/pics.bin`, listed in `pics.txt`: lesson, point, size in bytes, credit, parts to point at with their place in percent, and `*` for the picture on the front page. Only use pictures in the public domain, CC0 or CC BY.
 
+The walk through a diagram is in `core/assets/tours.txt`: `x,y | what is said` draws a circle, `x,y>x,y>x,y | what is said` an arrow, with places in percent of the picture.
+
 ## Drawings
 
 - `sun "sunlight" > leaf ^ "leaf"`: pictures with labels. `>` draws an arrow, `+` puts them side by side

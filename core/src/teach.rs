@@ -523,7 +523,7 @@ impl App {
                 let halt = self.start_film(chat, reply, &l.title);
                 let voice: tutor::Voice = if own {
                     let (me, halt) = (self.clone(), halt.clone());
-                    let pace = if l.worked { voice::CAREFUL } else { 1.0 };
+                    let pace = if l.worked { voice::CAREFUL } else { voice::THEORY };
                     Arc::new(move |l, out| match me.speak(l.text, style, lang, pace, &|| halt.load(SeqCst)) {
                         Ok(Some(t)) => fs::write(out, t.to_wav()).is_ok(),
                         Ok(None) => false,

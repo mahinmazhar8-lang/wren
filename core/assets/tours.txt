@@ -1,0 +1,390 @@
+# Life processes|1
+43,8 | Sabse upar yeh leaf ki upper skin hai, ise upper epidermis kehte hain.
+43,33 | Iske neeche yeh lambe cells hain. Inme sabse zyada chlorophyll hota hai, aur photosynthesis yahin hota hai.
+38,55 | Yeh cells door door hain. Inke beech ki khaali jagah mein hawa ghoomti hai.
+42,82 | Aur neeche yeh chhota sa chhed dekho. Yahi stoma hai.
+47,79 | Stoma ke dono taraf yeh do guard cells hain, jo ise kholte aur band karte hain.
+41,92>41,70>38,58 | Carbon dioxide yahan se andar jaati hai, aur in cells tak pahunchti hai.
+46,68>45,82>45,94 | Aur oxygen isi raste se bahar nikal jaati hai.
+# Life processes|3
+23,33 | Yeh khane ka tukda hai. Amoeba ne ise apne pseudopodia se gher liya hai.
+28,35>40,37>47,38 | Ab khana cell ke andar aata hai, aur ek thaili mein band ho jaata hai.
+47,38 | Isi thaili ko food vacuole kehte hain.
+33,63 | Yeh lysosome hai. Iske andar khana digest karne wale enzymes hote hain.
+38,65>50,68>62,70 | Lysosome yahan se jaakar food vacuole se mil jaata hai, aur enzymes khane ko tod dete hain.
+82,54 | Yahan khana digest ho chuka hai. Kaam ki cheezein cell le leta hai.
+85,50>91,40>95,34 | Aur jo bacha, woh is taraf se bahar phenk diya jaata hai.
+# Life processes|4
+42,18 | Khane ka safar mouth se shuru hota hai. Yahan teeth khana chabate hain aur saliva starch ko todti hai.
+46,20>52,32>52,54 | Phir khana is lambi pipe se neeche jaata hai. Ise food pipe, yaani esophagus kehte hain.
+60,59 | Ab khana stomach mein aa gaya. Yahan hydrochloric acid aur pepsin protein ko todte hain.
+37,56 | Yeh bada sa brown part liver hai. Yeh bile banata hai.
+51,66 | Aur stomach ke peeche yeh pancreas hai. Yeh trypsin aur lipase bhejta hai.
+51,66>47,70>45,76 | Bile aur pancreatic juice, dono yahan se small intestine mein girte hain.
+46,80 | Yeh small intestine hai. Digestion yahin poora hota hai, aur khana blood mein yahin jaata hai.
+36,88>35,70>66,69>67,88 | Bacha hua khana large intestine mein is tarah ghoomkar jaata hai. Yahan paani wapas le liya jaata hai.
+51,96 | Aur aakhir mein waste yahan se bahar nikal jaata hai.
+# Life processes|5
+8,30 | Yeh small intestine ka ek tukda hai, bahar se dekho toh pipe jaisa.
+20,52>27,68>36,66 | Iski andar ki wall ko bada karke dekhte hain.
+47,25 | Yeh ungli jaise ubhaar villi hain. Aise laakhon villi hote hain.
+64,40 | Har villi ke andar yeh laal aur neeli blood vessels hain.
+53,20>61,24>63,60 | Digest hua khana wall ko paar karke in vessels mein aata hai, aur blood ke saath poori body mein jaata hai.
+93,45 | Aur ek cell ko aur bada karo, toh upar yeh aur bhi chhote baal dikhte hain. Inse surface area aur badh jaata hai.
+# Life processes|7
+71,4 | Hawa nostrils se andar aati hai. Yahan baal aur mucus dhool ko rok lete hain.
+57,12 | Phir pharynx, yaani gala.
+56,19 | Phir larynx. Isi se hamari awaaz nikalti hai.
+53,28 | Yeh trachea hai, yaani hawa ki nali. Iske rings ise band nahi hone dete.
+70,4>57,12>54,28>48,34>38,37 | Toh hawa is raste se chalti hai: nostrils, pharynx, larynx, trachea, aur phir lungs.
+30,46>30,60>22,68 | Lungs ke andar nali patli hoti jaati hai. Is chhote hisse ko bada karke dekho.
+31,82 | Yeh gubbare jaisi thailiyan alveoli hain.
+76,85 | Ek alveolus ko paas se dekho. Iske chaaron taraf patli capillaries lipti hain.
+74,84>66,90 | Oxygen alveolus se blood mein jaati hai.
+90,90>82,84 | Aur carbon dioxide blood se alveolus mein aati hai, phir bahar nikal jaati hai.
+55,51 | Neeche yeh diaphragm hai. Yeh neeche jaata hai toh hawa andar aati hai.
+# Life processes|8
+36,56 | Heart ke upar right side mein yeh right atrium hai. Dhyan do, diagram mein right side hamare left haath par dikhti hai.
+36,30>36,52 | Poore body ka ganda blood, yaani deoxygenated blood, yahan se right atrium mein aata hai.
+40,62>48,74>54,86 | Phir woh valve se hokar neeche right ventricle mein jaata hai.
+54,88>51,66>51,48 | Right ventricle use upar dhakka deta hai, aur blood lungs ki taraf chala jaata hai.
+63,48 | Lungs se saaf hokar oxygen wala blood yahan aata hai. Yeh left atrium hai.
+61,52>65,66>70,80 | Left atrium se blood is valve se hokar left ventricle mein aata hai.
+68,74 | Dekho, left ventricle ki wall kitni moti hai. Kyunki ise blood poori body mein bhejna hai.
+64,76>57,58>54,28>50,8 | Yahan se blood is badi nali, aorta, se hokar poori body mein jaata hai.
+50,63 | Aur yeh valves darwaze hain. Yeh blood ko wapas nahi aane dete.
+# Life processes|9
+46,64 | Beech mein heart hai. Neela rang matlab bina oxygen ka blood, aur laal rang matlab oxygen wala blood.
+41,62>36,48>31,54 | Pehla chakkar: heart ka right side neela blood lungs mein bhejta hai.
+31,56 | Lungs mein blood carbon dioxide chhodta hai aur oxygen le leta hai. Isliye woh laal ho jaata hai.
+32,66>38,70>46,60 | Ab laal blood heart ke left side mein wapas aata hai.
+48,66>58,78>52,82 | Doosra chakkar: left side is blood ko poori body mein bhejta hai.
+46,80 | Body ke cells oxygen le lete hain, aur blood phir neela ho jaata hai.
+38,80>34,74>42,62 | Aur yeh neela blood phir se heart ke right side mein aa jaata hai.
+46,64 | Toh ek poore round mein blood heart se do baar guzra. Isiliye ise double circulation kehte hain.
+# Life processes|10
+9,50 | Left mein yeh xylem hai, ek khokhli nali.
+9,86>9,50>9,20 | Paani aur minerals roots se upar leaves tak isi se jaate hain. Sirf upar ki taraf.
+47,50 | Aur yeh phloem hai. Isme khana chalta hai.
+70,32 | Yeh leaf ka cell hai. Khana yahan banta hai.
+70,32>54,36>46,46 | Khana leaf se phloem mein aata hai.
+46,30>46,60>46,86 | Phir phloem use neeche ki taraf le jaata hai.
+50,86>60,88>70,88 | Aur yahan root ke cell mein pahuncha deta hai, jahan uski zaroorat hai.
+# Life processes|11
+30,34>36,37>40,37 | Ganda blood is nali se andar aata hai.
+41,38 | Yeh laal guchha glomerulus hai. Yahan blood bahut pressure se filter hota hai.
+37,36 | Iske bahar yeh cup jaisa hissa Bowman's capsule hai. Filter hua paani isme girta hai.
+44,34>50,24>53,45>55,80 | Phir woh is lambi nali mein chalta hai, aur neeche tak jaata hai.
+55,60 | Is raste mein glucose, salts aur paani wapas blood mein le liye jaate hain.
+57,85>61,45>66,24>76,34 | Bacha hua paani phir upar aata hai, aur is badi nali tak pahunchta hai.
+79,40>79,65>79,92 | Yeh collecting duct hai. Yahan se urine ureter mein chala jaata hai.
+# Cells|2
+42,57 | Yeh gol bada hissa nucleus hai. Cell ka boss yahi hai, aur DNA iske andar hai.
+51,47 | Yeh bean jaise mitochondria hain. Yeh khane se energy banate hain.
+73,52 | Bahar ki yeh patli deewar cell membrane hai. Yeh decide karti hai ki kya andar aayega aur kya bahar jaayega.
+56,62 | Yeh Golgi apparatus hai. Yeh protein ko pack karke bhejta hai, jaise post office.
+61,68 | Aur beech mein jo jelly jaisa bhara hai, use cytoplasm kehte hain.
+# Cells|3
+22,80 | Mitochondria ki do deewar hoti hain. Yeh bahar wali chikni hai.
+42,55 | Andar wali deewar aise mudi hui hai. In mod ko cristae kehte hain.
+42,55 | Itne saare mod isliye, taaki energy banane ke liye zyada jagah mile.
+63,30 | Yeh andar ki khaali jagah matrix hai.
+# Cells|4
+32,40 | Plant cell ke bahar yeh moti cell wall hai. Animal cell mein yeh nahi hoti.
+44,48 | Beech mein yeh bada sa vacuole hai. Isme paani bhara hota hai, isliye plant tana rehta hai.
+37,76 | Yeh green wale chloroplast hain. Khana yahin banta hai.
+64,38 | Aur yeh nucleus hai, jo ek taraf khisak gaya hai kyunki vacuole ne jagah le li.
+74,68 | Yeh mitochondria hai, jo energy deta hai.
+# Digestion|1
+50,80 | Saamne ke yeh teeth incisors hain. Yeh khane ko kaatte hain.
+36,76 | Yeh nukila tooth canine hai. Yeh khana phaadta hai.
+27,58 | Aur peeche ke yeh bade molars khane ko peeste hain.
+50,56 | Beech mein tongue hai. Yeh khane ko saliva ke saath milati hai aur peeche dhakelti hai.
+# Digestion|2
+43,8 | Khana upar yahan se stomach mein aata hai.
+44,8>50,28>58,55 | Phir is thaili mein neeche girta hai.
+65,35 | Yeh wall muscles ki bani hai. Yeh khane ko mixer ki tarah ghumati hai.
+45,78 | Yahan acid aur pepsin khane ke saath milte hain.
+40,80>25,75>16,70 | Aur patla hua khana is raste se small intestine mein jaata hai.
+# Digestion|3 = Life processes|5
+# Digestion|4 = Life processes|4
+# Heart and blood|1 = Life processes|8
+# Heart and blood|2
+24,18 | Yeh heart hai, body ke beech mein.
+24,18>27,50>27,68 | Laal nali artery hai. Yeh blood ko heart se door, pairon tak le jaati hai.
+21,68>21,45>22,20 | Neeli nali vein hai. Yeh blood ko wapas heart mein laati hai.
+15,86>30,84>47,86 | Artery aur vein ke beech yeh jaali capillaries ki hai. Oxygen yahan se cells mein jaati hai.
+72,30 | Aur yeh heart andar se. Neela side lungs ko blood bhejta hai, aur laal side poori body ko.
+# Heart and blood|3
+43,48 | Yeh laal gol cells red blood cells hain. Yeh oxygen le jaate hain.
+15,30 | Yeh bade jaamuni cells white blood cells hain. Yeh germs se ladte hain.
+69,58 | Aur yeh chhote tukde platelets hain. Chot lagne par yeh blood ko jama dete hain.
+# Breathing|1
+36,22 | Hawa naak se andar aati hai.
+45,32 | Phir gale se guzarti hai.
+47,54 | Yeh trachea hai, hawa ki nali.
+36,22>45,34>47,56>42,64 | Dekho hawa ka rasta: naak, gala, trachea, aur phir lungs.
+42,66 | Yeh right lung hai, aur doosri taraf left lung.
+50,86 | Neeche yeh diaphragm hai. Yeh neeche jaata hai toh lungs mein hawa bharti hai.
+# Breathing|2
+36,86>42,74>50,64 | Hawa is patli nali se andar aati hai.
+43,30 | Aur in angoor jaise guchhon mein bhar jaati hai. Yeh alveoli hain.
+68,48 | Inke upar yeh jaali capillaries ki hai, jisme blood behta hai.
+80,66>74,52 | Oxygen alveoli se blood mein jaati hai.
+66,50>72,66 | Aur carbon dioxide blood se alveoli mein aa jaati hai.
+# Breathing|3
+32,24>37,34>38,45 | Left diagram mein hum saans andar le rahe hain. Hawa yahan se andar jaati hai.
+33,70>33,84 | Diaphragm neeche jaata hai.
+36,55 | Aur ribs bahar phailti hain, isliye jagah badh jaati hai.
+82,86>82,72 | Right diagram mein saans bahar ja rahi hai. Diaphragm upar aata hai.
+85,40>82,28>76,26 | Jagah kam hoti hai, toh hawa bahar nikal jaati hai.
+# DNA and genes|1
+50,30 | DNA ek ghoomi hui ladder jaisa hai. Yeh uske do lambe kinare hain.
+26,62 | Aur yeh is ladder ke steps hain.
+80,25 | Laal rang A hai, aur peela rang T. A hamesha T se judta hai.
+80,36 | Neela G hai aur hara C. G hamesha C se judta hai.
+# Food chains|1
+27,88 | Sabse neeche green algae hai. Yeh sunlight se apna khana banata hai, isliye producer hai.
+27,82>27,76 | Algae ko yeh chhote jeev khaate hain.
+27,65 | Yeh primary consumer hain.
+27,55>27,50 | Inhe yeh chhoti fish khaati hai.
+27,30>27,25 | Aur chhoti fish ko badi fish khaati hai.
+27,14 | Yeh sabse upar hai. Arrow hamesha us taraf jaata hai jidhar energy jaati hai.
+# Food chains|2
+50,78 | Neeche grass hai. Sabki energy yahin se shuru hoti hai.
+26,64 | Grass aur seeds ko yeh chooha khaata hai.
+27,54>30,35>33,18 | Choohe ko owl khaata hai.
+58,8 | Aur snake bhi chooha khaata hai.
+45,93 | Jab sab mar jaate hain, tab neeche ke yeh fungi aur bacteria unhe mitti bana dete hain.
+45,40 | Dekho, yeh ek line nahi, poora jaal hai. Isliye ise food web kehte hain.
+# Germs and immunity|2
+68,10 | Yeh laal cheez ek germ hai.
+57,38 | White blood cell ki membrane use chaaron taraf se gher leti hai.
+57,25>57,50>57,66 | Phir germ cell ke andar chala jaata hai.
+57,72 | Aur ek thaili mein band ho jaata hai. Yahan enzymes use khatam kar dete hain.
+# The skeleton|1
+50,8 | Yeh skull hai. Yeh brain ko bachata hai.
+50,26 | Yeh ribs hain, ek pinjre jaise. Yeh heart aur lungs ko bachate hain.
+51,40 | Beech mein yeh backbone hai, jo humein seedha rakhti hai.
+40,60 | Yeh thigh bone hai, body ki sabse lambi aur strong bone.
+# The skeleton|2
+68,25 | Upar yeh ek bone hai.
+68,72 | Aur neeche doosri bone.
+70,55 | Dono ke beech yeh chikna cartilage hai, jo bones ko ragadne se bachata hai.
+50,50 | Aur yahan ek liquid hota hai, jaise machine mein oil. Isse joint aaram se mudta hai.
+# The skeleton|3
+43,30 | Yeh biceps muscle hai.
+43,45>43,25 | Jab yeh sikudta hai, toh yeh chhota ho jaata hai.
+30,52>20,46>12,44 | Aur neeche wale haath ko upar kheench leta hai.
+86,70 | Yeh andar wali muscle bhi haath modne mein help karti hai.
+# The brain|1
+27,35 | Aage ka yeh hissa frontal lobe hai. Sochna aur decide karna iska kaam hai.
+60,30 | Yeh parietal lobe hai. Chhoone ka ehsaas yahan pata chalta hai.
+72,50 | Peeche yeh occipital lobe hai. Jo hum dekhte hain, woh yahan samajh aata hai.
+40,58 | Neeche yeh temporal lobe hai, sunne ke liye.
+66,70 | Yeh cerebellum hai. Yeh balance rakhta hai, jaise cycle chalate waqt.
+57,78 | Aur yeh brainstem hai. Dil ki dhadkan aur saans yahi chalata hai.
+# The brain|2
+28,20 | Yeh patli shaakhayein dendrites hain. Message yahan aata hai.
+36,36 | Phir message is cell body mein pahunchta hai.
+42,38>52,39>70,42>84,60 | Aur is lambi taar, axon, mein daudta hua aage jaata hai.
+66,42 | Axon ke upar yeh cover hai, jaise wire par plastic. Isse message tez chalta hai.
+80,84 | Aakhir mein message yahan se agle cell ko mil jaata hai.
+# Atoms|1
+52,51 | Beech mein nucleus hai.
+52,57 | Nucleus mein yeh laal wale protons hain, plus charge wale.
+52,43 | Aur yeh peele wale neutrons hain. Inpar koi charge nahi hota.
+69,7 | Bahar yeh neele electrons hain, minus charge wale.
+69,7>86,30>84,70>60,96 | Electrons nucleus ke chaaron taraf ghoomte rehte hain.
+# The periodic table|1
+4,45 | Upar se neeche wali yeh line group hai. Ek group ke elements ek jaise hote hain.
+20,45>50,45>85,45 | Left se right wali line period hai.
+94,30 | Sabse right mein yeh noble gases hain. Yeh kisi se react nahi karti.
+18,90 | Har box mein yeh likha hota hai: atomic number, symbol aur mass.
+# Chemical bonds|1
+21,24 | Yeh sodium ka atom hai. Uske bahar wale shell mein sirf ek electron hai, yeh laal wala.
+76,24 | Yeh chlorine hai. Ise ek electron chahiye.
+35,8>48,8>60,8 | Sodium apna electron chlorine ko de deta hai.
+25,80 | Electron dene se sodium plus ho gaya.
+71,80 | Aur electron lene se chlorine minus ho gaya.
+34,80>50,80>62,80 | Plus aur minus ek doosre ko kheenchte hain. Yahi ionic bond hai.
+# Acids and bases|3
+35,92 | Neeche laal side mein acids hain. Stomach ka acid sabse tez hai.
+35,85 | Lemon juice bhi acid hai, pH lagbhag 2.
+35,50 | Beech mein 7 hai, yaani neutral. Saaf paani yahan aata hai.
+35,50>35,30>35,10 | 7 se upar jaate jao toh base tez hota jaata hai.
+35,14 | Soap yahan hai, isliye woh haath mein chikna lagta hai.
+# States of matter|4
+12,65 | Solid mein particles paas paas aur line mein hain. Sirf kaanpte hain.
+50,68 | Liquid mein particles thode door hain aur ek doosre par phisalte hain.
+88,55 | Gas mein particles bahut door hain aur har taraf bhaagte hain.
+12,8>50,8>88,8 | Jaise jaise garmi badhti hai, solid liquid banta hai, aur liquid gas ban jaata hai.
+# Forces|2
+16,14 | Yahan ladka ball ko dhakka de raha hai. Ball halki hai, isliye tez bhaagti hai.
+53,24 | Yahan utna hi force car par lag raha hai.
+53,60 | Par car bahut bhaari hai, isliye mushkil se hilti hai. Same force, zyada mass, kam acceleration.
+# Forces|4
+50,70 | Yeh ek box hai jo right side ja raha hai.
+52,78>40,81>32,81 | Friction ulti taraf lagta hai, isliye box dheema ho jaata hai.
+52,70>52,85>52,96 | Box ka weight neeche ki taraf hai.
+52,70>52,55>52,43 | Aur zameen use upar ki taraf dhakka deti hai.
+# Electricity|1
+35,48 | Yeh battery hai. Yeh charge ko dhakka deti hai.
+35,30>35,4>58,4>60,35 | Current battery se nikalkar is raste se chalta hai.
+60,50 | Yeh resistance hai, jo current ko rokta hai. Bulb yahi hota hai.
+60,65>60,96>35,96>35,60 | Phir current ghoomkar battery mein wapas aata hai. Raasta toota toh current band.
+# Magnets|1
+52,47 | Yeh laal side north pole hai.
+52,68 | Aur yeh south pole.
+52,38 | Dekho, iron ka chura dono poles par sabse zyada chipka hai. Matlab yahin force sabse zyada hai.
+58,38>80,42>80,65>58,72 | Chura is tarah ghoomkar line banata hai. North se south, inhe field lines kehte hain.
+# Light|3
+4,58>14,51>24,43 | Safed light yahan se prism mein aati hai.
+24,43>42,48>60,52 | Prism ke andar har rang alag alag mudta hai.
+78,62 | Isliye bahar saat rang dikhte hain.
+94,62 | Upar red hai, jo sabse kam mudta hai.
+92,76 | Aur neeche violet, jo sabse zyada mudta hai.
+# Sound|1
+80,45 | Yeh tuning fork hai. Ise maaro toh yeh kaanpta hai.
+72,8>62,8 | Iski baahein aage peeche hilti hain.
+56,32>40,32>18,32 | Isse hawa mein dabav banta hai, jo wave ban kar is taraf jaata hai. Yahi sound hai.
+# Sound|3
+15,45 | Bahar ka kaan sound ko pakadta hai.
+18,55>35,55>49,55 | Sound is nali se andar jaata hai.
+51,55 | Yahan eardrum hai. Sound lagte hi yeh dhol ki tarah kaanpta hai.
+56,46 | Phir yeh teen chhoti bones kaanpti hain, aur sound ko bada kar deti hain.
+70,58 | Aur yeh ghonghe jaisa cochlea hai. Yahan sound signal ban jaata hai.
+71,52>80,49 | Signal is nerve se brain tak jaata hai, aur tab hum sunte hain.
+# Day, night and seasons|3
+50,50 | Beech mein Sun hai.
+74,45>66,20>50,16>30,22>24,45 | Earth uske chaaron taraf ek saal mein ek chakkar lagati hai.
+24,50 | Yahan June mein north side Sun ki taraf jhuka hai. Isliye India mein garmi hai.
+76,50 | Aur December mein north side Sun se door jhuka hai. Isliye sardi hai.
+50,82 | Beech mein yahan din aur raat barabar hote hain.
+# Climate change|1
+60,34>45,40>25,46 | Sun ki light Earth par aati hai aur use garam karti hai.
+20,80>30,86>38,88 | Garam Earth yeh heat wapas bhejti hai.
+28,52 | Par carbon dioxide aur methane jaisi gases is heat ko rok leti hain.
+42,60 | Yeh gases Earth ke chaaron taraf ek kambal ki tarah hain. Kambal mota hoga toh garmi badhegi.
+# Latitudes and longitudes|1
+58,72 | Yeh beech ki line equator hai, 0 degree latitude.
+39,70>40,55>42,43 | Equator se upar kitna gaye, yeh latitude batata hai.
+70,33 | Aur yeh prime meridian hai, 0 degree longitude.
+70,38>56,43>44,43 | Isse left ya right kitna gaye, yeh longitude batata hai.
+42,43 | Dono mile toh jagah pakki. Jaise yeh city.
+# Simple machines|1
+14,68 | Yeh keel hai jise nikaalna hai.
+40,42 | Haath door se force lagata hai.
+73,80 | Yeh fulcrum hai, jahan lever tikta hai.
+94,50>94,66 | Is lambi side par thoda sa force lagao.
+61,66>61,48 | Toh chhoti side par bahut zyada force milta hai.
+# Simple machines|2
+52,58 | Is bhaari box ko upar le jaana hai.
+82,78>68,70 | Seedha uthane ki jagah use dhalan par dhakka do.
+90,92>50,72>10,50 | Raasta lamba ho jaata hai, par force kam lagta hai.
+# Simple machines|3
+12,32 | Ek pulley sirf direction badalti hai. Neeche kheencho, cheez upar jaati hai.
+45,38 | Yeh pulley cheez ke saath upar aati hai. Yahan aadha force lagta hai.
+78,55 | Aur yahan chaar rassiyan weight ko uthati hain, toh sirf ek chauthai force chahiye.
+# Photosynthesis|4
+88,5>78,12 | Sunlight upar se aati hai.
+78,46>66,40>60,38 | Carbon dioxide hawa se leaves mein jaati hai.
+70,98>52,97>47,92 | Aur paani roots se upar jaata hai.
+68,25 | Leaves mein in sabse sugar banti hai.
+18,28>13,18>13,11 | Aur oxygen hawa mein nikal jaati hai.
+# Flower and pollination|1
+22,20 | Yeh peele petals hain. Yeh insects ko bulate hain.
+30,37 | Yeh hare sepals hain. Yeh kali ko bachate the.
+46,17 | Yeh stamen hai, flower ka male part.
+78,72 | Stamen ke upar yeh anther hota hai. Pollen yahin banta hai.
+38,28 | Beech mein yeh pistil hai, female part.
+14,60 | Pistil ke upar yeh chipchipa stigma hai. Pollen yahan chipakta hai.
+14,60>17,70>20,82 | Phir pollen ki nali yahan se neeche ovary tak jaati hai.
+21,82 | Ovary ke andar yeh ovules hain, jo baad mein seed bante hain.
+# Flower and pollination|4
+22,58 | Yeh do mote hisse cotyledon hain. Inme chhote plant ke liye khana bhara hai.
+34,24 | Yeh upar ka hissa stem aur leaves banega.
+33,45 | Aur yeh hissa sabse pehle root banega.
+44,68 | Bahar yeh seed coat hai, jo seed ko bachata hai.
+74,45 | Corn mein sirf ek cotyledon hota hai, isliye woh monocot hai.
+# Human eye|1
+22,45 | Light sabse pehle cornea se andar aati hai.
+27,45 | Yeh iris hai. Iske beech ka chhed pupil hai.
+33,53 | Phir yeh lens light ko modta hai.
+8,53>33,53>55,53>74,53 | Light is raste se seedha peeche tak jaati hai.
+70,70 | Yeh peeche ka parda retina hai. Image yahan ulti banti hai.
+80,72 | Aur yeh optic nerve signal ko brain tak le jaati hai.
+# Human eye|3
+12,45 | Myopia mein door ka clear nahi dikhta. Isliye aankh ke aage yeh concave lens lagate hain.
+12,40>24,36>48,42 | Yeh light ko thoda phaila deta hai, aur image theek retina par banti hai.
+58,45 | Hypermetropia mein paas ka clear nahi dikhta. Isliye yahan convex lens hai.
+58,40>70,36>95,42 | Yeh light ko pehle hi mod deta hai, aur image retina par aa jaati hai.
+# Kidneys and excretion|1
+32,48 | Yeh right kidney hai, aur doosri taraf left kidney.
+33,50 | Kidneys kamar ke paas, peeth ki taraf hoti hain.
+36,50>42,62>42,76 | Kidney se urine is patli nali, ureter, se neeche jaata hai.
+# Kidneys and excretion|2 = Life processes|11
+# Microorganisms|1
+30,24 | Yeh ubhaar pseudopodia hain. Inhi se Amoeba chalta hai.
+50,54 | Yeh nucleus hai, cell ka boss.
+41,42 | Aur yeh contractile vacuole hai. Yeh extra paani ko bahar phenkta hai.
+60,50 | Andar ka yeh jelly jaisa hissa cytoplasm hai.
+# Microorganisms|2
+65,28 | Kinare par yeh chhote baal cilia hain. Inse Paramecium tairta hai.
+39,36 | Yeh bada wala nucleus hai.
+38,60 | Yahan se khana andar jaata hai. Ise oral groove kehte hain.
+38,60>28,63>20,68 | Khana andar aakar food vacuole mein band ho jaata hai.
+52,18 | Aur yeh star jaisa hissa extra paani bahar nikaalta hai.
+# Microorganisms|3
+12,38 | Yeh lamba dhaaga flagellum hai. Ise ghumakar Euglena tairta hai.
+28,46 | Yeh hare hisse chloroplast hain. Inse khana banta hai.
+20,56 | Yeh laal bindu eye spot hai. Isse pata chalta hai light kidhar hai.
+76,42 | Aur yeh asli Euglena hai, microscope se.
+# Invertebrates|3
+76,52 | Yeh insect ka head hai. Isme eyes aur antenna hote hain.
+60,48 | Beech mein thorax hai. Legs aur wings yahin judte hain.
+30,48 | Peeche yeh abdomen hai. Khana yahin digest hota hai.
+50,80 | Ginkar dekho, insect ke chhe legs hote hain.
+# Invertebrates|5
+49,33 | Beech mein iska stomach hai.
+80,14 | Aur aise paanch arms hote hain.
+78,46 | Arms ke neeche yeh chhote tube feet hain. Inhi se starfish chalti hai.
+79,78 | Ek tube foot ko bada karke dekho. Paani bharne par yeh lamba ho jaata hai.
+# Heat transfer|2
+48,86 | Neeche aag hai. Pehle neeche ka paani garam hota hai.
+46,62>46,50>44,40 | Garam paani halka hota hai, isliye beech se upar jaata hai.
+40,40>28,44>24,54>30,63 | Upar thanda hokar woh kinare se neeche aata hai.
+34,52 | Aise paani ghoomta rehta hai. Ise convection current kehte hain.
+# Separation of mixtures|3
+20,86 | Neeche se garam karte hain.
+20,72 | Is flask mein do liquids ka mixture hai. Jo pehle ubalta hai, uski bhaap banti hai.
+20,70>20,45>26,41 | Bhaap upar jaati hai aur is nali mein aati hai.
+50,48 | Yahan bahar thanda paani chalta hai, isliye bhaap phir liquid ban jaati hai.
+45,46>65,53>75,58>75,70 | Aur saaf liquid is raste se neeche girta hai.
+75,75 | Yeh hamara alag kiya hua liquid hai.
+# Quantum physics|1
+8,8>10,22>13,31 | Light upar se metal par girti hai.
+45,76 | Metal ke andar yeh electrons band hain.
+35,50>42,36>48,24 | Light ka ek packet ek electron ko itni energy deta hai ki woh bahar nikal jaata hai.
+# Nuclear energy and radioactivity|1
+6,49>16,49 | Ek neutron aata hai aur uranium se takrata hai.
+25,49 | Uranium ka nucleus do tukdon mein toot jaata hai, aur bahut energy nikalti hai.
+30,46>42,38>52,28 | Saath mein naye neutrons bhi nikalte hain.
+60,23 | Woh agle uranium ko todte hain. Phir wahan se aur neutrons nikalte hain.
+80,40 | Aise ek ke baad ek tootte jaate hain. Ise chain reaction kehte hain.
+# Evolution|2
+40,60 | Pehle safed moth zyada the. Woh saaf pedon par chhup jaate the.
+40,34>52,34>66,34 | Phir factories ke dhuen se ped kaale ho gaye.
+72,60 | Ab kaale moth chhup jaate the aur bach jaate the, isliye unki ginti badh gayi.
+# Energy|1
+14,10 | Upar train ruki hai. Yahan uski energy potential hai, yaani jama hui.
+16,12>25,40>36,78 | Neeche aate hue woh tez hoti jaati hai. Potential energy kinetic ban rahi hai.
+38,80 | Sabse neeche speed sabse zyada hai.
+42,80>52,66>62,62 | Upar chadhte hue phir kinetic se potential banti hai. Energy khatam nahi hui, bas roop badla.
+# Stars and black holes|4
+33,58 | Black hole khud nahi dikhta. Woh is chamakti disk ke beech mein hai.
+72,32 | Yeh paas ka star hai.
+60,45>54,52>50,64 | Black hole star ki gas ko apni taraf kheenchta hai.
+40,75 | Gas girne se pehle ghoomti hai aur itni garam hoti hai ki chamakne lagti hai.
+# Forests and wildlife|4
+50,50 | Yeh Asian elephant hai. Iske kaan African elephant se chhote hote hain.

@@ -33,7 +33,7 @@ q: Sabse zyada khana blood mein kahan jaata hai? | Small intestine | Stomach | M
 q: Stomach ka acid khaas kar kise todta hai? | Protein | Paani | Vitamin | Acid kai germs ko bhi maar deta hai.
 # Heart and blood | dil kaise kaam karta hai, khoon, hriday, blood circulation
 h: Aapka dil din mein lagbhag ek lakh baar dhadakta hai, bina ek bhi chhutti liye!
-- Heart do pump jaisa hai. Right side blood ko lungs bhejta hai, left side poore body ko.
+- Heart do pump jaisa hai. Right side blood ko lungs bhejta hai, left side poori body ko.
 - Arteries blood ko dil se door le jaati hain, veins wapas laati hain, aur capillaries har cell tak pahunchti hain.
 - Red cells oxygen le jaate hain, white cells germs se ladte hain, aur platelets blood behna rokte hain.
 t: Heart bina chhutti ke dhadakta hai. Aap toh Monday aate hi thak jaate ho!

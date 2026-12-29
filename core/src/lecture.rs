@@ -115,7 +115,7 @@ fn aloud(s: &Say, hi: bool) -> String {
             let (h, e) = match *n {
                 "plus" => ("प्लस", "plus"), "minus" => ("माइनस", "minus"), "equal" => ("इक्वल टू", "equals"), "into" => ("इन्टू", "times"), "divided" => ("डिवाइडेड बाय", "divided by"), "dot" => ("डॉट", "dot"),
                 "less" => ("लेस दैन", "less than"), "greater" => ("ग्रेटर दैन", "greater than"), "lesseq" => ("लेस दैन इक्वल टू", "less than or equal to"), "greatereq" => ("ग्रेटर दैन इक्वल टू", "greater than or equal to"),
-                "about" => ("लगभग", "about"), "so" => ("यानी", "so"), "squared" => ("स्क्वेयर", "squared"), "cubed" => ("क्यूब", "cubed"), "inverse" => ("इन्वर्स", "inverse"), "dash" => ("डैश", "dash"),
+                "about" => ("लगभग", "about"), "unequal" => ("नॉट इक्वल टू", "is not equal to"), "so" => ("यानी", "so"), "squared" => ("स्क्वेयर", "squared"), "cubed" => ("क्यूब", "cubed"), "inverse" => ("इन्वर्स", "inverse"), "dash" => ("डैश", "dash"),
                 "power" => ("की पावर", "to the power"), "upon" => ("अपॉन", "over"), "by" => ("बाय", "by"), "root" => ("रूट", "root"), "bracket" => ("ब्रैकेट में", "bracket"), "integral" => ("इंटीग्रल", "integral"), "to" => ("टू", "to"), "determinant" => ("डिटर्मिनेंट", "determinant"),
                 _ => ("", ""),
             };
@@ -191,6 +191,8 @@ struct Timed {
     op: Op,
     from: f32,
     to: f32,
+    /// When it is rubbed out again.
+    gone: f32,
 }
 /// Everything that happens on the paper, and when.
 pub struct Lecture {
@@ -226,6 +228,8 @@ struct Desk<'a> {
     /// The same for the rough side, and its next free place.
     notes: Vec<Vec<Tok>>,
     side: f32,
+    /// The diagram on this page gets a walk of its own.
+    walks: bool,
     voiced: bool,
     /// Lines of a solution share a lot: "I equal to integral zero to" is made once.
     ready: std::collections::HashMap<String, Track>,
@@ -351,7 +355,7 @@ impl Desk<'_> {
         let n = ops.len().max(1) as f32;
         for (i, o) in ops.iter().enumerate() {
             let d = (to - from) / n;
-            self.page.ops.push(Timed { op: o.clone(), from: from + d * i as f32, to: from + d * (i + 1) as f32 });
+            self.page.ops.push(Timed { op: o.clone(), from: from + d * i as f32, to: from + d * (i + 1) as f32, gone: f32::MAX });
         }
     }
     /// Finds something on the page, the newest first.
@@ -535,6 +539,21 @@ fn words(t: &str, x: f32, y: f32, w: f32, size: f32, c: u32) -> (Vec<(Op, String
     }
     (o, (row + 1.0) * size * 1.02 + size * 0.14)
 }
+/// A smooth way through all the points.
+fn curve(p: &[(f32, f32)]) -> Vec<(f32, f32)> {
+    let at = |i: isize| p[i.clamp(0, p.len() as isize - 1) as usize];
+    let mut o = vec![];
+    for i in 0..p.len() as isize - 1 {
+        let (a, b, c, d) = (at(i - 1), at(i), at(i + 1), at(i + 2));
+        for k in 0..12 {
+            let t = k as f32 / 12.0;
+            let f = |a: f32, b: f32, c: f32, d: f32| 0.5 * (2.0 * b + (c - a) * t + (2.0 * a - 5.0 * b + 4.0 * c - d) * t * t + (3.0 * b - a - 3.0 * c + d) * t * t * t);
+            o.push((f(a.0, b.0, c.0, d.0), f(a.1, b.1, c.1, d.1)));
+        }
+    }
+    o.push(p[p.len() - 1]);
+    o
+}
 fn line(p: &[(f32, f32)], c: u32, w: f32) -> Op {
     Op::Line { pts: p.to_vec(), c, w, fill: None }
 }
@@ -543,7 +562,7 @@ fn line(p: &[(f32, f32)], c: u32, w: f32) -> Op {
 pub fn film(l: &Lesson, voice: &Voice, rate: (f32, f32), dir: &Path, step: &mut dyn FnMut(f32) -> bool) -> R<Option<(Lecture, Track, bool)>> {
     let hi = l.lang.is_hi();
     let page = Lecture { ops: vec![], moves: vec![], rests: vec![], head: 0, head_h: 0.0, seconds: 0.0, rule: None, aside: String::new(), leaves: vec![], said: vec![] };
-    let mut d = Desk { voice, dir, hi, sound: Track::new(), page, y: 34.0, shift: 0.0, lines: vec![], notes: vec![], side: 0.0, voiced: true, ready: Default::default(), rate };
+    let mut d = Desk { voice, dir, hi, sound: Track::new(), page, y: 34.0, shift: 0.0, lines: vec![], notes: vec![], side: 0.0, walks: false, voiced: true, ready: Default::default(), rate };
     d.sound.silence(0.3);
     let tr = |h: &'static str, e: &'static str| if hi { h } else { e };
     if l.worked {
@@ -700,7 +719,7 @@ impl Desk<'_> {
                 }
                 i += step;
             }
-            self.sound.silence(if one.trim_end().ends_with('?') { 0.8 } else { 0.25 });
+            self.sound.silence(if one.trim_end().ends_with('?') { 0.9 } else { 0.45 });
         }
     }
     /// Where the words that come now stand on the page: how many of them, what to draw, and its number.
@@ -713,7 +732,7 @@ impl Desk<'_> {
                 continue;
             }
             // a part of the picture first
-            for (i, (name, x, y)) in l.spots.iter().enumerate() {
+            for (i, (name, x, y)) in l.spots.iter().enumerate().filter(|_| !self.walks) {
                 let id = 10_000 + i;
                 if !used.contains(&id) && name.split(',').any(|n| { let n: Vec<&str> = n.split_whitespace().collect(); n.len() == k && n.iter().zip(&say).all(|(a, b)| same(a, b)) }) {
                     let ring = (0..=26).map(|i| { let a = -2.2 + i as f32 / 24.0 * std::f32::consts::TAU; (x + a.cos() * 40.0 * (1.0 + 0.002 * i as f32), y + a.sin() * 32.0) }).collect::<Vec<_>>();
@@ -733,6 +752,46 @@ impl Desk<'_> {
         }
         None
     }
+    /// Shows the diagram part by part: a circle round one, an arrow from here to there. Each mark goes before the next.
+    fn walk(&mut self, stops: &[crate::pics::Stop], p: (f32, f32, f32, f32)) {
+        for (at, text) in stops {
+            let pts: Vec<(f32, f32)> = at.iter().map(|q| (p.0 + q.0 * p.2, p.1 + q.1 * p.3)).collect();
+            let ops = if pts.len() < 2 {
+                let (x, y) = pts[0];
+                let ring: Vec<(f32, f32)> = (0..=26).map(|i| { let a = -2.2 + i as f32 / 24.0 * std::f32::consts::TAU; (x + a.cos() * 42.0 * (1.0 + 0.002 * i as f32), y + a.sin() * 34.0) }).collect();
+                // white below, so it shows on dark and coloured parts
+                vec![line(&ring, 0xffffff, 11.0), line(&ring, RED, 5.5)]
+            } else {
+                let way = curve(&pts);
+                let n = way.len();
+                let (a, b) = (way[n - 1 - 4.min(n - 1)], way[n - 1]);
+                let d = ((b.0 - a.0).powi(2) + (b.1 - a.1).powi(2)).sqrt().max(0.1);
+                let (ux, uy) = ((b.0 - a.0) / d, (b.1 - a.1) / d);
+                let head = vec![(b.0 - ux * 20.0 - uy * 13.0, b.1 - uy * 20.0 + ux * 13.0), b, (b.0 - ux * 20.0 + uy * 13.0, b.1 - uy * 20.0 - ux * 13.0)];
+                vec![line(&way, 0xffffff, 13.0), line(&way, RED, 6.5), line(&head, 0xffffff, 13.0), line(&head, RED, 6.5)]
+            };
+            let first = self.page.ops.len();
+            let mut from = self.now();
+            for (i, one) in crate::photo::sentences(text).into_iter().enumerate() {
+                let say = if self.hi { talk_hi(one) } else { crate::lesson::aloud(one) };
+                let (a, b) = self.speak(&say);
+                if i == 0 {
+                    from = a;
+                    let long = if ops.len() > 2 { (b - a) * 0.75 } else { 0.7f32.min(b - a) };
+                    // both colours of a line are drawn together
+                    for (k, pair) in ops.chunks(2).enumerate() {
+                        let (u, v) = if ops.len() > 2 { if k == 0 { (a, a + long) } else { (a + long, a + long + 0.15) } } else { (a, a + long) };
+                        pair.iter().for_each(|o| self.page.ops.push(Timed { op: o.clone(), from: u, to: v, gone: f32::MAX }));
+                    }
+                }
+                self.sound.silence(if one.trim_end().ends_with('?') { 0.8 } else { 0.35 });
+            }
+            let _ = from;
+            let end = self.now();
+            self.page.ops[first..].iter_mut().for_each(|o| o.gone = end);
+            self.sound.silence(0.12);
+        }
+    }
     fn tick(&mut self, x: f32, y: f32) {
         let t = self.now();
         self.stroke(&[line(&[(x - 14.0, y), (x - 4.0, y + 13.0), (x + 16.0, y - 18.0)], GREEN, 6.0)], t, t + 0.35);
@@ -746,7 +805,10 @@ impl Desk<'_> {
             size -= 3.0;
             (ops, h) = words(t, at.0, at.1, at.2, size, ROUGH);
         }
-        let (a, b) = self.speak(&if self.hi { talk_hi(t) } else { crate::lesson::aloud(t) });
+        // "Villi → zyada jagah" is "villi se zyada jagah"; a chain of arrows is one thing after another
+        let told = if t.matches('→').count() == 1 { t.replace('→', "se") } else { t.to_string() };
+        let told = if t.contains(|c: char| "+×÷²³".contains(c)) { told } else { told.replace('=', "matlab") };
+        let (a, b) = self.speak(&if self.hi { talk_hi(&told) } else { crate::lesson::aloud(t) });
         let long: Vec<f32> = ops.iter().map(|o| weight(&if self.hi { talk_hi(&o.1) } else { o.1.clone() }) + 0.35).collect();
         let all: f32 = long.iter().sum::<f32>().max(0.1);
         let mut from = a;
@@ -781,13 +843,30 @@ fn teach(d: &mut Desk, l: &Lesson, tr: &dyn Fn(&'static str, &'static str) -> &'
                 if l.points.len() > 1 {
                     d.explain(tr("Is chapter mein hum yeh sab samjhenge.", "This is what we will learn."), p, &mut used);
                 }
-                for t in &p.ticks {
+                for (k, t) in p.ticks.iter().enumerate() {
+                    let q = &l.points[k];
+                    let a = d.speak(&if d.hi { talk_hi(&format!("{}.", q.key)) } else { format!("{}.", q.key) }).0;
+                    let _ = a;
                     d.tick(t.0, t.1);
+                }
+                if l.points.len() > 1 {
+                    d.explain(tr("Chalo, ek ek karke aaram se samajhte hain.", "Let's go through them slowly, one by one."), p, &mut used);
                 }
             }
             leaf::About::Point(i) => {
                 let q = &l.points[i];
+                let walk = crate::pics::tour(l, i);
+                d.walks = !walk.is_empty();
+                if l.points.len() > 1 {
+                    let name = if d.hi { talk_hi(&format!("{}: {}.", ["Pehla", "Doosra", "Teesra", "Chautha", "Paanchva", "Chhatha", "Saatva", "Aathva", "Nauva", "Dasva"].get(i).unwrap_or(&"Agla"), q.key)) } else { format!("Number {}: {}.", i + 1, q.key) };
+                    d.speak(&name);
+                    d.sound.silence(0.5);
+                }
                 d.explain(&q.say, p, &mut used);
+                if let (Some(at), false) = (p.photo, walk.is_empty()) {
+                    d.explain(tr("Ab isko diagram mein dekhte hain.", "Now let's see it in the diagram."), p, &mut used);
+                    d.walk(walk, at);
+                }
                 if let (Some(at), false) = (p.note, q.key_line.is_empty()) {
                     d.jot(&q.key_line, at);
                 }
@@ -876,10 +955,12 @@ pub struct Slate {
     /// The page on the desk, and the one before it as it was left.
     leaf: usize,
     before: Pixmap,
+    /// How many marks of this page are rubbed out already.
+    out: usize,
 }
 impl Default for Slate {
     fn default() -> Slate {
-        Slate { base: Pixmap::new(W, H).unwrap(), frame: Pixmap::new(W, H).unwrap(), up: f32::MIN, done: 0, leaf: usize::MAX, before: Pixmap::new(1, 1).unwrap() }
+        Slate { base: Pixmap::new(W, H).unwrap(), frame: Pixmap::new(W, H).unwrap(), up: f32::MIN, done: 0, leaf: usize::MAX, before: Pixmap::new(1, 1).unwrap(), out: 0 }
     }
 }
 impl Slate {
@@ -918,25 +999,36 @@ impl Slate {
     pub fn frame(&mut self, l: &Lecture, t: f32) -> &Pixmap {
         let up = l.up(t);
         let k = l.leaves.iter().rposition(|p| p.0 <= t).unwrap_or(0);
+        if let Some(p) = l.leaves.get(k).filter(|_| k == self.leaf) {
+            let out = l.ops.iter().filter(|o| o.from >= p.0 && o.gone <= t).count();
+            if out != self.out {
+                // the page again, with the marks that stay
+                self.base = p.1.clone();
+                self.done = l.ops.iter().position(|o| o.from >= p.0).unwrap_or(l.ops.len());
+                self.out = out;
+            }
+        }
         if !l.leaves.is_empty() && (k != self.leaf || self.done > 0 && l.ops.get(self.done - 1).is_some_and(|o| o.to > t)) {
             let from = l.leaves[k].0;
             // finish the marks of the page that goes
             if self.leaf.wrapping_add(1) == k {
                 while l.ops.get(self.done).is_some_and(|o| o.from < from) {
-                    l.ops[self.done].op.paint(&mut self.base, 1.0);
+                    if l.ops[self.done].gone > t {
+                        l.ops[self.done].op.paint(&mut self.base, 1.0);
+                    }
                     self.done += 1;
                 }
                 self.before = self.base.clone();
             } else if k > 0 && t - from < 0.6 {
                 // the film is drawn in pieces: this one starts while a page is turned
                 self.before = l.leaves[k - 1].1.clone();
-                for o in l.ops.iter().filter(|o| o.from >= l.leaves[k - 1].0 && o.from < from) {
+                for o in l.ops.iter().filter(|o| o.from >= l.leaves[k - 1].0 && o.from < from && o.gone > t) {
                     o.op.paint(&mut self.before, 1.0);
                 }
             }
             self.base = l.leaves[k].1.clone();
             self.done = l.ops.iter().position(|o| o.from >= from).unwrap_or(l.ops.len());
-            (self.leaf, self.up) = (k, up);
+            (self.leaf, self.up, self.out) = (k, up, l.ops.iter().filter(|o| o.from >= from && o.gone <= t).count());
         }
         if up != self.up || self.done > 0 && l.ops[self.done - 1].to > t {
             self.up = up;
@@ -945,7 +1037,7 @@ impl Slate {
         }
         while self.done < l.ops.len() && l.ops[self.done].to <= t {
             let o = &l.ops[self.done];
-            if o.op.bounds().3 - up > -80.0 {
+            if o.op.bounds().3 - up > -80.0 && o.gone > t {
                 moved(&o.op, up).paint(&mut self.base, 1.0);
             }
             self.done += 1;

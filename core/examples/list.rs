@@ -14,6 +14,11 @@ fn main() {
             }
         }
     }
+    for t in include_str!("../assets/tours.txt").lines().filter_map(|l| l.split_once(" | ")) {
+        for w in hindi::spoken(t.1).split(|c: char| !c.is_ascii_alphabetic()).filter(|w| !w.is_empty()) {
+            left.insert(w.to_string());
+        }
+    }
     println!("LEFT {} {}", left.len(), left.into_iter().collect::<Vec<_>>().join(" "));
     println!("NEW {} {}", new.len(), new.iter().filter(|(_, d)| !d.chars().any(|c| c.is_ascii_alphabetic())).map(|(w, d)| format!("{w}={d}")).collect::<Vec<_>>().join(" "));
 }

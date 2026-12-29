@@ -576,7 +576,43 @@ const CONTEXT: &[(&str, &str)] = &[
 ];
 /// A Hinglish or Hindi line, ready for the voice: Devanagari, numbers and symbols as words.
 pub fn spoken(s: &str) -> String {
-    CONTEXT.iter().fold(spelled(s), |t, (a, b)| t.replace(a, b))
+    CONTEXT.iter().fold(spelled(&told_apart(s)), |t, (a, b)| t.replace(a, b))
+}
+/// "is", "the", "to", "do", "me", "main" and "hat" are words in both languages. The words beside them tell which.
+fn told_apart(s: &str) -> String {
+    const LOW: [(char, &str); 9] = [('₂', "two"), ('₃', "three"), ('₄', "four"), ('₅', "five"), ('₆', "six"), ('₇', "seven"), ('₈', "eight"), ('₉', "nine"), ('₁', "one")];
+    let mut t = s.replace("₁₂", " twelve ").replace("₁₀", " ten ").replace("₁₁", " eleven ").replace("o'clock", "o clock").replace("V3", "V three");
+    for (c, w) in LOW {
+        if t.contains(c) {
+            t = t.replace(c, &format!(" {w} "));
+        }
+    }
+    let w: Vec<&str> = t.split(' ').collect();
+    let bare = |x: &str| x.trim_matches(|c: char| !c.is_alphanumeric()).to_lowercase();
+    let end = |x: &str| x.ends_with(['.', ',', '?', '!', ':', ';']);
+    // the nearest real word on each side, inside the same clause
+    let next = |i: usize| if end(w[i]) { None } else { w[i + 1..].iter().find(|x| !x.is_empty()).copied() };
+    let prev = |i: usize| w[..i].iter().rev().find(|x| !x.is_empty()).filter(|x| !end(x)).copied();
+    let english = |x: &str| { let b = bare(x); x.chars().next().is_some_and(char::is_uppercase) || dict().english.contains(b.as_str()) && !dict().deva.contains_key(b.as_str()) };
+    let one = |x: Option<&str>, v: &[&str]| x.is_some_and(|x| v.contains(&bare(x).as_str()));
+    (0..w.len()).map(|i| {
+        let b = bare(w[i]);
+        let new = match b.as_str() {
+            // "ghar the" ends a clause; "the Sun" and "The kisi …" don't
+            "the" if prev(i).is_none() || one(next(i), &["main"]) || next(i).is_some_and(english) => "zthe",
+            "is" if one(next(i), &["written", "sung", "being", "a", "an", "the", "black", "over", "dash", "not", "ban", "busy", "tired", "called", "made", "built", "eaten", "am"]) || one(prev(i), &["he", "she", "it", "birthday", "that", "who", "what", "there"]) || w[i].ends_with(',') && one(w.get(i + 1).copied(), &["am", "are", "was"]) => "ziz",
+            "to" if one(prev(i), &["said", "asked", "equal", "application", "going", "want", "speak", "listen", "how"]) || one(next(i), &["me", "be", "the", "a", "go", "him", "her", "them", "school"]) => "ztoo",
+            "do" if one(next(i), &["you", "we", "they", "i", "not", "hat"]) || one(prev(i), &["where", "what", "how", "why", "when"]) => "zdoo",
+            "me" if one(prev(i), &["to", "said", "asked", "told", "give", "grant", "help", "tell", "ka"]) => "zmee",
+            "main" if one(next(i), &["baat", "baatein", "point", "points", "difference", "causes", "cause", "features", "life", "part", "parts", "reason", "reasons", "hissa", "hisse", "idea", "road", "type", "types"]) => "zmayn",
+            "hat" if one(next(i), &["jaata", "jaati", "jaate", "jaayega", "jaayenge", "gaya", "gaye", "kar", "jao"]) => "zhat",
+            "man" if one(prev(i), &["honest", "old", "young", "good", "a", "the", "spider", "iron"]) => "zman",
+            "hi" if w[i].starts_with('H') && one(next(i), &["ya", "or"]) => "zhaai",
+            _ => return w[i].to_string(),
+        };
+        let from = w[i].find(char::is_alphanumeric).unwrap_or(0);
+        format!("{}{new}{}", &w[i][..from], w[i][from..].trim_start_matches(char::is_alphanumeric))
+    }).collect::<Vec<_>>().join(" ")
 }
 /// The signs of higher maths as words: "∫₀^(π/2) sin⁻¹x dx" is "integral 0 se π/2 tak sin inverse x d x".
 fn signs(s: &str) -> String {
@@ -796,7 +832,7 @@ mod higher_maths {
     use super::*;
     #[test]
     fn is_read_as_words() {
-        for (a, b) in [("∫₀^(π/2) sin x dx", "इंटीग्रल शून्य से पाई बटा दो तक साइन एक्स डी एक्स"), ("log 2 sirf ek number hai", "लॉग दो सिर्फ एक नंबर है"), ("P(A|E₁)", "पी ए गिवेन ई एक"), ("tan⁻¹ x", "टैन इन्वर्स एक्स"), ("Bahut log aaye", "बहुत लोग आए")] {
+        for (a, b) in [("∫₀^(π/2) sin x dx", "इंटीग्रल शून्य से पाई बटा दो तक साइन एक्स डी एक्स"), ("log 2 sirf ek number hai", "लॉग दो सिर्फ एक नंबर है"), ("P(A|E₁)", "पी ए गिवेन ई वन"), ("tan⁻¹ x", "टैन इन्वर्स एक्स"), ("Bahut log aaye", "बहुत लोग आए")] {
             assert_eq!(spoken(a).trim_end_matches('.'), b);
         }
         // nothing is left that the voice can't say

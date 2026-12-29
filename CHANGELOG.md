@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.1
+
+- Lessons walk through the diagram part by part: a circle round one part, an arrow from here to there, with the reason. Each mark is rubbed out before the next. 69 diagrams have such a walk
+- Contents are named one by one as they are ticked, every topic is announced, and lessons are told more slowly
+- A wrong step in a student's solution is proved wrong on the rough side
+- Pronunciation: about 100 words that were read as another word are right now, and "is", "the", "to", "do", "me" and "main" are told apart in English and Hindi. CO₂ is "C O two"
+
 ## 1.4.0
 
 - Lesson videos show proper notes that are already written: ruled pages, labelled diagrams and photos, formulas. The pencil circles parts of the diagram, underlines words as they are said and writes a short note
