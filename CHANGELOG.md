@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0
+
+- Lessons in English are as complete as in Hinglish: the walk through 69 diagrams, a reason or example, a written note and an exam tip for all 134 lessons, and the lessons about India
+- YouTube videos: send a link, paste the transcript, and Wren explains the video with times, answers questions about it, and makes notes, slides, a quiz or a new video from it. Each sentence is checked against the transcript
+- "In english make notes on atoms" no longer takes the language for the topic, and "why is saline 0.9 percent" is no longer taken for a sum
+
 ## 1.4.1
 
 - Lessons walk through the diagram part by part: a circle round one part, an arrow from here to there, with the reason. Each mark is rubbed out before the next. 69 diagrams have such a walk

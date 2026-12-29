@@ -43,6 +43,8 @@ Pictures are in `core/assets/pics.bin`, listed in `pics.txt`: lesson, point, siz
 
 The walk through a diagram is in `core/assets/tours.txt`: `x,y | what is said` draws a circle, `x,y>x,y>x,y | what is said` an arrow, with places in percent of the picture.
 
+The same walk in English is in `tours-en.txt`: only the sentences, in the same order. English reasons, notes and exam tips are in `deep-en.txt`.
+
 ## Drawings
 
 - `sun "sunlight" > leaf ^ "leaf"`: pictures with labels. `>` draws an arrow, `+` puts them side by side

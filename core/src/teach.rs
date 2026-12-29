@@ -123,7 +123,9 @@ impl App {
         }
         let more = |topic: &str| json!(topic);
         let in_hindi = hindi::has_deva(asked) || hindi::is_hinglish(asked);
-        if let Some(s) = solve::solve(q) {
+        // "why is saline 0.9 percent?" has a number in it but isn't a sum
+        let why = !q.contains('=') && q.to_lowercase().split(|c: char| !c.is_alphanumeric()).any(|w| ["why", "kyun", "kyu", "kyon"].contains(&w));
+        if let Some(s) = solve::solve(q).filter(|_| !why) {
             self.save_answer(reply, &if lang.is_hi() { tutor::worked_hi(&s, style) } else { tutor::worked(&s, style) }, &json!({"solved": s.topic, "more": more(q)}))?;
             return Ok(true);
         }
@@ -423,17 +425,21 @@ impl App {
     pub(crate) fn teach(self: &Arc<Self>, chat: i64, user: i64, reply: i64, kind: &str, again: bool, online: bool) -> R<()> {
         let text: String = lock(&self.db).query_row("SELECT text FROM messages WHERE id=?", [user], |r| r.get(0)).map_err(e)?;
         let lang = self.lang_of(&text);
+        if self.wants_transcript(chat, user, reply)? {
+            return Ok(());
+        }
+        let video = self.about_video(chat, user, &text);
         let (style, rest) = self.style_of(chat, user, &text);
         let topic = tutor::wants(&rest).map(|w| w.1).unwrap_or_else(|| tutor::topic(&rest));
         // sums to practise are made fresh
-        if kind == "quiz" {
+        if kind == "quiz" && video.is_none() {
             let t = if topic.is_empty() { self.talked_about(chat, user).unwrap_or_default() } else { topic.clone() };
             if let Some(q) = tutor::practice(&t, seed(), lang) {
                 return self.save_answer(reply, "", &json!({"quiz": q, "name": heading(&t)}));
             }
         }
         // a photo sent along: the solution in it, or the question in it
-        let topic = match self.photo_for(chat, user, &text).filter(|_| self.installed(DESI).is_some() && self.eyes().exists()) {
+        let topic = match self.photo_for(chat, user, &text).filter(|_| video.is_none() && self.installed(DESI).is_some() && self.eyes().exists()) {
             Some(f) if topic.split_whitespace().count() < 6 => {
                 self.step(reply, "Reading the photo…");
                 let ask = if photo::number(&text).is_some() { photo::copy_ask(&text) } else { "Write out the question and its whole solution in this photo exactly as written, line by line. Write only that.".into() };
@@ -443,7 +449,10 @@ impl App {
             _ => topic,
         };
         let topic = if topic.is_empty() { self.talked_about(chat, user).unwrap_or_default() } else { topic };
-        let mut l = self.material(chat, user, reply, &topic, lang)?;
+        let mut l = match &video {
+            Some((v, part)) => self.video_lesson(reply, v, part, lang)?,
+            None => self.material(chat, user, reply, &topic, lang)?,
+        };
         // "for class 10" asks for the plain exam notebook, a lower class for the colourful pages
         if let Some(c) = lesson::class_of(&text) {
             l.class = c;
@@ -468,6 +477,9 @@ impl App {
         let slug = slug.split('-').filter(|p| !p.is_empty()).take(6).collect::<Vec<_>>().join("-");
         let base = format!("{reply}-{}", if slug.is_empty() { "lesson".into() } else { slug });
         let mut meta = json!({"name": l.title, "article": l.article, "more": if l.worked { topic.clone() } else { l.title.clone() }});
+        if let Some((v, _)) = &video {
+            meta["tube"] = json!(v.name);
+        }
         let words = l.answer(style);
         match kind {
             "quiz" => {

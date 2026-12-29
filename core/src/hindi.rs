@@ -138,7 +138,8 @@ pub fn roman(s: &str) -> String {
             continue;
         }
         if !w.is_empty() {
-            o += &dict().roman.get(&bare(&w)).cloned().unwrap_or_else(|| spell(&w));
+            // the unit and the law, not the holy word: it stands in physics far more often here
+            o += &matches!(w.as_str(), "ओम" | "ओह्म").then(|| "Ohm".to_string()).or_else(|| dict().roman.get(&bare(&w)).cloned()).unwrap_or_else(|| spell(&w));
             w.clear();
         }
         o.push(if c == '।' { '.' } else { c });

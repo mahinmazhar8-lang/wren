@@ -22,11 +22,13 @@ pub mod photo;
 pub mod slides;
 pub mod solve;
 pub mod twelve;
+pub mod tube;
 pub mod tutor;
 pub mod video;
 pub mod voice;
 pub mod work;
 mod teach;
+mod watch;
 mod widths;
 
 use base64::Engine as _;
@@ -940,7 +942,14 @@ impl App {
             v
         };
         for m in metas {
-            self.remove_files(&serde_json::from_str(&m).unwrap_or_default());
+            let m: Value = serde_json::from_str(&m).unwrap_or_default();
+            self.remove_files(&m);
+            // the words of a video belong to its chat; the person's own files stay
+            for d in m["docs"].as_array().into_iter().flatten().filter(|d| d["name"].as_str().is_some_and(|n| n.starts_with(tube::NAME))) {
+                if let Some(i) = d["id"].as_i64() {
+                    let _ = lock(&self.library).remove_doc(i);
+                }
+            }
         }
         lock(&self.db).execute("DELETE FROM chats WHERE id=?", [id]).map_err(e)?;
         Ok(Value::Null)
@@ -984,7 +993,9 @@ impl App {
     }
 
     fn send(self: &Arc<Self>, a: &Value) -> R<Value> {
-        let typed = hindi::latin(a["text"].as_str().unwrap_or("").trim());
+        let raw = a["text"].as_str().unwrap_or("").trim();
+        let told = self.transcript(a["chat"].as_i64(), raw)?;
+        let typed = told.as_ref().map_or_else(|| hindi::latin(raw), |t| t.0.clone());
         let docs: Vec<i64> = a["docs"].as_array().into_iter().flatten().filter_map(Value::as_i64).collect();
         if typed.is_empty() {
             return Err("Write a message first.".into());
@@ -996,9 +1007,20 @@ impl App {
             Some(c) => lock(&self.db).query_row("SELECT kind FROM messages WHERE chat=? AND role='assistant' ORDER BY id DESC LIMIT 1", [c], |r| r.get(0)).unwrap_or_default(),
             None => String::new(),
         };
-        let make = if docs.is_empty() { tutor::wants(&text) } else { None };
+        // a YouTube link, or a chat that already has a video in it
+        let linked = tube::link(&typed);
+        let watched = docs.is_empty() && linked.is_none() && chat.is_some_and(|c| self.seen(c, i64::MAX).is_some());
+        let make = match &linked {
+            Some((_, rest)) => tube::want(rest.lines().next().unwrap_or("")),
+            None if told.is_some() => tube::want(&typed),
+            None if watched => tube::want(&typed).or_else(|| if tube::refers(&typed) { None } else { tutor::wants(&text) }),
+            None if docs.is_empty() => tutor::wants(&text),
+            None => None,
+        };
         let mode = if let Some((m, _)) = &make {
             m.kind()
+        } else if linked.is_some() || told.is_some() {
+            "text"
         } else if solve::solve(&lesson::style(&text).1).is_some() {
             "text" // "find the area of…" is a sum, not a search
         } else if self.pdf_ask(chat, i64::MAX, &text, !docs.is_empty())?.is_some() {
@@ -1012,15 +1034,19 @@ impl App {
         } else {
             "text"
         };
-        self.ready_for(if docs.is_empty() { mode } else { "files" })?;
+        self.ready_for(if docs.is_empty() && linked.is_none() { mode } else { "files" })?;
         // a new picture without a style: let the person choose one first
         let fresh = intent::picture(&text).is_some() || intent::foreign_picture(&text).is_some() || intent::picture_of_this(&text);
         if mode == "image" && fresh && a["look"].is_null() && !intent::has_look(&text) && !intent::blocked_picture(&text) {
             return Ok(json!({"choose": "look"}));
         }
         // a video sounds best in Wren's own voice: offer the download first
-        if mode == "video" && a["voice"] != "phone" {
+        if mode == "video" && linked.is_none() && a["voice"] != "phone" {
             if let Some(id) = self.voice_for_video(chat, &typed) {
+                // the same message comes again after this
+                if let Some(d) = told.as_ref().and_then(|t| t.1[0]["id"].as_i64()) {
+                    let _ = lock(&self.library).remove_doc(d);
+                }
                 return Ok(json!({"choose": "voice", "id": id}));
             }
         }
@@ -1038,6 +1064,8 @@ impl App {
                 Some(c) => c,
                 None => {
                     tx.execute("INSERT INTO chats(temp,title,created,updated) VALUES(?,?,?,?)", params![a["temp"] == true, match &make {
+                        _ if linked.is_some() => "YouTube video".into(),
+                        _ if told.is_some() => intent::title(told.as_ref().and_then(|t| t.1[0]["name"].as_str()).unwrap_or("Video").trim_start_matches(tube::NAME)),
                         Some((_, t)) if !t.is_empty() => intent::title(&heading(t)),
                         _ if mode == "pdf" => intent::title(&heading(about(&text))),
                         _ => intent::title(&typed),
@@ -1047,7 +1075,7 @@ impl App {
             };
             let icon = if mode == "text" { "" } else { mode };
             tx.execute("UPDATE chats SET updated=?, icon=CASE WHEN ?='' THEN icon ELSE ? END WHERE id=?", params![t, icon, icon, chat]).map_err(e)?;
-            let mut meta = if names.is_empty() { json!({}) } else { json!({"docs":names}) };
+            let mut meta = if let Some((_, d)) = &told { json!({"docs": d}) } else if names.is_empty() { json!({}) } else { json!({"docs":names}) };
             if let Some(s) = lesson::style(&text).0 {
                 meta["style"] = json!(teach::code(s));
             }
@@ -1307,6 +1335,16 @@ impl App {
     fn answer(&self, chat: i64, user: i64, reply: i64, research: bool, online: bool, again: bool) -> R<()> {
         let question: String = lock(&self.db).query_row("SELECT text FROM messages WHERE id=?", [user], |r| r.get(0)).map_err(e)?;
         let mut meta = json!({});
+        if self.wants_transcript(chat, user, reply)? {
+            return Ok(());
+        }
+        let video = self.seen(chat, user);
+        if let Some(v) = &video {
+            let all = tube::whole(&question) && (v.msg == user || tube::refers(&question) || !question.trim().is_empty() && question.split_whitespace().count() < 4);
+            if all {
+                return self.tell_video(reply, v, self.lang_of(&question));
+            }
+        }
         let asked = question.clone();
         let mut lang = self.lang_of(&asked);
         let in_hindi = hindi::has_deva(&asked) || hindi::is_hinglish(&asked);
@@ -1396,16 +1434,16 @@ impl App {
             read = Some(t);
         }
         // exact answers and ready lessons come first: they are instant and don't guess
-        if read.is_none() && self.chat_docs(chat, user)?.is_empty() && self.quick(reply, &asked, lang, &question, style, research, again)? {
+        if read.is_none() && self.docs_for(chat, user, &asked)?.is_empty() && self.quick(reply, &asked, lang, &question, style, research, again)? {
             return Ok(());
         }
-        if lang.is_hi() && read.is_none() && !research && !again && style != lesson::Style::Caveman && self.chat_docs(chat, user)?.is_empty() {
+        if lang.is_hi() && read.is_none() && !research && !again && style != lesson::Style::Caveman && self.docs_for(chat, user, &asked)?.is_empty() {
             if let Some(t) = lesson::told(&asked) {
                 return self.save_answer(reply, t, &json!({"solved": "Lesson"}));
             }
         }
         if lang.is_hi() && !self.speaks_hindi() {
-            if in_hindi && read.is_none() && self.chat_docs(chat, user)?.is_empty() {
+            if in_hindi && read.is_none() && self.docs_for(chat, user, &asked)?.is_empty() {
                 let t = "Is sawaal ka achha jawab dene ke liye mujhe **Advanced** chahiye. Ek baar download kar lo (1.6 GB), phir bina internet ke bhi chalega.\n\nAbhi ke liye main yeh sab kar sakta hoon:\n- School topics: “gravity samjhao”, “samvidhan kya hai”\n- Maths: “2x + 3 = 7 solve karo”\n- Video, notes, slides, quiz: “magnets par video banao”";
                 return self.save_answer(reply, t, &json!({"need": DESI}));
             }
@@ -1423,12 +1461,12 @@ impl App {
         if let Some(h) = hint {
             sent = format!("{sent}\n\nWorked out exactly, the answer is: {h}.  Pick the option that says the same.");
         }
-        if let Some(k) = lesson::known(&question).filter(|_| !work && !self.chat_docs(chat, user).is_ok_and(|d| !d.is_empty())) {
+        if let Some(k) = lesson::known(&question).filter(|_| !work && !self.docs_for(chat, user, &asked).is_ok_and(|d| !d.is_empty())) {
             sent = format!("From the textbook: {k}\n\nQuestion: {sent}");
         }
 
         // files attached anywhere in this chat stay available to later questions
-        let docs = self.chat_docs(chat, user)?;
+        let docs = self.docs_for(chat, user, &asked)?;
         if research {
             // "research this" means the question before it
             let topic = match intent::research(&question) {
@@ -1450,9 +1488,15 @@ impl App {
             meta["sources"] = json!(sources);
             meta["note"] = json!(note);
         } else if !docs.is_empty() {
+            if let Some(v) = &video {
+                sent = format!("{}\n\nQuestion: {sent}", self.from_video(reply, v, &question, &asked)?);
+                meta["tube"] = json!(v.name);
+                meta["at"] = json!(self.said_at(v, &question));
+            } else {
             self.step(reply, "Reading your file…");
             let notes = self.read_docs(&docs, &question)?;
             sent = format!("{notes}\n\nUse the file text above to answer. If the answer isn't in it, say so.\n\n{sent}");
+            }
         }
         if !research && docs.is_empty() && self.smart() {
             if let Some(p) = lock(&self.library).quick_fact(&if in_hindi { hindi::subject(&question) } else { question.clone() }) {
@@ -2287,6 +2331,20 @@ mod tests {
             assert!(m["kind"] == "pdf" || (m["meta"]["need"] == "starter") == need, "{q}: {m}");
             assert_ne!(m["meta"]["error"], "NEED:text", "{q}");
         }
+    }
+
+    #[test]
+    fn a_pasted_transcript_belongs_to_its_link() {
+        let (_d, a) = app();
+        let t: String = (0..12).map(|i| format!("0:{:02}\nwater moves through the membrane into the cell\n", i * 4)).collect();
+        assert_eq!(a.call("send", &json!({"text": "explain https://youtu.be/dQw4w9WgXcQ"})).unwrap_err(), "NEED:files");
+        assert_eq!(a.call("send", &json!({"text": t})).unwrap_err(), "NEED:files", "a transcript needs Advanced");
+        assert!(a.transcript(None, "a long message about water ".repeat(20).as_str()).unwrap().is_none(), "an ordinary message is not a transcript");
+        lock(&a.db).execute_batch("INSERT INTO chats(id,title,icon,created,updated) VALUES(9,'x','',1,1); INSERT INTO messages(chat,role,text,meta,created) VALUES(9,'user','l','{\"docs\":[{\"id\":1,\"name\":\"YouTube: Osmosis\"}]}',1)").unwrap();
+        lock(&a.library).add_doc("YouTube: Osmosis", "[0:00] water moves through the membrane", 1).unwrap();
+        assert_eq!(a.seen(9, i64::MAX).unwrap().name, "Osmosis");
+        a.call("delete_chat", &json!({"id": 9})).unwrap();
+        assert!(lock(&a.library).docs().unwrap().is_empty(), "the words of a video go with their chat");
     }
 
     #[test]

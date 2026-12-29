@@ -226,6 +226,8 @@ function message(m) {
   if (meta.read) h += `<details class="readit"><summary>${S.state.settings.lang === 'english' ? 'Question I read' : 'Maine yeh sawaal padha'}</summary><p dir="auto">${esc(meta.read)}</p></details>`;
   if (text) h += `<div class="md">${markdown(text, src)}</div>`;
   if (meta.need) { const m = meta.need === 'starter' ? S.state.models.basic : S.state.models.advanced; h += (meta.need === 'starter' ? S.state.models.starter.installed : m.installed) ? `<div class="fact">${i('check')}${S.state.settings.lang === 'english' ? 'Ready now. Ask me again.' : 'Ab ready hai. Phir se poochho.'}</div>` : `<div class="plaincard">${card(m)}</div>`; }
+  if (meta.open) h += `<button class="btn" data-act="openvid" data-url="${esc(meta.open)}">Open the video</button>`;
+  if (meta.tube) h += `<div class="fact">${i('check')}From the video${meta.at ? ` at ${esc(meta.at)}` : ''}: ${esc(meta.tube)}</div>`;
   if (meta.solved) h += `<div class="fact">${i('check')}Worked out exactly, not guessed</div>`;
   if (meta.fact) h += `<button class="fact" data-act="fact" data-id="${meta.fact.article}">${i('book')}Checked: ${esc(meta.fact.title)}</button>`;
   if (meta.deep) h += `<div class="fact">${i('check')}Answered with Deep thinking</div>`;
@@ -671,7 +673,7 @@ function drawSettings() {
 }
 function drawAbout() {
   const m = S.state.models, all = [{ name: 'Starter', licence: m.starter.licence }, ...m.chat, ...m.image, m.library];
-  page('About', `<div class="about">${wren('mark')}<h2>Wren</h2><p class="lead">Version 1.4.1</p></div><div class="sec">Models and library</div>${all.map(x => `<div class="card"><b>${esc(x.name)}</b><small>Licence: ${esc(x.licence)}</small></div>`).join('')}
+  page('About', `<div class="about">${wren('mark')}<h2>Wren</h2><p class="lead">Version 1.5.0</p></div><div class="sec">Models and library</div>${all.map(x => `<div class="card"><b>${esc(x.name)}</b><small>Licence: ${esc(x.licence)}</small></div>`).join('')}
     <div class="sec">Built with</div><p class="lead">llama.cpp, stable-diffusion.cpp and ggml (MIT), Real-ESRGAN (BSD 3-Clause), Google Mobile Ads SDK (Android version), Supertonic 3 (OpenRAIL-M), ONNX Runtime (MIT), OpenH264 (BSD 2-Clause), rusty_aac (Apache 2.0), tiny-skia and ttf-parser (BSD and MIT), Tabler Icons and Fluent Emoji (MIT), Patrick Hand and Kalam (SIL Open Font License), DejaVu fonts, Tauri (MIT and Apache 2.0), SQLite (public domain), Newsreader and Instrument Sans (SIL Open Font License). Encyclopedia text comes from Wikipedia contributors, CC BY-SA 4.0. Diagrams and photos in the lessons come from OpenStax textbooks (Rice University), CC BY 4.0, cropped and made smaller. Access the books for free at openstax.org.</p><p class="lead">Ideas from DeepTutor, ManimGX, i-have-adhd, LearnHarness and Frametell. See the licences for details.</p><button class="link mid" data-act="go" data-to="licences">Read the licences</button><button class="link mid" data-act="go" data-to="terms">Terms of use</button><button class="link mid" data-act="go" data-to="privacy">Privacy policy</button>`);
 }
 async function drawLegal(title, file) {
@@ -801,6 +803,7 @@ const ACT = {
   quiznext: b => { S.quiz[+b.dataset.id].at++; redraw(+b.dataset.id); },
   quizagain: b => { S.quiz[+b.dataset.id] = { at: 0, got: [] }; redraw(+b.dataset.id); },
   file: b => { closeSheet(); if (!S.state.unlocked) return problem('NEED:files'); $('#file').dataset.lib = b.dataset.lib || ''; $('#file').click(); },
+  openvid: b => { if (!navigator.onLine) return toast('This link needs an internet connection.'); tryIt(() => openLink(b.dataset.url)); },
   undoc: b => { S.docs = S.docs.filter(d => d.id !== +b.dataset.id); drawComposer(); },
   'chat-menu': () => chatMenu(S.chat, S.title, S.pinned),
   copy: async b => { const m = S.msgs.find(m => m.id === +b.dataset.id); await copyText(m.text.replace(/\s?\[\d(?:, ?\d)*\]/g, m.meta.sources ? '' : '$&')); b.innerHTML = i('check'); setTimeout(() => { b.innerHTML = i('copy'); }, 1500); },

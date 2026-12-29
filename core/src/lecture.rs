@@ -671,6 +671,12 @@ fn solve(d: &mut Desk, l: &Lesson, tr: &dyn Fn(&'static str, &'static str) -> &'
     true
 }
 
+/// How a short written note is said in English: "Leaf = solar panel" is "leaf means solar panel".
+fn jotted(t: &str) -> String {
+    let sum = t.contains(|c: char| "+×÷²³½√₁₂ₓ/".contains(c) || c.is_ascii_digit());
+    let t = if t.matches('→').count() == 1 { t.replace('→', if t.contains('+') { "gives" } else { "to" }) } else { t.to_string() };
+    crate::lesson::aloud(&if sum { t } else { t.replace('=', "means") })
+}
 /// Everyday words of a Hinglish explanation, and what the page calls them.
 const SAME: &[(&str, &str)] = &[
     ("paani", "water"), ("khana", "food"), ("hawa", "air"), ("patte", "leaves"), ("patta", "leaf"), ("dhoop", "sunlight"), ("roshni", "light"), ("khoon", "blood"), ("dil", "heart"), ("mitti", "soil"), ("zameen", "land"), ("jeev", "organism"),
@@ -808,7 +814,7 @@ impl Desk<'_> {
         // "Villi → zyada jagah" is "villi se zyada jagah"; a chain of arrows is one thing after another
         let told = if t.matches('→').count() == 1 { t.replace('→', "se") } else { t.to_string() };
         let told = if t.contains(|c: char| "+×÷²³".contains(c)) { told } else { told.replace('=', "matlab") };
-        let (a, b) = self.speak(&if self.hi { talk_hi(&told) } else { crate::lesson::aloud(t) });
+        let (a, b) = self.speak(&if self.hi { talk_hi(&told) } else { jotted(t) });
         let long: Vec<f32> = ops.iter().map(|o| weight(&if self.hi { talk_hi(&o.1) } else { o.1.clone() }) + 0.35).collect();
         let all: f32 = long.iter().sum::<f32>().max(0.1);
         let mut from = a;

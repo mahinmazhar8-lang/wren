@@ -240,7 +240,7 @@ impl Library {
         let doc = tx.last_insert_rowid();
         for c in chunks(text, 2400) {
             tx.execute("INSERT INTO articles(doc,title,body) VALUES(?,?,?)", params![doc, name, pack(&c)]).map_err(e)?;
-            tx.execute("INSERT INTO fts(rowid,title,body) VALUES(?,?,?)", params![tx.last_insert_rowid(), name, c]).map_err(e)?;
+            tx.execute("INSERT INTO fts(rowid,title,body) VALUES(?,?,?)", params![tx.last_insert_rowid(), name, if crate::hindi::has_deva(&c) { format!("{c} {}", crate::hindi::roman(&c)) } else { c }]).map_err(e)?;
         }
         tx.commit().map_err(e)?;
         Ok(doc)

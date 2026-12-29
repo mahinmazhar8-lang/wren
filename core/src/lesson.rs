@@ -92,8 +92,51 @@ fn all() -> &'static [(Lesson, Vec<Vec<String>>)] {
                 }
             }
             Some((l, names))
-        }).chain(chapters().iter().map(|c| (c.0.clone(), c.2.clone()))).collect()
+        }).chain(india()).chain(chapters().iter().map(|c| (c.0.clone(), c.2.clone()))).map(|(l, n)| (deepen(l), n)).collect()
     })
+}
+/// The lessons made for India: their drawings and what their pages say.
+fn india() -> Vec<(Lesson, Vec<Vec<String>>)> {
+    include_str!("../assets/india.txt").split("\n# ").map(|b| {
+        let mut lines = b.trim_start_matches("# ").lines();
+        let mut head = lines.next().unwrap_or("").split(" | ").map(str::trim);
+        let mut l = Lesson { title: head.next().unwrap_or("").into(), subject: head.next().unwrap_or("").into(), ..Default::default() };
+        let names = head.next().unwrap_or("").split(',').chain([l.title.as_str()]).map(words).filter(|w| !w.is_empty()).collect();
+        l.points = lines.filter_map(|x| x.strip_prefix("- ")?.split_once(" | ")).map(|(k, v)| {
+            let (v, t) = v.split_once(" | ").unwrap_or((v, ""));
+            Point { key: k.trim().into(), vis: v.trim().into(), say: t.trim().into(), kid: t.trim().into(), ..Default::default() }
+        }).collect();
+        (l, names)
+    }).collect()
+}
+/// The reasons, examples, notes and exam tips of the English lessons.
+fn deepen(mut l: Lesson) -> Lesson {
+    static D: OnceLock<HashMap<&'static str, Vec<&'static str>>> = OnceLock::new();
+    let d = D.get_or_init(|| format_static(include_str!("../assets/deep-en.txt")));
+    let mut i = 0;
+    for x in d.get(l.title.as_str()).into_iter().flatten() {
+        let Some((k, r)) = x.split_once(' ') else { continue };
+        let p: Vec<&str> = r.split(" | ").map(str::trim).collect();
+        match (k, p.len()) {
+            ("h:", 1) => (l.hook, l.kid_hook) = (r.into(), r.into()),
+            ("-", 2) if i < l.points.len() => {
+                (l.points[i].key_line, l.points[i].more) = (p[0].into(), p[1].into());
+                i += 1;
+            }
+            ("r:", 1) => l.remember = r.into(),
+            ("x", 2) => l.tip = (p[0].into(), p[1].into()),
+            ("q:", 5) => l.quiz.push(Quiz { ask: p[0].into(), right: p[1].into(), wrong: vec![p[2].into(), p[3].into()], why: p[4].into(), book: None }),
+            _ => {}
+        }
+    }
+    l
+}
+fn format_static(t: &'static str) -> HashMap<&'static str, Vec<&'static str>> {
+    t.trim_start_matches("# ").split("\n# ").filter_map(|b| { let mut l = b.lines(); Some((l.next()?, l.collect())) }).collect()
+}
+/// Every English lesson, for the tools that check them.
+pub fn english() -> impl Iterator<Item = &'static Lesson> {
+    all().iter().map(|l| &l.0)
 }
 type Chapter = (Lesson, Lesson, Vec<Vec<String>>);
 /// Chapters written for Indian schools: English for the page, Hinglish for the voice. A newer set can be fetched.
@@ -160,27 +203,17 @@ fn first_sentence(s: &str) -> String {
 fn all_hi() -> &'static [(Lesson, Vec<Vec<String>>)] {
     static L: OnceLock<Vec<(Lesson, Vec<Vec<String>>)>> = OnceLock::new();
     L.get_or_init(|| {
-        // the lessons made for India have drawings of their own
-        let mut frames: Vec<(Lesson, Vec<Vec<String>>)> = all().to_vec();
-        for b in include_str!("../assets/india.txt").split("\n# ") {
-            let mut lines = b.trim_start_matches("# ").lines();
-            let mut head = lines.next().unwrap_or("").split(" | ").map(str::trim);
-            let mut l = Lesson { title: head.next().unwrap_or("").into(), subject: head.next().unwrap_or("").into(), ..Default::default() };
-            let names = head.next().unwrap_or("").split(',').chain([l.title.as_str()]).map(words).filter(|w| !w.is_empty()).collect();
-            l.points = lines.filter_map(|x| x.strip_prefix("- ")?.split_once(" | ")).map(|(k, v)| {
-                let (v, t) = v.split_once(" | ").unwrap_or((v, ""));
-                Point { key: k.trim().into(), vis: v.trim().into(), say: t.trim().into(), ..Default::default() }
-            }).collect();
-            frames.push((l, names));
-        }
-        let english = frames.clone();
+        let frames = all();
         include_str!("../assets/hinglish.txt").split("\n# ").filter_map(|b| {
             let mut lines = b.trim_start_matches("# ").lines();
             let mut head = lines.next()?.split(" | ").map(str::trim);
             let title = head.next()?;
             let (mut l, mut names) = frames.iter().find(|f| f.0.title == title)?.clone();
             names.extend(head.next().unwrap_or("").split(',').map(words).filter(|w| !w.is_empty()));
-            (l.lang, l.quiz, l.joke, l.kid_hook) = (Lang::Hinglish, vec![], String::new(), String::new());
+            (l.lang, l.quiz, l.joke, l.kid_hook, l.tip) = (Lang::Hinglish, vec![], String::new(), String::new(), Default::default());
+            for p in &mut l.points {
+                (p.key_line, p.more) = Default::default();
+            }
             let mut i = 0;
             for x in lines {
                 let Some((k, r)) = x.split_once(' ') else { continue };
@@ -216,7 +249,7 @@ fn all_hi() -> &'static [(Lesson, Vec<Vec<String>>)] {
                 }
             }
             // the same question from the English lesson stands on the page
-            if let Some((e, _)) = english.iter().find(|f| f.0.title == title) {
+            if let Some((e, _)) = frames.iter().find(|f| f.0.title == title) {
                 for (i, q) in l.quiz.iter_mut().enumerate() {
                     let same = |a: &str, b: &str| { let (a, b) = (words(a), words(b)); a.iter().any(|w| b.contains(w)) };
                     q.book = e.quiz.get(i).filter(|x| same(&x.right, &q.right)).map(|x| Box::new((x.ask.clone(), x.right.clone(), x.why.clone())));
@@ -760,6 +793,21 @@ pub fn aloud(s: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn english_lessons_are_as_complete() {
+        let mut walks = 0;
+        for l in english() {
+            assert!(!l.hook.is_empty() && !l.remember.is_empty() && !l.tip.1.is_empty() && l.quiz.len() > 1, "{}", l.title);
+            assert!(l.points.iter().all(|p| !p.say.is_empty() && !p.key_line.is_empty() && !p.more.is_empty()), "{}", l.title);
+            let hi = hinglish().find(|h| h.title == l.title).unwrap();
+            for i in 0..l.points.len() {
+                let (a, b) = (crate::pics::tour(l, i), crate::pics::tour(hi, i));
+                assert_eq!(a.len(), b.len(), "{} {i}", l.title);
+                walks += usize::from(!a.is_empty());
+            }
+        }
+        assert!(walks > 60, "{walks}");
+    }
     #[test]
     fn every_point_has_a_reason_and_every_lesson_a_tip() {
         for l in hinglish() {

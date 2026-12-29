@@ -67,8 +67,17 @@ pub fn wants(text: &str) -> Option<(Make, String)> {
     } else {
         return None;
     };
-    let t = topic(text.lines().next()?);
-    let back = ["this", "that", "it", "above", "this answer", "that answer", "the answer", "this question", "that question", "same", "last one", "previous", "this topic", "that topic", "the above"].contains(&t.to_lowercase().as_str());
+    // "in english make notes on atoms": the language isn't the topic
+    let mut line = text.lines().next()?.trim();
+    for k in ["in english", "in hinglish", "in hindi"] {
+        let l = line.to_lowercase();
+        if l.len() != line.len() {
+            break;
+        }
+        if l.starts_with(&format!("{k} ")) { line = line[k.len()..].trim_start_matches([' ', ',']) } else if l.ends_with(&format!(" {k}")) { line = line[..line.len() - k.len()].trim_end() }
+    }
+    let t = topic(line);
+    let back = ["this", "that", "it", "this video", "that video", "above", "this answer", "that answer", "the answer", "this question", "that question", "same", "last one", "previous", "this topic", "that topic", "the above"].contains(&t.to_lowercase().as_str());
     let rest: String = text.lines().skip(1).collect::<Vec<_>>().join(" ");
     let t = if back { String::new() } else { t };
     Some((m, if t.is_empty() && !rest.trim().is_empty() { rest.trim().into() } else { t }))
@@ -369,7 +378,7 @@ pub fn quiz(l: &Lesson, seed: u64) -> Vec<Ask> {
             let q = format!("{}_____{}", &p.say[..i], &p.say[i + p.key.len()..]);
             v.extend(ask(format!("Fill the gap: {q}"), p.key.clone(), keys.iter().filter(|x| **x != p.key).cloned().collect(), p.say.clone(), &mut k));
         } else if keys.len() >= 3 && !p.kid.is_empty() {
-            v.extend(ask(format!("Which one fits? “{}”", p.kid), p.key.clone(), keys.iter().filter(|x| **x != p.key).cloned().collect(), p.say.clone(), &mut k));
+            v.extend(ask(format!("Which one fits? “{}”", crate::photo::sentences(&p.kid).first().map_or("", |s| s.trim())), p.key.clone(), keys.iter().filter(|x| **x != p.key).cloned().collect(), p.say.clone(), &mut k));
         }
     }
     v

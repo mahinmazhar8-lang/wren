@@ -52,11 +52,14 @@ pub fn of(l: &Lesson, i: usize) -> Option<Photo> {
 }
 /// One step of a walk through a diagram: a place to circle or a way to draw, and what is said meanwhile.
 pub type Stop = (Vec<(f32, f32)>, String);
-/// The walk through the diagram of a lesson's idea, in Hinglish.
+/// The walk through the diagram of a lesson's idea, in the language of the lesson.
 pub fn tour(l: &Lesson, i: usize) -> &'static [Stop] {
-    static T: OnceLock<HashMap<String, Vec<Stop>>> = OnceLock::new();
+    static T: OnceLock<[HashMap<String, Vec<Stop>>; 2]> = OnceLock::new();
     let t = T.get_or_init(|| {
+        // the places are written once, with the Hinglish; the English lines follow in the same order
+        let english: HashMap<&str, Vec<&str>> = include_str!("../assets/tours-en.txt").trim_start_matches("# ").split("\n# ").filter_map(|b| { let mut l = b.lines(); Some((l.next()?, l.collect())) }).collect();
         let mut m: HashMap<String, Vec<Stop>> = HashMap::new();
+        let mut n: HashMap<String, Vec<Stop>> = HashMap::new();
         let mut same = vec![];
         for b in format!("\n{}", include_str!("../assets/tours.txt")).split("\n# ").skip(1) {
             let mut lines = b.lines();
@@ -70,22 +73,28 @@ pub fn tour(l: &Lesson, i: usize) -> &'static [Stop] {
                 let p: Option<Vec<(f32, f32)>> = at.split('>').map(|q| { let (x, y) = q.split_once(',')?; Some((x.trim().parse::<f32>().ok()? / 100.0, y.trim().parse::<f32>().ok()? / 100.0)) }).collect();
                 Some((p?, say.trim().to_string()))
             }).collect();
+            let v: Vec<Stop> = v;
+            if let Some(e) = english.get(head).filter(|e| e.len() == v.len()) {
+                n.insert(head.to_string(), v.iter().zip(e).map(|(s, e)| (s.0.clone(), e.to_string())).collect());
+            }
             m.insert(head.to_string(), v);
         }
         for (a, b) in same {
-            if let Some(v) = m.get(&b).cloned() {
-                m.insert(a, v);
+            for x in [&mut m, &mut n] {
+                if let Some(v) = x.get(&b).cloned() {
+                    x.insert(a.clone(), v);
+                }
             }
         }
-        m
+        [m, n]
     });
     // a picture found on the internet is another one
-    if !l.lang.is_hi() || l.photos.iter().any(|p| p.0 == i) {
+    if l.photos.iter().any(|p| p.0 == i) {
         return &[];
     }
     let from = if l.from.is_empty() { &l.title } else { &l.from };
     let i = l.points.get(i).map_or(i, |p| p.place.unwrap_or(i));
-    t.get(&format!("{from}|{}", i + 1)).map_or(&[], Vec::as_slice)
+    t[usize::from(!l.lang.is_hi())].get(&format!("{from}|{}", i + 1)).map_or(&[], Vec::as_slice)
 }
 pub fn count() -> usize {
     table().len()

@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img alt="Version 1.4.1" src="https://img.shields.io/badge/version-1.4.1-0f6157"></a>
+  <a href="CHANGELOG.md"><img alt="Version 1.5.0" src="https://img.shields.io/badge/version-1.5.0-0f6157"></a>
   <img alt="Android 9 or newer" src="https://img.shields.io/badge/Android-9%2B-0f6157">
   <img alt="Works offline" src="https://img.shields.io/badge/works-offline-0f6157">
   <a href="../../actions/workflows/test.yml"><img alt="Tests" src="https://github.com/mahinmazhar8-lang/wren/actions/workflows/test.yml/badge.svg"></a>
@@ -41,6 +41,7 @@ The voice is an AI voice, and the app says so. The previews above run at triple 
 | `Photosynthesis par video banao` | A whiteboard video that explains each idea, with a voice |
 | `Gravity caveman ki tarah samjhao` | The same idea in very simple words |
 | `Solar system par notes banao` | Handwritten notebook pages, as pictures and PDF |
+| A YouTube link, then the video's transcript pasted in | An explanation with times, answers about the video, and notes, slides, a quiz or a new video made from it |
 | `Climate change par presentation banao` | A PowerPoint file, with photos when you are online |
 | `Fractions par quiz lo` | Five questions, marked at once |
 | `draw a lighthouse at sunset` | A picture in the style you choose (one more download, 0.7 GB) |
