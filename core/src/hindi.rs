@@ -215,10 +215,33 @@ fn trim_fill(w: &[&str]) -> String {
     if ["is", "iska", "iski", "iske", "isko", "ispe", "ispar", "isi", "is topic", "yeh", "ye", "uska", "is", "same", "isse", "is topic par"].contains(&t.as_str()) { String::new() } else { t }
 }
 
+/// An English question with the order behind it: "A car … Find the retardation. video banao".
+/// The question is kept exactly as typed.
+fn order_last(text: &str) -> Option<String> {
+    let t = text.trim().trim_end_matches(['.', '!', '?', ' ']);
+    let mut w: Vec<&str> = t.split_whitespace().collect();
+    let low = |s: &str| s.to_lowercase();
+    if !["banao", "banado", "bana", "banaye", "banaiye", "chahiye", "dikhao", "do", "karo"].contains(&low(w.last()?).as_str()) {
+        return None;
+    }
+    while w.last().is_some_and(|x| ["banao", "banado", "bana", "banaye", "banaiye", "chahiye", "dikhao", "do", "karo"].contains(&low(x).as_str())) {
+        w.pop();
+    }
+    let head = match low(w.pop()?).as_str() { "video" | "vedio" | "vidio" => "make a video about ", "notes" => "make handwritten notes about ", _ => return None };
+    while w.last().is_some_and(|x| ["ka", "ki", "ke", "par", "pe", "ek", "iska", "isko", "is", "please", "pls", "mujhe"].contains(&low(x).as_str())) {
+        w.pop();
+    }
+    let q = w.join(" ");
+    let q = q.trim_end_matches([' ', ',', '-']);
+    (w.len() > 3 && !is_hinglish(q)).then(|| format!("{head}{q}"))
+}
 /// What a Hinglish or Hindi message asks for, in the English order the rest of the app understands.
 /// None when the message is not Hindi.
 pub fn english(text: &str) -> Option<String> {
     let hi = has_deva(text);
+    if let Some(t) = (!hi).then(|| order_last(text)).flatten() {
+        return Some(t);
+    }
     if !hi && !is_hinglish(text) || text.len() > 1500 {
         return None;
     }

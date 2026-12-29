@@ -279,6 +279,155 @@ const F: &[Form] = &[
     Form { topic: "Money", eq: "A = P*(1 + R/100)^T", look: "amount = P(1 + R/100)ᵀ", need: "compound", vars: &[('A', "amount|total|worth|interest", "money", ""), ('P', "principal|invest|deposit|loan|borrow|on", "money", ""), ('R', "rate|per annum|%", "percent", ""), ('T', "time|years|for", "years", "")], tip: "Compound interest earns interest on the interest." },
 ];
 
+/// Mirrors and lenses with the signs used in Indian schools: distances against the light are minus.
+fn optics(low: &str, qs: &[Qty]) -> Option<Solved> {
+    let mirror = low.contains("mirror");
+    if mirror == low.contains("lens") || !qs.iter().all(|q| q.dim == "length") || low.contains("refractive") {
+        return None;
+    }
+    let concave = low.contains("concave") || !mirror && low.contains("diverging") || mirror && low.contains("converging");
+    let convex = low.contains("convex") || mirror && low.contains("diverging") || !mirror && low.contains("converging");
+    if concave == convex {
+        return None;
+    }
+    let unit = &qs.first()?.unit;
+    if qs.iter().any(|q| q.unit != *unit) {
+        return None;
+    }
+    let (mut u, mut f, mut size, mut curve) = (None, None, None, None);
+    for q in qs {
+        let b = q.before.as_str();
+        let last = |w: &[&str]| w.iter().filter_map(|w| b.rfind(w)).max();
+        let after = |w: &str| low.contains(&format!("{} {} {w}", num(q.val.f()), q.unit)) || low.contains(&format!("{}{} {w}", num(q.val.f()), q.unit));
+        let (a, c, d, e) = (last(&["focal length", "focal"]), last(&["object", "placed", "distance", "kept", "stands", "candle", "needle", "pin "]), last(&["height", "size", "tall"]), last(&["radius", "curvature"]));
+        let slot = if after("tall") || after("high") || after("long") || after("in height") || after("in size") || d.is_some() && d > a && d > c && d > e { &mut size }
+            else if e.is_some() && e > a && e > c && e > d || after("radius") { &mut curve }
+            else if a.is_some() && a > c || after("focal") { &mut f }
+            else if c.is_some() && last(&["image"]).is_none_or(|i| Some(i) < c) { &mut u }
+            else { return None };
+        if slot.replace(q.val.abs()).is_some() {
+            return None;
+        }
+    }
+    if !["image", "magnification"].iter().any(|w| low.contains(w)) || ["image is formed at", "real image is", "virtual image is", "magnification of", "should", "power"].iter().any(|w| low.contains(w)) {
+        return None;
+    }
+    let mut steps = vec![];
+    let u = -u?;
+    let f = f.or(curve.map(|c| c / int(2)))?;
+    if u.n == 0 || f.n == 0 {
+        return None;
+    }
+    let f = if concave { -f } else { f };
+    let p = |x: Rat| if x.n < 0 { format!("({})", num(x.f())) } else { num(x.f()) };
+    let known = st("Write down what we know.", format!("u = {} {unit}\nf = {} {unit}", num(u.f()), num(f.f())));
+    let sign = if f.n < 0 { "f = −, u = −" } else { "f = +, u = −" };
+    let mut side = vec![sign.to_string()];
+    if let Some(c) = curve {
+        side.insert(0, format!("f = R/2 = {}/2 = {}", num(c.f()), num((c / int(2)).f())));
+    }
+    steps.push(crate::twelve::aside(known, &side));
+    steps.push(st(if mirror { "Write the mirror formula." } else { "Write the lens formula." }, if mirror { "1/v + 1/u = 1/f" } else { "1/v − 1/u = 1/f" }));
+    steps.push(st("Put the numbers in.", format!("1/v {} 1/{} = 1/{}", if mirror { '+' } else { '−' }, p(u), p(f))));
+    // 1/v alone
+    let part = |x: Rat| if x.n < 0 { format!("−1/{}", num(-x.f())) } else { format!("1/{}", num(x.f())) };
+    let ou = if mirror { -u } else { u };
+    let two = format!("1/v = {} {} 1/{}", part(f), if ou.n < 0 { '−' } else { '+' }, num(ou.f().abs()));
+    steps.push(st("Keep 1/v alone.", two));
+    let one = int(1) / f + int(1) / ou;
+    let whole = f.d == 1 && u.d == 1;
+    let place = if mirror { "mirror" } else { "lens" };
+    if one.n == 0 {
+        steps.push(st("Subtract.", "1/v = 0"));
+        return done("Physics: light", "Find the image distance", steps, "the image is at infinity", "Object at the focus: the rays leave parallel.");
+    }
+    let v = int(1) / one;
+    let sum = st("Take the LCM and add.", format!("1/v = {}{}/{}", if one.n < 0 { "−" } else { "" }, one.n.abs(), one.d));
+    steps.push(if whole {
+        let (a, b) = (f.n.abs(), ou.n.abs());
+        let mut g = (a, b);
+        while g.1 != 0 { g = (g.1, g.0 % g.1) }
+        let l = a / g.0 * b;
+        let (x, y) = (l / f.n, l / ou.n);
+        let mut w = vec![format!("LCM = {l}"), format!("{l} ÷ {a} = {}", l / a), format!("{l} ÷ {b} = {}", l / b), format!("{} {} {} = {}", num(x as f64), if y < 0 { '−' } else { '+' }, y.abs(), num((x + y) as f64))];
+        if one.d != l {
+            w.push(format!("{}/{l} = {}{}/{}", num((x + y) as f64), if one.n < 0 { "−" } else { "" }, one.n.abs(), one.d));
+        }
+        crate::twelve::aside(sum, &w)
+    } else { sum });
+    steps.push(st("Turn it over.", format!("v = {} {unit}", num(v.f()))));
+    let m = if mirror { -(v / u) } else { v / u };
+    steps.push(st("Now the magnification.", if mirror { "m = −v/u" } else { "m = v/u" }));
+    steps.push(st("Put the numbers in.", format!("m = {}{}/{} = {}", if mirror { "−" } else { "" }, p(v), p(u), num(m.f()))));
+    let real = m.n < 0;
+    let dim = m.f().abs();
+    let nature = format!("{}, {}", if real { "real and inverted" } else { "virtual and upright" }, if (dim - 1.0).abs() < 1e-9 { "same size" } else if dim > 1.0 { "bigger" } else { "smaller" });
+    let mut answer = format!("v = {} {unit}, {nature}", num(v.f()));
+    if let Some(h) = size {
+        steps.push(st("Image height = m × object height.", format!("{} × {} = {} {unit}", num(m.f()), num(h.f()), num((m * h).f()))));
+        answer += &format!(", image height {} {unit}", num((m * h).f().abs()));
+    }
+    let side = match (mirror, v.n < 0) { (true, true) => "in front of the mirror", (true, false) => "behind the mirror", (false, true) => "on the same side as the object", _ => "on the other side of the lens" };
+    answer += &format!(" ({} {unit} {side})", num(v.f().abs()));
+    let _ = place;
+    done("Physics: light", "Find the image distance", steps, answer, "Distances against the light are minus, distances along it are plus.")
+}
+
+/// Resistors that share one connection.
+fn resistors(low: &str, qs: &[Qty]) -> Option<Solved> {
+    let (s, p) = (low.contains("series"), low.contains("parallel"));
+    if s == p || !low.contains("resist") || !["equivalent", "total resistance", "effective", "combined", "resultant", "net resistance", "combination"].iter().any(|w| low.contains(w)) || qs.iter().any(|q| q.dim != "ohm" && q.dim != "none") {
+        return None;
+    }
+    let ohms: Vec<Rat> = qs.iter().filter(|q| q.dim == "ohm").map(|q| q.val).collect();
+    if qs.iter().filter(|q| q.dim == "ohm").any(|q| q.unit != "Ω" && !q.unit.starts_with("ohm") && q.unit != "ω") {
+        return None;
+    }
+    let bare: Vec<Rat> = qs.iter().filter(|q| q.dim == "none").map(|q| q.val).collect();
+    let word = ["two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"].iter().position(|w| low.contains(&format!(" {w} ")) ).map(|i| i as i128 + 2);
+    let r: Vec<Rat> = if low.contains("each") || low.contains("identical") || low.contains("equal resist") {
+        let n = match bare[..] { [n] if n.d == 1 => n.n, [] => word?, _ => return None };
+        if ohms.len() != 1 || !(2..=10).contains(&n) { return None; }
+        vec![ohms[0]; n as usize]
+    } else {
+        match bare[..] {
+            [] => ohms,
+            [n, ..] if n == int(ohms.len() as i128) && bare.len() == 1 => ohms,
+            _ => qs.iter().map(|q| q.val).collect(),
+        }
+    };
+    if !(2..=10).contains(&r.len()) || r.iter().any(|x| x.n <= 0) || word.is_some_and(|w| w != r.len() as i128) {
+        return None;
+    }
+    let name = |i: usize| format!("R{}", char::from_u32('₁' as u32 + i as u32).unwrap_or(' '));
+    let list = |f: &dyn Fn(usize) -> String| (0..r.len().min(9)).map(f).collect::<Vec<_>>();
+    let mut steps = vec![st("Write down what we know.", list(&|i| format!("{} = {} Ω", name(i), num(r[i].f()))).join("\n"))];
+    if s {
+        let t = r.iter().fold(int(0), |a, b| a + *b);
+        steps.push(st("In series, resistances simply add.", format!("R = {}", list(&name).join(" + "))));
+        steps.push(st("Put the numbers in.", format!("R = {}", r.iter().map(|x| num(x.f())).collect::<Vec<_>>().join(" + "))));
+        steps.push(st("Add them.", format!("R = {} Ω", num(t.f()))));
+        return done("Physics: electricity", "Find the equivalent resistance", steps, format!("R = {} Ω", num(t.f())), "Series is always more than the biggest one.");
+    }
+    let one = r.iter().fold(int(0), |a, b| a + int(1) / *b);
+    steps.push(st("In parallel, the upside-down values add.", format!("1/R = {}", list(&|i| format!("1/{}", name(i))).join(" + "))));
+    steps.push(st("Put the numbers in.", format!("1/R = {}", r.iter().map(|x| format!("1/{}", num(x.f()))).collect::<Vec<_>>().join(" + "))));
+    let sum = st("Take the LCM and add.", format!("1/R = {}/{}", one.n, one.d));
+    steps.push(if r.iter().all(|x| x.d == 1) {
+        let gcd = |mut a: i128, mut b: i128| { while b != 0 { (a, b) = (b, a % b) } a };
+        let l = r.iter().fold(1, |a, b| a / gcd(a, b.n) * b.n);
+        let mut w = vec![format!("LCM = {l}")];
+        w.extend(r.iter().take(4).map(|x| format!("{l} ÷ {} = {}", x.n, l / x.n)));
+        let t: i128 = r.iter().map(|x| l / x.n).sum();
+        w.push(format!("{} = {t}", r.iter().map(|x| (l / x.n).to_string()).collect::<Vec<_>>().join(" + ")));
+        if one.d != l { w.push(format!("{t}/{l} = {}/{}", one.n, one.d)); }
+        crate::twelve::aside(sum, &w)
+    } else { sum });
+    let t = int(1) / one;
+    steps.push(st("Turn it over.", format!("R = {} Ω", num(t.f()))));
+    done("Physics: electricity", "Find the equivalent resistance", steps, format!("R = {} Ω", num(t.f())), "Parallel is always less than the smallest one.")
+}
+
 pub fn formula(q: &str) -> Option<Solved> {
     let mut low = format!(" {} ", tidy(q).to_lowercase().replace('\n', " "));
     if low.split_whitespace().count() < 3 {
@@ -314,15 +463,29 @@ pub fn formula(q: &str) -> Option<Solved> {
     }
     let mut zeros: Vec<(&str, &str)> = vec![];
     if ["from rest", "at rest", "dropped", "falls from", "is released", "starts from a stop", "free fall", "falls freely"].iter().any(|w| low.contains(w)) && !low.contains("come to rest") && !low.contains("comes to rest") {
-        zeros.push(("initial", "starts from rest, so u = 0"));
+        zeros.push(("initial", "u = 0 (starts from rest)"));
     }
     if ["comes to rest", "come to rest", "to a stop", "stops", "to stop", "brought to rest", "maximum height", "highest point"].iter().any(|w| low.contains(w)) {
-        zeros.push(("final", "ends at rest, so v = 0"));
+        zeros.push(("final", "v = 0 (ends at rest)"));
     }
     let falling = ["dropped", "falls", "free fall", "thrown", "fall freely"].iter().any(|w| low.contains(w));
     // the part that asks
     let ask_at = ["find ", "calculate ", "what is ", "what's ", "what was ", "what will ", "determine ", "work out ", "how ", "what ", "compute "].iter().filter_map(|w| low.rfind(&format!(" {w}")).or(low.rfind(&format!(",{w}")))).max().unwrap_or(0);
     let ask = &low[ask_at..];
+    if let Some(s) = optics(&low, &qs).or_else(|| resistors(&low, &qs)) {
+        return Some(s);
+    }
+    // these need signs or a circuit, and a plain formula would give a wrong number
+    if ["convex mirror", "concave lens", "diverging", "virtual", "behind the mirror"].iter().any(|w| low.contains(w)) || low.contains("resist") && low.contains("parallel") {
+        return None;
+    }
+    if low.contains("thrown") && ["up", "maximum height", "highest"].iter().any(|w| low.contains(w)) {
+        for x in &mut qs {
+            if x.dim == "acc" && x.si.n > 0 {
+                (x.si, x.val) = (-x.si, -x.val);
+            }
+        }
+    }
     let mut best: Option<(i32, Solved)> = None;
     for f in F {
         if !f.need.is_empty() && !f.need.split('|').any(|w| low.contains(w)) {
@@ -368,16 +531,30 @@ fn fit(f: &Form, qs: &[Qty], ask: &str, low: &str, zeros: &[(&str, &str)], falli
     let one_unit = geo && qs.iter().all(|q| q.dim == "none" || q.dim == "length" || q.dim == "area" || q.dim == "volume") && units.windows(2).all(|w| w[0] == w[1]) && !qs.iter().any(|q| q.dim == "volume" || q.dim == "area" && units.first().is_some_and(|u| q.unit != format!("{u}²")));
     let mut used = vec![false; qs.len()];
     let mut score = 0;
-    let put = |v: &Var, q: &Qty, known: &mut Vec<(char, Rat, String)>, lines: &mut Vec<String>, changed: &mut Vec<String>| {
-        let raw = one_unit || q.dim == "none" || q.dim == "money" || q.dim == "years" || q.dim == "percent" || q.dim == "angle";
+    let mut sums: Vec<String> = vec![];
+    // grams and cubic centimetres go together as they are
+    let cgs = f.eq == "D = m/V" && want == 'D' && qs.iter().all(|q| q.dim == "mass" && q.unit.starts_with('g') || q.dim == "volume" && q.unit == "cm³");
+    let mut put = |v: &Var, q: &Qty, known: &mut Vec<(char, Rat, String)>, lines: &mut Vec<String>, changed: &mut Vec<String>| {
+        let raw = one_unit || cgs || q.dim == "none" || q.dim == "money" || q.dim == "years" || q.dim == "percent" || q.dim == "angle";
         let val = if raw { q.val } else { q.si };
-        lines.push(format!("{} = {}{}{}", v.0, num(q.val.f()), if q.unit.is_empty() || q.unit.starts_with('°') || q.unit == "%" { "" } else { " " }, q.unit));
+        lines.push(format!("{} = {}{}{}", v.0, num(q.val.f()), if q.unit.is_empty() || q.unit == "°" || q.unit == "%" { "" } else { " " }, q.unit));
         if !raw && q.si != q.val {
             changed.push(format!("{} {} = {} {}", num(q.val.f()), q.unit, num(q.si.f()), base(q.dim)));
+            if q.unit.starts_with("km/") || q.unit == "kmph" {
+                sums.push(format!("1 km/h = 5/18 m/s"));
+                sums.push(format!("{} × 5/18 = {}", num(q.val.f()), num(q.si.f())));
+            } else if q.val.n != 0 && q.dim != "temp" {
+                let k = q.si / q.val;
+                if num(k.f().max(1.0 / k.f())).len() < 9 {
+                    sums.push(if k.f() >= 1.0 { format!("{} × {} = {}", num(q.val.f()), num(k.f()), num(q.si.f())) } else { format!("{} ÷ {} = {}", num(q.val.f()), num(1.0 / k.f()), num(q.si.f())) });
+                }
+            }
         }
         known.push((v.0, val, String::new()));
     };
-    let dim_ok = |v: &Var, q: &Qty| v.2 == q.dim || q.dim == "none" && (geo || v.2 == "none") || v.2 == "kelvin" && q.dim == "temp" || v.2 == "none" && q.dim == "none";
+    // a ball that stops at the top: the speed given is the first one, not the last
+    let taken = |v: &Var| v.2 == "speed" && zeros.iter().any(|z| v.1.starts_with(z.0));
+    let dim_ok = |v: &Var, q: &Qty| !taken(v) && (v.2 == q.dim || q.dim == "none" && (geo || v.2 == "none") || v.2 == "kelvin" && q.dim == "temp" || v.2 == "none" && q.dim == "none");
     // first by symbol or by name just before the number
     for (i, q) in qs.iter().enumerate() {
         let hit = f.vars.iter().find(|v| q.symbol == Some(v.0) && dim_ok(v, q)).or_else(|| {
@@ -458,31 +635,72 @@ fn fit(f: &Form, qs: &[Qty], ask: &str, low: &str, zeros: &[(&str, &str)], falli
         let u = units.first().copied().unwrap_or("");
         let u = if u.is_empty() { qs.iter().find(|q| q.dim == "area").map(|q| q.unit.trim_end_matches('²')).unwrap_or("") } else { u };
         if u.is_empty() { if slow.2 == "area" { "square units".into() } else if slow.2 == "volume" { "cubic units".into() } else if slow.2 == "angle" { "°".to_string() } else { "units".into() } } else { format!("{u}{}", match slow.2 { "area" => "²", "volume" => "³", "angle" => "°", _ => "" }) }
+    } else if cgs {
+        "g/cm³".to_string()
     } else {
         base(slow.2).to_string()
     };
-    let gap = if unit.starts_with('°') || unit.is_empty() || unit == "%" { "" } else { " " };
+    let gap = if unit == "°" || unit.is_empty() || unit == "%" { "" } else { " " };
     let shown = if matches!(x, E::N(_)) || !geo { format!("{}{gap}{unit}", num(val)) } else { format!("{}{gap}{unit} ≈ {}{gap}{unit}", show(&x), num(val)) };
-    let mut steps = vec![st("Write down what we know.", lines.join(",  "))];
+    let mut steps = vec![st("Write down what we know.", lines.join("\n"))];
     if !changed.is_empty() {
-        steps.push(st("Change to standard units.", changed.join(",  ")));
+        let x = st("Change to standard units.", changed.join(",  "));
+        sums.dedup();
+        steps.push(if sums.is_empty() { x } else { crate::twelve::aside(x, &sums) });
     }
     steps.push(st("Choose the formula that has these letters.", f.look.to_string()));
     let line = format!("{} = {}", show(&a), show(&b));
     let last = format!("{want} = {shown}");
-    if show(&b) != show(&x) || a != E::V(want) {
-        steps.push(st("Put the numbers in.", line));
-    } else {
-        // show the sum, not just its result
-        let mut t = f.eq.split_once('=')?.1.trim().replace("sqrt", "√").replace("pi", "π").replace("^2", "²").replace("^3", "³");
-        for (c, v, _) in &known {
-            t = t.replace(*c, &format!("‹{}›", num(v.f())));
+    // every number in the place of its letter, in the order of the formula
+    let fill = |t: &str| {
+        let t = t.trim().replace("sqrt", "√").replace("pi", "π").replace("^2", "²").replace("^3", "³");
+        let mut o = String::new();
+        for c in t.chars() {
+            match known.iter().find(|k| k.0 == c) {
+                Some(k) => {
+                    let n = num(k.1.f());
+                    o += &if n.contains('×') || k.1.n < 0 { format!("({n})") } else { n };
+                }
+                None => o.push(c),
+            }
         }
-        steps.push(st("Put the numbers in.", format!("{want} = {}", t.replace(['‹', '›'], "").replace('*', " × ").replace('/', " ÷ "))));
+        if t.starts_with("1/") { o } else { o.replace('*', " × ").replace('/', " ÷ ") }
+    };
+    let (l0, r0) = f.eq.split_once('=')?;
+    if l0.trim() == want.to_string() && !b.has(want) {
+        steps.push(st("Put the numbers in.", format!("{want} = {}", fill(r0))));
+        steps.push(st(format!("Solve for {}.", slow.1.split('|').next()?), last));
+    } else {
+        let first = format!("{} = {}", fill(l0), fill(r0));
+        steps.push(st("Put the numbers in.", first.clone()));
+        let sides = (poly(&a, want), poly(&b, want));
+        let linear = match &sides { (Some(p), Some(q)) if p.len() < 3 && q.len() < 3 => Some((p.clone(), q.clone())), _ => None };
+        let broken = line.contains('/') || rr.steps.iter().any(|x| x.show.contains('/'));
+        if let (true, Some((p, q))) = (broken && !f.eq.starts_with("1/"), linear) {
+            // decimals stay decimals: 19.6s, not 98s/5
+            let at = |p: &[Rat], i: usize| p.get(i).copied().unwrap_or(int(0));
+            let (mut k, mut c) = (at(&p, 1) - at(&q, 1), at(&q, 0) - at(&p, 0));
+            if k.n < 0 {
+                (k, c) = (-k, -c);
+            }
+            if k != int(1) {
+                steps.push(st(format!("Keep {want} on one side."), format!("{}{want} = {}", num(k.f()), num(c.f()))));
+                steps.push(st(format!("Divide both sides by {}.", num(k.f())), format!("{want} = {}", num(val))));
+            }
+        } else if first != line && !broken {
+            steps.push(st("Work out each part.", line.clone()));
+        }
+        // the letter is brought alone, one move at a time
+        if rr.steps.len() < 6 && !line.contains("⁻") && !broken {
+            steps.extend(rr.steps.iter().cloned());
+        }
+        steps.push(st("Write it with its unit.", last));
     }
-    steps.push(st(format!("Solve for {}.", slow.1.split('|').next()?), last));
     let name = slow.1.split('|').next()?;
     let mut answer = format!("{name} = {shown}");
+    if cgs {
+        answer += &format!(" = {} kg/m³", num(val * 1000.0));
+    }
     if !one_unit {
         // a friendlier unit when the base one is awkward
         if slow.2 == "time" && val >= 120.0 && qs.iter().any(|q| q.unit.contains("km") || q.unit.contains('h')) {
@@ -571,9 +789,17 @@ fn atoms(f: &str) -> Option<Vec<(&'static str, i128)>> {
     }
     go(&c, &mut 0, 0)
 }
+/// Atomic masses as school books use them: whole numbers, but 35.5 for chlorine and 63.5 for copper.
+fn school_mass(s: &str) -> Rat {
+    match s {
+        "Cl" => r(71, 2),
+        "Cu" => r(127, 2),
+        _ => elements().find(|e| e.1 == s).and_then(|e| e.3.parse::<f64>().ok()).map_or(int(0), |m| int(m.round() as i128)),
+    }
+}
 fn mass_of(f: &str) -> Option<(Rat, String)> {
     let a = atoms(f)?;
-    let w = |s: &str| elements().find(|e| e.1 == s).and_then(|e| Rat::parse(e.3)).unwrap_or(int(0));
+    let w = school_mass;
     let m = a.iter().fold(int(0), |t, (s, k)| t + w(s) * int(*k));
     let line = a.iter().map(|(s, k)| if *k > 1 { format!("{k} × {} ({s})", num(w(s).f())) } else { format!("{} ({s})", num(w(s).f())) }).collect::<Vec<_>>().join(" + ");
     Some((m, line))
@@ -622,7 +848,14 @@ pub fn chemistry(q: &str) -> Option<Solved> {
         let p = -c.log10();
         let ph = if base_ { 14.0 - p } else { p };
         let rd = |x: f64| num((x * 100.0).round() / 100.0);
-        let mut steps = vec![st(format!("A strong {} splits up completely.", if base_ { "base" } else { "acid" }), format!("[{}] = {} mol/L", if base_ { "OH⁻" } else { "H⁺" }, num(c))), st("Take minus the log.", format!("−log({}) = {}", num(c), rd(p)))];
+        let mut steps = vec![st(format!("A strong {} splits up completely.", if base_ { "base" } else { "acid" }), format!("[{}] = {} mol/L", if base_ { "OH⁻" } else { "H⁺" }, num(c))), {
+            let x = st("Take minus the log.", format!("−log({}) = {}", num(c), rd(p)));
+            let k = p.round();
+            if (p - k).abs() < 1e-9 && k > 0.0 {
+                let up: String = (k as i64).to_string().chars().map(|d| "⁰¹²³⁴⁵⁶⁷⁸⁹".chars().nth(d as usize - 48).unwrap()).collect();
+                crate::twelve::aside(x, &[format!("{} = 10⁻{up}", num(c)), format!("log 10⁻{up} = −{k}")])
+            } else { x }
+        }];
         if base_ {
             steps.push(st("pH and pOH add up to 14.", format!("14 − {} = {}", rd(p), rd(ph))));
         }
@@ -633,13 +866,21 @@ pub fn chemistry(q: &str) -> Option<Solved> {
         let f = compound_in(q)?;
         let (m, line) = mass_of(&f)?;
         let nice_f = low_digits(&f);
-        let mm = st("Add up the masses of all the atoms.", format!("{line} = {} g/mol", num(m.f())));
+        let mm = {
+            let each: Vec<(Rat, i128, &str)> = atoms(&f)?.iter().map(|(s, k)| (school_mass(s), *k, *s)).collect();
+            let mut w: Vec<String> = each.iter().map(|(m, _, s)| format!("{s} = {}", num(m.f()))).collect();
+            w.extend(each.iter().filter(|e| e.1 > 1).map(|(m, k, _)| format!("{k} × {} = {}", num(m.f()), num((*m * int(*k)).f()))));
+            if each.len() > 1 {
+                w.push(format!("{} = {}", each.iter().map(|(m, k, _)| num((*m * int(*k)).f())).collect::<Vec<_>>().join(" + "), num(m.f())));
+            }
+            crate::twelve::aside(st("Add up the masses of all the atoms.", format!("{line} = {} g/mol", num(m.f()))), &w)
+        };
         let qs = quantities(q);
         let mass = qs.iter().find(|x| x.dim == "mass");
         let mol = qs.iter().find(|x| x.dim == "mole");
         if has(&["composition", "percent of", "% of"]) {
             let a = atoms(&f)?;
-            let w = |s: &str| elements().find(|e| e.1 == s).and_then(|e| Rat::parse(e.3)).unwrap();
+            let w = school_mass;
             let p: Vec<String> = a.iter().map(|(s, k)| format!("{s} {}%", num(((w(s) * int(*k) / m).f() * 10000.0).round() / 100.0))).collect();
             return done("Chemistry", format!("What {nice_f} is made of"), vec![mm, st("Divide each part by the total and times 100.", p.join(",  "))], p.join(", "), "Part ÷ whole × 100.");
         }
@@ -663,7 +904,7 @@ pub fn chemistry(q: &str) -> Option<Solved> {
             return done("Chemistry", format!("Mass of {} mol of {nice_f}", num(x.val.f())), vec![mm, st("Mass = moles × molar mass.", format!("{} × {} = {} g", num(x.val.f()), num(m.f()), num(y.f())))], format!("{} g", num(y.f())), "Grams = moles × molar mass.");
         }
         if has(&["mass", "weight"]) && v.iter().all(|_| f.chars().any(|c| c.is_ascii_digit()) || v.is_empty()) {
-            return done("Chemistry", format!("Molar mass of {nice_f}"), vec![st("Count the atoms.", atoms(&f)?.iter().map(|(s, k)| format!("{k} {s}")).collect::<Vec<_>>().join(", ")), mm], format!("{} g/mol", num(m.f())), "Look up each atom on the periodic table and add.");
+            return done("Chemistry", format!("Molar mass of {nice_f}"), vec![st("Count the atoms.", atoms(&f)?.iter().map(|(s, k)| format!("{s}: {k}")).collect::<Vec<_>>().join(", ")), mm], format!("{} g/mol", num(m.f())), "Look up each atom on the periodic table and add.");
         }
     }
     None
@@ -743,7 +984,11 @@ fn balance(q: &str, arrow: &str) -> Option<Solved> {
     let after: Vec<String> = els.iter().map(|e| format!("{e}: {} and {}", count(e, 0..l.len(), &fin), count(e, l.len()..k, &fin))).collect();
     let ans = text(&fin);
     let ok = w.iter().all(|x| *x == 1);
-    let mut s = done("Chemistry", "Balance the equation", vec![st("Count each atom, left and right.", before.join(",   ")), st(if ok { "They already match." } else { "Put numbers in front until every atom matches. Never change the small numbers." }, ans.clone()), st("Count again to check.", after.join(",   "))], ans, "Atoms are never made or lost, only moved around.")?;
+    let one_side = |e: &str, r: std::ops::Range<usize>| r.filter_map(|i| parts[i].iter().find(|x| x.0 == e).map(|x| if w[i] == 1 { x.1.to_string() } else { format!("{} × {}", w[i], x.1) })).collect::<Vec<_>>().join(" + ");
+    let same: Vec<String> = els.iter().map(|e| format!("{e}: {} = {}", one_side(e, 0..l.len()), one_side(e, l.len()..k))).collect();
+    let count = crate::twelve::aside(st("Write the equation and count each atom, left and right.", text(&one)), &before);
+    let put = st(if ok { "They already match." } else { "Put numbers in front until every atom matches. Never change the small numbers." }, ans.clone());
+    let mut s = done("Chemistry", "Balance the equation", vec![count, if ok { put } else { crate::twelve::aside(put, &same) }, st("Count again to check.", after.join(",   "))], ans, "Atoms are never made or lost, only moved around.")?;
     s.check = "Every atom has the same count on both sides.".into();
     Some(s)
 }
@@ -817,14 +1062,25 @@ mod tests {
             ("A ball is dropped from a height of 20 m. How long does it take to hit the ground?", "time = 2.02031 s"), ("a car moving at 20 m/s stops in 4 s. find the acceleration", "acceleration = −5 m/s²"),
             ("a stone is dropped from 45 m. what is its speed when it hits the ground", "final velocity = 29.6985 m/s"), ("What is the kinetic energy of a 2 kg ball moving at 3 m/s?", "kinetic energy = 9 J"), ("find the potential energy of a 10 kg object at a height of 5 m", "potential energy = 490 J"),
             ("What is the weight of a 60 kg person?", "weight = 588 N"), ("A 12 V battery is connected to a 4 ohm resistor. Find the current", "current = 3 A"), ("find the power of a device using 230 V and 5 A", "power = 1150 W"), ("find the resistance if V = 10 V and I = 2 A", "resistance = 5 Ω"),
-            ("a wave has frequency 50 Hz and wavelength 2 m. find its speed", "speed = 100 m/s"), ("density of an object with mass 500 g and volume 250 cm^3", "density = 2000 kg/m³"), ("a force of 200 N acts on an area of 4 m^2. calculate the pressure", "pressure = 50 Pa"),
+            ("a wave has frequency 50 Hz and wavelength 2 m. find its speed", "speed = 100 m/s"), ("density of an object with mass 500 g and volume 250 cm^3", "density = 2 g/cm³ = 2000 kg/m³"), ("a force of 200 N acts on an area of 4 m^2. calculate the pressure", "pressure = 50 Pa"),
             ("How much heat is needed to raise the temperature of 2 kg of water by 10°C if specific heat is 4200 J/kg°C", "heat = 84000 J"),
             ("find the area of a circle with radius 7 cm", "area = 49π cm² ≈ 153.938 cm²"), ("area of a rectangle with length 8 and width 5", "area = 40 square units"), ("what is the perimeter of a rectangle 8 cm long and 5 cm wide", "perimeter = 26 cm"), ("area of a triangle with base 10 cm and height 6 cm", "area = 30 cm²"),
             ("a right triangle has legs 3 and 4. find the hypotenuse", "hypotenuse = 5 units"), ("volume of a cylinder with radius 3 cm and height 10 cm", "volume = 90π cm³ ≈ 282.743 cm³"), ("volume of a sphere of radius 6", "volume = 288π cubic units ≈ 904.779 cubic units"),
             ("find the simple interest on 5000 at 8% for 3 years", "simple interest = 1200"), ("compound interest on $1000 at 10% for 2 years", "interest = 210 (total 1210)"),
             ("convert 5 km to miles", "3.10686 miles"), ("100 F to C", "37.7778 °C"), ("how many cm in 2 m", "200 cm"), ("convert 72 km/h to m/s", "20 m/s"),
             ("balance H2 + O2 -> H2O", "2 H₂ + O₂ → 2 H₂O"), ("Balance the equation: C3H8 + O2 → CO2 + H2O", "C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O"), ("balance KMnO4 + HCl = KCl + MnCl2 + H2O + Cl2", "2 KMnO₄ + 16 HCl → 2 KCl + 2 MnCl₂ + 8 H₂O + 5 Cl₂"), ("Al + O2 -> Al2O3", "4 Al + 3 O₂ → 2 Al₂O₃"),
-            ("molar mass of H2SO4", "98.072 g/mol"), ("how many moles are in 36 g of water", "1.99833 mol"), ("what is the mass of 2 moles of NaCl", "116.88 g"), ("pH of 0.01 M HCl", "pH = 2"), ("what is the pH of 0.001 M NaOH", "pH = 11"),
+            ("molar mass of H2SO4", "98 g/mol"), ("how many moles are in 36 g of water", "2 mol"), ("what is the mass of 2 moles of NaCl", "117 g"),
+            ("An object is placed 30 cm in front of a concave mirror of focal length 10 cm. Find the image distance.", "v = −15 cm, real and inverted, smaller (15 cm in front of the mirror)"),
+            ("An object is placed at a distance of 10 cm from a convex mirror of focal length 15 cm. Find the position and nature of the image.", "v = 6 cm, virtual and upright, smaller (6 cm behind the mirror)"),
+            ("An object is placed 15 cm from a convex lens of focal length 10 cm. Find the image distance.", "v = 30 cm, real and inverted, bigger (30 cm on the other side of the lens)"),
+            ("An object is placed 30 cm from a concave lens of focal length 15 cm. Find the image distance.", "v = −10 cm, virtual and upright, smaller (10 cm on the same side as the object)"),
+            ("An object is placed 10 cm in front of a concave mirror of focal length 15 cm. Find the image distance.", "v = 30 cm, virtual and upright, bigger (30 cm behind the mirror)"),
+            ("A ball is thrown vertically upwards with a speed of 20 m/s. Find the maximum height reached. (Take g = 10 m/s²)", "distance = 20 m"),
+            ("A stone is dropped from a height of 45 m. How long does it take to reach the ground? (g = 10 m/s²)", "time = 3 s"),
+            ("A car moving at 72 km/h is brought to rest in 10 s. Find the retardation.", "acceleration = −2 m/s²"),
+            ("Two resistors of 6 Ω and 3 Ω are connected in parallel. Find the equivalent resistance.", "R = 2 Ω"),
+            ("Three resistors of 6 ohm each are connected in parallel. What is the equivalent resistance?", "R = 2 Ω"),
+            ("Resistors of 2 Ω, 3 Ω and 5 Ω are connected in series. Find the total resistance.", "R = 10 Ω"), ("pH of 0.01 M HCl", "pH = 2"), ("what is the pH of 0.001 M NaOH", "pH = 11"),
             ("what is the atomic number of iron", "26"), ("electron configuration of sodium", "1s² 2s² 2p⁶ 3s¹"), ("chemical symbol of gold", "Au"), ("what is the formula for kinetic energy", "KE = ½mv²"), ("what is the formula for the area of a circle", "area = πr²"),
         ] {
             let got = solve(q).map(|s| s.answer).unwrap_or("-".into());

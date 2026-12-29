@@ -79,14 +79,17 @@ pub fn solve(question: &str) -> Option<Solved> {
     r.filter(|s| !s.answer.contains("undefined") && !s.answer.contains("NaN")).map(|mut s| {
         s = crate::twelve::write_out(s);
         if q.chars().count() < 330 {
-            s.question = crate::photo::plain(q).trim().trim_end_matches("solve karo").trim().replace(">=", "≥").replace("<=", "≤").replace(" - ", " − ");
+            s.question = crate::photo::plain(q).trim().trim_end_matches("solve karo").trim().replace(">=", "≥").replace("<=", "≤").replace(" - ", " − ").replace("-->", "→").replace("->", "→");
+            if s.topic.starts_with("Chem") {
+                s.question = science::low_digits(&s.question);
+            }
         }
         s
     })
 }
 fn mathy_words(q: &str) -> bool {
     let l = q.to_lowercase();
-    ["differential", "volume", "derivative", "differentiate", "integrate", "integral", "factor", "expand", "simplify", "limit of", "balance", "atomic", "molar mass", "electron config", "sin", "cos", "tan", "arrangements", "-->", "->"].iter().any(|w| l.contains(w))
+    ["dice", " die ", "differential", "volume", "derivative", "differentiate", "integrate", "integral", "factor", "expand", "simplify", "limit of", "balance", "atomic", "molar mass", "electron config", "sin", "cos", "tan", "arrangements", "-->", "->"].iter().any(|w| l.contains(w))
 }
 
 /// Amounts described by comparing them ("4 more than its width") need an equation, not a formula.

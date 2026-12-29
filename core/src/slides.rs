@@ -58,6 +58,7 @@ pub fn credits(slides: &[Slide], hi: bool) -> Option<Slide> {
 }
 
 pub fn plan(l: &Lesson, s: Style) -> Vec<Slide> {
+    let l = &l.clean();
     let mut v = vec![Slide { title: l.title.clone(), text: vec![l.opening(s)], vis: l.points.iter().map(|p| &p.vis).find(|v| !v.starts_with(['=', '!'])).cloned().unwrap_or_default(), cover: true, ..Default::default() }];
     for p in &l.points {
         let (text, vis) = (vec![l.line(p, s)], p.vis.clone());

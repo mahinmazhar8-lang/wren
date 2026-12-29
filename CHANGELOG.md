@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.3.2
+
+- Videos have a rough side: the answer is on the left, and small sums, values and formulas that are only said go on the smaller right side, next to the line they belong to
+- Lesson videos are filmed on paper with a pencil too, with important words written at the side as they are said
+- Written answers show the small sums as well
+- Physics and chemistry are worked the same way: known values, formula, numbers in the order of the formula, unit changes and sums at the side
+- Mirrors and lenses use the sign convention of Indian school books and give the nature of the image
+- New: resistors in series and parallel, maximum height of a thrown ball with a given g
+- Molar masses use the rounded atomic masses of school books (H = 1, O = 16)
+- Units are said in full: "metre per second", "gram per mole"
+
 ## 1.3.1
 
 - Videos of a worked question are filmed like a teacher's notebook: only the question and the working, on a sheet of paper, with a pencil

@@ -15,6 +15,125 @@ fn go(show: impl Into<String>, what: (&str, &str), why: (&str, &str)) -> Step {
     }
     s
 }
+/// Rough work for this step: worked out on the smaller side before the line is written.
+pub(crate) fn aside<S: AsRef<str>>(mut x: Step, work: &[S]) -> Step {
+    let r: String = work.iter().map(|w| format!(" [[{}]]", w.as_ref())).collect();
+    let hi = crate::hindi::step(&x.say);
+    x.say = say(&format!("{}{r}", x.say), &format!("{hi}{r}"));
+    x
+}
+/// The same, but worked out after the line is written.
+fn after(mut x: Step, work: &[String]) -> Step {
+    let r: String = work.iter().map(|w| format!(" [[{w}]]")).collect();
+    let hi = crate::hindi::step(&x.why);
+    x.why = say(format!("{}{r}", x.why).trim_start(), format!("{hi}{r}").trim_start());
+    x
+}
+/// A plain sum done one operation at a time: "5 × 10 × 2" is 5 × 10 = 50, then 50 × 2 = 100.
+/// Also tells whether it holds a real operation, not just a fraction.
+pub(crate) fn reckon(t: &str) -> Option<(Vec<String>, bool)> {
+    struct P<'a> { c: &'a [char], i: usize, o: Vec<String>, real: bool, rough: bool }
+    let w = |x: f64| { let t = num(x); if x < 0.0 { format!("({t})") } else { t } };
+    fn emit(p: &mut P, l: String, x: f64) -> Option<()> {
+        // a value that had to be rounded may only be the last one
+        if p.rough { return None; }
+        let shown = num(x);
+        if shown.contains('×') || shown.len() > 11 { return None; }
+        let same = shown.replace('−', "-").replace([',', ' '], "").parse::<f64>().is_ok_and(|v| (v - x).abs() < 1e-9 * x.abs().max(1.0));
+        p.rough = !same;
+        p.o.push(format!("{l} {} {shown}", if same { "=" } else { "≈" }));
+        Some(())
+    }
+    fn skip(p: &mut P) { while p.c.get(p.i) == Some(&' ') { p.i += 1 } }
+    fn atom(p: &mut P, w: &dyn Fn(f64) -> String) -> Option<f64> {
+        skip(p);
+        let mut x = match p.c.get(p.i)? {
+            '−' | '-' => { p.i += 1; return Some(-atom(p, w)?); }
+            '(' => { p.i += 1; let x = sum(p, w)?; skip(p); (p.c.get(p.i) == Some(&')')).then_some(())?; p.i += 1; x }
+            c if c.is_ascii_digit() => {
+                let a = p.i;
+                while p.c.get(p.i).is_some_and(|c| c.is_ascii_digit() || *c == '.') { p.i += 1 }
+                p.c[a..p.i].iter().collect::<String>().parse().ok()?
+            }
+            _ => return None,
+        };
+        if let Some(k) = p.c.get(p.i).and_then(|c| "²³⁴".chars().position(|x| x == *c)) {
+            p.i += 1;
+            let y = f64::powi(x, k as i32 + 2);
+            p.real = true;
+            emit(p, format!("{}{}", w(x), ['²', '³', '⁴'][k]), y)?;
+            x = y;
+        }
+        // something like 2(3 + 4), or a power this can't do
+        (!p.c.get(p.i).is_some_and(|c| c.is_alphanumeric() || *c == '(' || "⁰¹²³⁴⁵⁶⁷⁸⁹⁻".contains(*c))).then_some(x)
+    }
+    fn product(p: &mut P, w: &dyn Fn(f64) -> String) -> Option<f64> {
+        let mut x = atom(p, w)?;
+        loop {
+            let at = p.i;
+            skip(p);
+            let Some(c) = p.c.get(p.i).copied().filter(|c| "×·*÷/".contains(*c)) else { p.i = at; return Some(x) };
+            p.i += 1;
+            let b = atom(p, w)?;
+            let times = "×·*".contains(c);
+            if !times && b == 0.0 { return None; }
+            let y = if times { x * b } else { x / b };
+            p.real |= c != '/';
+            if b != 1.0 && (x != 1.0 || !times) { emit(p, format!("{} {} {}", w(x), if times { '×' } else { '÷' }, w(b)), y)?; }
+            x = y;
+        }
+    }
+    fn sum(p: &mut P, w: &dyn Fn(f64) -> String) -> Option<f64> {
+        let mut x = product(p, w)?;
+        loop {
+            let at = p.i;
+            skip(p);
+            let Some(c) = p.c.get(p.i).copied().filter(|c| "+−-".contains(*c)) else { p.i = at; return Some(x) };
+            p.i += 1;
+            let b = product(p, w)?;
+            let y = if c == '+' { x + b } else { x - b };
+            p.real = true;
+            if b != 0.0 && x != 0.0 { emit(p, format!("{} {} {}", w(x), if c == '+' { '+' } else { '−' }, w(b)), y)?; }
+            x = y;
+        }
+    }
+    let c: Vec<char> = t.trim().chars().collect();
+    let mut p = P { c: &c, i: 0, o: vec![], real: false, rough: false };
+    sum(&mut p, &w)?;
+    (p.i == c.len() && !p.o.is_empty() && p.o.len() < 8).then_some((p.o, p.real))
+}
+/// Small sums a teacher does at the side, for every line that is a plain calculation.
+fn side_sums(s: &mut Solved) {
+    let own = s.steps.iter().any(|x| x.say.contains("[[") || x.why.contains("[["));
+    if own && !s.topic.starts_with("Physics") && !s.topic.starts_with("Chem") || s.topic.contains("rithm") || s.topic.contains("raction") {
+        return;
+    }
+    for x in &mut s.steps {
+        if x.say.contains("[[") || x.why.contains("[[") || x.show.contains('\n') {
+            continue;
+        }
+        let part: Vec<&str> = x.show.split(" = ").collect();
+        // area = π × 7² × 10: the sum without π first
+        let bare: Vec<String> = part.iter().map(|p| p.replace("π × ", "").replace(" × π", "")).collect();
+        let Some((i, (mut work, real))) = bare.iter().enumerate().find_map(|(i, p)| reckon(p).map(|r| (i, r))) else { continue };
+        let result = i + 1 < part.len();
+        if !real || result && work.len() < 2 {
+            continue;
+        }
+        if part[i].contains('π') {
+            if part[i].contains(['+', '−']) { continue; }
+            if let Some(v) = work.last().and_then(|l| l.rsplit(' ').next()).and_then(|v| v.parse::<f64>().ok()) {
+                work.push(format!("{} × 3.14159 ≈ {}", num(v), num((v * std::f64::consts::PI * 100.0).round() / 100.0)));
+            }
+        }
+        let y = std::mem::take(x);
+        *x = if result { aside(y, &work) } else { after(y, &work) };
+    }
+}
+fn put(k: Rat) -> String {
+    let t = nice(k);
+    if t.starts_with('−') { format!("({t})") } else { t }
+}
 struct End<'a> {
     idea: (&'a str, &'a str),
     trap: (&'a str, &'a str),
@@ -181,21 +300,21 @@ fn differential(low: &str) -> Option<Solved> {
         go(format!("Q = {sq}"), ("Q is the right side, without any y.", "Aur Q hota hai right side wala, jisme y nahi hai."), ("If P has a minus sign, take the minus too.", "Agar P mein minus ho, toh minus bhi saath mein lena. Yahin sabse zyada galti hoti hai.")),
         go("IF = e^(∫ P dx)", ("Now the integrating factor. This is its formula.", "Ab nikalenge integrating factor. Iska formula yeh hai."), ("In place of {_P} put its value.", "{_P} ki value rakh do.")),
         go(format!("IF = e^(∫ {} dx)", paren(&p)), ("Put in P.", "P ki jagah likho."), ("Do the integral on top.", "Ab upar wala integral karna hai.")),
-        go(format!("IF = e^({})", show(&big)), ("Integrate.", "Iska integral hoga."), if logs { ("The number in front of the log goes up as a power.", "Log ke aage wala number uski power ban jaata hai. Yeh log ka rule hai.") } else { ("", "") }),
+        go(format!("IF = e^({})", show(&big)), ("Integrate.", "Iska integral hoga."), if logs { ("", "") } else { ("", "") }),
     ];
     if logs && !k.has('x') && k != n(1) {
-        steps.push(go(format!("IF = e^(ln {sf})"), ("So we can write it like this.", "Toh ise aise likh sakte hain."), ("Now {/e|e} and {/ln|log} cancel each other.", "Ab {/e|e} aur {/ln|log} ek doosre ko kaat dete hain.")));
+        steps.push(go(format!("IF = e^(ln {sf})"), (format!("The number goes up as a power. [[{} = ln {sf}]]", show(&big)).as_str(), format!("Aage wala number power ban jaata hai. [[{} = ln {sf}]]", show(&big)).as_str()), ("Now {/e|e} and {/ln|log} cancel each other.", "Ab {/e|e} aur {/ln|log} ek doosre ko kaat dete hain.")));
     }
     if logs {
         steps.push(go(format!("IF = {sf}"), ("And we get the integrating factor.", "Aur mil gaya hamara integrating factor."), ("Keep it safe. It is used in the next line.", "{o:IF|Ise} sambhal ke rakho. Agli line mein yahi kaam aayega.")));
     }
     steps.extend([
         go("y × IF = ∫ (Q × IF) dx + C", ("Now the formula of the solution.", "Ab solution ka formula likho."), ("Only three things are needed: Q, IF, and one integral.", "Isme bas {_Q} aur {_IF|IF} ki values rakhni hain.")),
-        go(format!("y · {} = ∫ {} · {} dx + C", paren(&f), paren(&rhs), paren(&f)), ("Put in the values.", "Values rakhte hain."), ("Multiply the two inside.", "Andar dono ko multiply kar do.")),
+        go(format!("y · {} = ∫ {} · {} dx + C", paren(&f), paren(&rhs), paren(&f)), ("Put in the values.", "Values rakhte hain."), (format!("Multiply the two inside. [[{} · {} = {si}]]", paren(&rhs), paren(&f)).as_str(), format!("Andar dono ko multiply kar do. [[{} · {} = {si}]]", paren(&rhs), paren(&f)).as_str())),
         go(format!("y · {} = ∫ {} dx + C", paren(&f), paren(&inside)), ("This is what we get.", "Toh yeh ban gaya."), ("Now integrate it.", "Ab iska integral nikaalo. Batao kya hoga?")),
         go(format!("y · {} = {sg} + C", paren(&f)), ("The integral is this.", "Integral hoga yeh."), ("Do not forget {o:C}!", "Aur {o:C|C} likhna mat bhoolna!")),
         go(format!("y = ({sg} + C)/{}", paren(&f)), (format!("Divide the whole right side by {sf}.").as_str(), "Ab y ko akela karna hai. Toh poori right side ko isse divide karo."), ("Both parts are divided, C as well.", "Dhyan se, {_C|C} bhi divide hoga.")),
-        go(answer.clone(), ("Simplify each part.", "Dono ko alag alag simplify karo."), ("", "")),
+        go(answer.clone(), (format!("Simplify each part. [[({sg})/{} = {}]]", paren(&f), show(&tidy)).as_str(), format!("Dono ko alag alag simplify karo. [[({sg})/{} = {}]]", paren(&f), show(&tidy)).as_str()), ("", "")),
     ]);
     let _ = (&sq, &si);
     finish("Calculus", "Linear differential equation", steps, answer, End {
@@ -263,19 +382,17 @@ pub fn famous(f: &E, lo: &E, hi: &E) -> Option<Solved> {
         return finish("Calculus", title, vec![
             go("I = ∫₀^(π/4) log(1 + tan x) dx", ("Give the integral a name. Call it I.", "Sabse pehle is integral ko ek naam de dete hain. Maan lo yeh I hai."), ("Look inside the {_log}. There is {_tan x}. We know no direct formula for this. So we will use a property.", "Ab {_log} ke andar dekho. Yahan {_tan x} hai. Iska koi seedha formula nahi hota. Toh kya karenge? Ek property lagayenge.")),
             go("∫₀^a f(x) dx = ∫₀^a f(a − x) dx", ("This is the property. Learn it by heart.", "Property yeh hai. Ise achhe se yaad kar lo."), ("What does it say? In place of {_x}, write {o:a − x}. The limits stay the same, and the answer does not change.", "Iska matlab kya hai? {_f(x)|x} ki jagah {o:a − x|a minus x} likh do. Limits wahi rahengi, aur answer bhi wahi rahega.")),
-            go("I = ∫₀^(π/4) log(1 + tan(π/4 − x)) dx", ("In our question a is π/4. So write π/4 − x in place of x.", "Hamare sawaal mein a kya hai? a hai π/4. Toh x ki jagah likhenge π/4 minus x."), ("See, only this part has changed: {o:π/4 − x}. Everything else is as it was.", "Dekho, sirf {o:π/4 − x|yeh hissa} badla hai. Baaki sab waisa ka waisa hai.")),
-            go("tan(A − B) = (tan A − tan B)/(1 + tan A tan B)", ("Now we have to open tan. Remember the formula of tan A minus B?", "Ab is tan ko kholna hai. tan A minus B ka formula yaad hai? Class 11 mein padha tha."), ("Here {_A} is π/4 and {_B} is x.", "Yahan {_A} hai π/4, aur {_B} hai x.")),
-            go("tan(π/4 − x) = (tan π/4 − tan x)/(1 + tan π/4 tan x)", ("Put the values in.", "Ab isme values rakhte hain."), ("Now tell me, what is {o:tan π/4}? It is one!", "Ab batao, {o:tan π/4|tan π/4} ki value kitni hoti hai? Ek! Yaani one.")),
-            go("tan(π/4 − x) = (1 − tan x)/(1 + tan x)", ("So write 1 in its place.", "Toh uski jagah 1 likh do."), ("This is the whole trick of the question. Put this back into I.", "Poore sawaal ki jaan yahi line hai. Ab ise wapas I mein rakhenge.")),
-            go("I = ∫₀^(π/4) log(1 + (1 − tan x)/(1 + tan x)) dx", ("In place of tan of π/4 minus x, write this fraction.", "tan π/4 minus x ki jagah yeh poora fraction likh do."), ("Now add {_1} and the fraction. Take the common denominator.", "Ab {_1|one} aur is fraction ko jodna hai. LCM lete hain.")),
-            go("I = ∫₀^(π/4) log((1 + tan x + 1 − tan x)/(1 + tan x)) dx", ("The LCM is 1 plus tan x.", "LCM aayega 1 plus tan x."), ("Look at the top. {/+ tan x|Plus tan x} and {/− tan x|minus tan x} cancel each other. What is left? One plus one, two.", "Upar dhyan se dekho. {/+ tan x|Plus tan x} aur {/− tan x|minus tan x}, dono kat gaye. Kya bacha? One plus one, yaani two.")),
-            go("I = ∫₀^(π/4) log(2/(1 + tan x)) dx", ("So it has become this simple.", "Dekho, kitna chhota ho gaya."), ("Inside the log there is a division. Which rule of logs do we use?", "Ab {_log} ke andar divide hai. Log ka kaunsa rule lagega?")),
-            go("log(a/b) = log a − log b", ("The log of a division is a subtraction.", "Divide ko minus mein tod dete hain."), ("", "")),
-            go("I = ∫₀^(π/4) log 2 dx − ∫₀^(π/4) log(1 + tan x) dx", ("So two integrals are made.", "Toh do alag integral ban gaye."), ("Now look at the second one: {o:∫₀^(π/4) log(1 + tan x) dx}. Have you seen it before? It is the question itself! And we had called it I.", "Ab {o:log(1 + tan x)|doosre wale} ko dhyan se dekho. Yeh kahin dekha hai? Arre, yeh toh wahi sawaal hai! Aur iska naam humne I rakha tha.")),
-            go("I = ∫₀^(π/4) log 2 dx − I", ("So write I in its place.", "Toh iski jagah seedha I likh do."), ("This {_− I|minus I} goes to the left side and becomes plus.", "Yeh {_− I|minus I} left side jaakar plus ho jaayega.")),
-            go("I + I = ∫₀^(π/4) log 2 dx\n2I = log 2 [x]₀^(π/4)", ("I plus I is 2I.", "I plus I, matlab 2I."), ("{_log 2} is only a number, so it came outside. The integral of 1 is x.", "{_log 2|log 2} sirf ek number hai, isliye bahar aa gaya. Aur 1 ka integral hota hai x.")),
+            go("I = ∫₀^(π/4) log(1 + tan(π/4 − x)) dx", ("What is a in our question? [[a = π/4]] So write π/4 minus x in place of x.", "Hamare sawaal mein a kya hai? Rough mein likh lo. [[a = π/4]] Toh x ki jagah aayega [[a − x = π/4 − x]] Ab line likhte hain."), ("See, only this part has changed: {o:π/4 − x|this one}.", "Dekho, sirf {o:π/4 − x|yeh hissa} badla hai. Baaki sab waisa ka waisa hai.")),
+            go("tan(π/4 − x) = (tan π/4 − tan x)/(1 + tan π/4 tan x)", ("Now open tan. The formula is in rough. [[tan(A − B)]] [[= (tan A − tan B)/(1 + tan A tan B)]] Here [[A = π/4]] and [[B = x]] Put them in.", "Ab is tan ko kholna hai. Formula rough mein likhte hain. [[tan(A − B)]] [[= (tan A − tan B)/(1 + tan A tan B)]] Yahan A kya hai? [[A = π/4]] Aur B? [[B = x]] Ab values rakh do."), ("", "")),
+            go("tan(π/4 − x) = (1 − tan x)/(1 + tan x)", ("Tell me, what is tan of π/4? [[tan π/4 = 1]] So write 1 in its place.", "Ab batao, tan π/4 ki value kitni hoti hai? [[tan π/4 = 1]] Toh uski jagah one likh do."), ("This is the heart of the question. Put it back into I.", "Poore sawaal ki jaan yahi line hai. Ab ise wapas I mein rakhenge.")),
+            go("I = ∫₀^(π/4) log(1 + (1 − tan x)/(1 + tan x)) dx", ("In place of tan of π/4 minus x, write this fraction.", "tan π/4 minus x ki jagah yeh poora fraction likh do."), ("Now {_1|one} and the fraction have to be added.", "Ab {_1|one} aur is fraction ko jodna hai.")),
+            go("I = ∫₀^(π/4) log((1 + tan x + 1 − tan x)/(1 + tan x)) dx", ("Take the LCM. [[LCM = 1 + tan x]]", "LCM lete hain. [[LCM = 1 + tan x]]"), ("Look at the top. {/+ tan x|Plus tan x} and {/− tan x|minus tan x} cancel. What is left? [[1 + 1 = 2]]", "Upar dhyan se dekho. {/+ tan x|Plus tan x} aur {/− tan x|minus tan x}, dono kat gaye. Kya bacha? [[1 + 1 = 2]]")),
+            go("I = ∫₀^(π/4) log(2/(1 + tan x)) dx", ("So it has become this simple.", "Dekho, kitna chhota ho gaya."), ("Inside the {_log} there is a division. Which rule do we use?", "Ab {_log} ke andar divide hai. Log ka kaunsa rule lagega?")),
+            go("I = ∫₀^(π/4) log 2 dx − ∫₀^(π/4) log(1 + tan x) dx", ("The rule is this. [[log(a/b)]] [[= log a − log b]] So two integrals are made.", "Rule yeh hai. [[log(a/b)]] [[= log a − log b]] Toh do alag integral ban gaye."), ("Now look at the {o:log(1 + tan x)|second one}. Have you seen it before? It is the question itself! And we had called it I.", "Ab {o:log(1 + tan x)|doosre wale} ko dhyan se dekho. Yeh kahin dekha hai? Arre, yeh toh wahi sawaal hai! Aur iska naam humne I rakha tha.")),
+            go("I = ∫₀^(π/4) log 2 dx − I", ("So write I in its place.", "Toh iski jagah seedha I likh do."), ("This {_− I|minus I} goes to the left side and becomes plus. [[I + I = 2I]]", "Yeh {_− I|minus I} left side jaakar plus ho jaayega. [[I + I = 2I]]")),
+            go("2I = log 2 [x]₀^(π/4)", ("log 2 is only a number, so it comes outside. [[∫ 1 dx = x]]", "log 2 sirf ek number hai, isliye bahar aa jaayega. Aur baaki bacha one. [[∫ 1 dx = x]]"), ("", "")),
             go("2I = log 2 (π/4 − 0)", ("Put in the limits. Upper minus lower.", "Ab limits rakho. Upar wali minus neeche wali."), ("", "")),
-            go("I = (π/8) log 2", ("Bring this 2 below on the other side. 4 into 2 is 8.", "Yeh 2 doosri taraf neeche chala jaayega. 4 into 2, matlab 8."), ("", "")),
+            go("I = (π/8) log 2", ("This 2 goes below on the other side. [[4 × 2 = 8]]", "Yeh 2 doosri taraf neeche chala jaayega. [[4 × 2 = 8]]"), ("", "")),
         ], "(π/8) log 2", end(("First look at the limit. It is {o:π/4}. And inside there is {_tan x}. When you see these two together, think of King's rule.", "Sabse pehle limit dekho. Limit hai {o:π/4|π/4}. Aur andar hai {_tan x|tan x}. Jab bhi yeh dono saath dikhein, King's rule yaad karna."), ("∫₀^(π/2) sin x/(sin x + cos x) dx", "π/4")));
     }
     // sinⁿx/(sinⁿx + cosⁿx) from 0 to π/2, whatever n is
@@ -568,13 +685,13 @@ fn skew(low: &str) -> Option<Solved> {
     let steps = vec![
         go(format!("a₁ = {},   b₁ = {}\na₂ = {},   b₂ = {}", vec3(a1), vec3(b1), vec3(a2), vec3(b2)), ("Pick out a point and a direction from each line.", "Har line se ek point aur ek direction nikalo."), ("a is the fixed point. b is the vector that is multiplied by the parameter.", "a woh fixed point hai. b woh vector hai jo parameter ke saath multiply ho raha hai.")),
         go("d = (|(b₁ × b₂) · (a₂ − a₁)|)/(|b₁ × b₂|)", ("Write the formula of the shortest distance.", "Shortest distance ka formula likho."), ("The cross product b1 cross b2 is perpendicular to both lines. The shortest path between two lines is always perpendicular to both.", "b1 cross b2 dono lines par perpendicular hota hai. Aur do lines ke beech sabse chhota raasta hamesha dono par perpendicular hota hai.")),
-        go(format!("a₂ − a₁ = {}", vec3(d)), ("Subtract the two points.", "Dono points ko subtract karo."), ("Subtract component by component, i from i, j from j, k from k.", "i mein se i, j mein se j, k mein se k ghatao.")),
+        aside(go(format!("a₂ − a₁ = {}", vec3(d)), ("Subtract the two points.", "Dono points ko subtract karo."), ("", "")), &(0..3).map(|k| format!("{}: {} − {} = {}", ["i", "j", "k"][k], nice(a2[k]), put(a1[k]), nice(d[k]))).collect::<Vec<_>>()),
         go(format!("b₁ × b₂ = |i  j  k ; {} ; {}|", b1.map(nice).join("  "), b2.map(nice).join("  ")), ("Now the cross product. Make a determinant.", "Ab cross product ke liye determinant banao. Pehli line mein i, j, k. Doosri mein b one. Teesri mein b two."), ("Open it along the first row.", "Ab ise pehli row se kholte hain.")),
-        go(format!("= i(({})({}) − ({})({}))", nice(b1[1]), nice(b2[2]), nice(b1[2]), nice(b2[1])), ("For i, cover its row and column. Multiply across.", "i ke liye, i wali row aur column chhupa do. Jo bacha, use cross multiply karo."), ("", "")),
-        go(format!("− j(({})({}) − ({})({}))", nice(b1[0]), nice(b2[2]), nice(b1[2]), nice(b2[0])), ("For j there is a minus in front.", "j ke aage minus aata hai. Yeh yaad rakhna."), ("Most mistakes happen at this {o:−}.", "Sabse zyada galti isi {o:−|minus} mein hoti hai.")),
-        go(format!("+ k(({})({}) − ({})({}))", nice(b1[0]), nice(b2[1]), nice(b1[1]), nice(b2[0])), ("And k is plus again.", "Aur k ke aage phir se plus."), ("", "")),
+        aside(go(format!("= i(({})({}) − ({})({}))", nice(b1[1]), nice(b2[2]), nice(b1[2]), nice(b2[1])), ("For i, cover its row and column. Multiply across.", "i ke liye, i wali row aur column chhupa do. Jo bacha, use cross multiply karo."), ("", "")), &[format!("{} − {} = {}", put(b1[1] * b2[2]), put(b1[2] * b2[1]), nice(b1[1] * b2[2] - b1[2] * b2[1]))]),
+        aside(go(format!("− j(({})({}) − ({})({}))", nice(b1[0]), nice(b2[2]), nice(b1[2]), nice(b2[0])), ("For j there is a minus in front.", "j ke aage minus aata hai. Yeh yaad rakhna."), ("Most mistakes happen at this {o:−}.", "Sabse zyada galti isi {o:−|minus} mein hoti hai.")), &[format!("{} − {} = {}", put(b1[0] * b2[2]), put(b1[2] * b2[0]), nice(b1[0] * b2[2] - b1[2] * b2[0]))]),
+        aside(go(format!("+ k(({})({}) − ({})({}))", nice(b1[0]), nice(b2[1]), nice(b1[1]), nice(b2[0])), ("And k is plus again.", "Aur k ke aage phir se plus."), ("", "")), &[format!("{} − {} = {}", put(b1[0] * b2[1]), put(b1[1] * b2[0]), nice(b1[0] * b2[1] - b1[1] * b2[0]))]),
         go(format!("b₁ × b₂ = {}", vec3(c)), ("Add it all up.", "Sab calculate karke yeh aaya."), ("", "")),
-        go(format!("|b₁ × b₂| = √({}) = {}", c.iter().map(|x| if x.f() < 0.0 { format!("({})²", nice(*x)) } else { format!("{}²", nice(*x)) }).collect::<Vec<_>>().join(" + "), show(&len)), ("Find its length.", "Iski length nikalo."), ("Square each number, add, and take the root.", "Har number ka square karo, jodo, aur root lo.")),
+        aside(go(format!("|b₁ × b₂| = √({}) = {}", c.iter().map(|x| if x.f() < 0.0 { format!("({})²", nice(*x)) } else { format!("{}²", nice(*x)) }).collect::<Vec<_>>().join(" + "), show(&len)), ("Find its length.", "Iski length nikalo."), ("Square each number, add, and take the root.", "Har number ka square karo, jodo, aur root lo.")), &[format!("{} = {}", c.iter().map(|x| nice(*x * *x)).collect::<Vec<_>>().join(" + "), nice(sq))]),
         go(format!("(b₁ × b₂) · (a₂ − a₁) = {} = {}", c.iter().zip(&d).map(|(x, y)| format!("({})({})", nice(*x), nice(*y))).collect::<Vec<_>>().join(" + "), nice(dot(d, c))), ("Take the dot product.", "Ab dot product lo."), ("Multiply matching parts and add. A distance is never negative, so take the positive value.", "Same parts ko multiply karke jodo. Distance kabhi minus nahi hoti, isliye positive value lo.")),
         go(format!("d = {}/({})", nice(top), show(&len)), ("Now put both into the formula.", "Ab dono ko formula mein rakho."), ("The top is positive, because a distance is never negative.", "Upar positive likha, kyunki distance kabhi minus nahi hoti.")),
         go(format!("d = {answer}"), ("Simplify.", "Simplify karo."), ("", "")),
@@ -631,11 +748,11 @@ fn bayes(low: &str) -> Option<Solved> {
     let steps = vec![
         go(bags.iter().enumerate().map(|(i, b)| format!("E{} : bag {},   {}", ["₁", "₂", "₃"][i], roman[i], b.iter().map(|c| format!("{} {}", c.0, c.1)).collect::<Vec<_>>().join(" + "))).collect::<Vec<_>>().join("\n") + &format!("\nA : the ball is {colour}"), ("Name the events.", "Pehle events ke naam likho."), ("A has already happened. We are asked to go back and find where it came from. Going backwards means Bayes.", "A ho chuka hai. Ab humein peeche jaakar batana hai ki ball kahan se aayi. Peeche jaana matlab Bayes.")),
         go(format!("P(E₁) = P(E₂){} = {}", if bags.len() == 3 { " = P(E₃)" } else { "" }, nice(k)), ("The bag is chosen at random, so each bag has the same chance.", "Bag random chuna gaya, isliye har bag ka chance barabar hai."), ("Always write this line. It carries a mark.", "Yeh line zaroor likhna. Iska bhi mark hota hai.")),
-        go(p.iter().enumerate().map(|(i, x)| format!("P(A|E{}) = {}", ["₁", "₂", "₃"][i], nice(*x))).collect::<Vec<_>>().join(",   "), ("Find the chance of that colour from each bag.", "Har bag se us colour ka chance nikalo."), ("Read this as: chance of A, when we already know the bag. Colour divided by all the balls in that bag.", "Ise aise padho: A ka chance, jab bag pata ho. Us colour ki balls divide us bag ki saari balls.")),
+        aside(go(p.iter().enumerate().map(|(i, x)| format!("P(A|E{}) = {}", ["₁", "₂", "₃"][i], nice(*x))).collect::<Vec<_>>().join(",   "), ("Find the chance of that colour from each bag.", "Har bag se us colour ka chance nikalo."), ("Read this as: chance of A, when we already know the bag. Colour divided by all the balls in that bag.", "Ise aise padho: A ka chance, jab bag pata ho. Us colour ki balls divide us bag ki saari balls.")), &bags.iter().enumerate().map(|(i, b)| format!("{}: {} = {}", roman[i], b.iter().map(|c| c.0.to_string()).collect::<Vec<_>>().join(" + "), b.iter().map(|c| c.0).sum::<i128>())).collect::<Vec<_>>()),
         go(format!("P(E{0}|A) =\n(P(E{0}) P(A|E{0}))/({1})", ["₁", "₂", "₃"][which], (0..bags.len()).map(|i| format!("P(E{0}) P(A|E{0})", ["₁", "₂", "₃"][i])).collect::<Vec<_>>().join(" + ")), ("Write Bayes' theorem.", "Bayes theorem likho."), ("On top is the one way we want. Below are all the ways it could have happened.", "Upar woh ek raasta hai jo humein chahiye. Neeche woh saare raaste hain jinse yeh ho sakta tha.")),
         go(format!("= ({} × {})/({})", nice(k), nice(p[which]), p.iter().map(|x| format!("{} × {}", nice(k), nice(*x))).collect::<Vec<_>>().join(" + ")), ("Put in the values.", "Values rakho."), ("The same half is in every term, so it cancels. That saves time.", "Har term mein same fraction hai, isliye woh kat jaata hai. Time bachta hai.")),
-        go(format!("= ({})/({})", nice(k * p[which]), p.iter().map(|x| nice(k * *x)).collect::<Vec<_>>().join(" + ")), ("Multiply each pair.", "Har jodi ko multiply karo."), ("Now add the two below.", "Ab neeche wale fractions ko jodo.")),
-        go(format!("= ({})/({})", nice(k * p[which]), nice(sum)), ("Below, after adding.", "Neeche jodne par yeh aaya."), ("Turn the lower fraction upside down and multiply.", "Ab neeche wale fraction ko ulta karke multiply karo.")),
+        aside(go(format!("= ({})/({})", nice(k * p[which]), p.iter().map(|x| nice(k * *x)).collect::<Vec<_>>().join(" + ")), ("Multiply each pair.", "Har jodi ko multiply karo."), ("Now add the two below.", "Ab neeche wale fractions ko jodo.")), &p.iter().map(|x| format!("{} × {} = {}", nice(k), nice(*x), nice(k * *x))).collect::<Vec<_>>()),
+        aside(go(format!("= ({})/({})", nice(k * p[which]), nice(sum)), ("Below, after adding.", "Neeche jodne par yeh aaya."), ("Turn the lower fraction upside down and multiply.", "Ab neeche wale fraction ko ulta karke multiply karo.")), &[format!("{} = {}", p.iter().map(|x| nice(k * *x)).collect::<Vec<_>>().join(" + "), nice(sum))]),
         go(format!("= {} × {}", nice(k * p[which]), nice(int(1) / sum)), ("Division becomes multiplication.", "Divide ban gaya multiply."), ("", "")),
         go(format!("P(E{}|A) = {answer}", ["₁", "₂", "₃"][which]), ("Simplify.", "Kaat kar simplify karo."), ("The answer must lie between 0 and 1. If it doesn't, look again.", "Answer 0 aur 1 ke beech hona chahiye. Na ho toh dobara dekho.")),
     ];
@@ -733,7 +850,7 @@ fn programming(low: &str) -> Option<Solved> {
     }).map(|s| s.replace("+ −", "− ").replace(" 1y", " y")).map(|s| if let Some(r) = s.strip_prefix("1x") { format!("x{r}") } else { s }).collect();
     let steps = vec![
         go(format!("Z = {zline}\n{}", shown.join(",   ")), ("Write what we want, and all the conditions.", "Likho kya chahiye, aur saari conditions."), ("x and y at least zero means we stay in the first quadrant only.", "x aur y zero se bade hain, matlab hum sirf first quadrant mein rahenge.")),
-        go(cuts.join("\n"), ("Turn each condition into a line and find where it cuts the axes.", "Har condition ko line banao aur dekho axes ko kahan kaatti hai."), ("Put x = 0 to get one point and y = 0 to get the other. Two points are enough for a line.", "x = 0 rakho toh ek point, y = 0 rakho toh doosra. Line ke liye do points kaafi hain.")),
+        aside(go(cuts.join("\n"), ("Turn each condition into a line and find where it cuts the axes.", "Har condition ko line banao aur dekho axes ko kahan kaatti hai."), ("Put x = 0 to get one point and y = 0 to get the other. Two points are enough for a line.", "x = 0 rakho toh ek point, y = 0 rakho toh doosra. Line ke liye do points kaafi hain.")), &["x = 0, find y", "y = 0, find x"]),
         go(pts.iter().map(pt).collect::<Vec<_>>().join(",   "), ("Shade the common region and write its corner points.", "Common region shade karo aur uske corner points likho."), ("Test with the point (0, 0) to know which side to shade. Where two lines cross, solve them together.", "Kaunsi side shade karni hai, yeh (0, 0) rakhkar dekho. Jahan do lines milti hain, unhe saath mein solve karo.")),
         go(pts.iter().map(|a| { let (x, y) = (p * a.0, q * a.1); format!("{} :  Z = {}({}) + {}({}) = {}", pt(a), nice(p), nice(a.0), nice(q), nice(a.1), if z0 == int(0) { nice(x + y) } else { nice(val(a)) }) }).collect::<Vec<_>>().join("\n"), ("Find Z at every corner.", "Har corner par Z nikalo."), ("The best value is always at a corner. So only these few points have to be tested, not the whole region.", "Best value hamesha corner par hi milti hai. Isliye poora region nahi, sirf yeh kuch points check karne hain.")),
         go(answer.clone(), (if max { "Pick the largest value." } else { "Pick the smallest value." }, if max { "Sabse badi value chuno." } else { "Sabse chhoti value chuno." }), ("", "")),
@@ -811,20 +928,20 @@ fn biggest_solid(low: &str) -> Option<Solved> {
         let mut s = finish("Calculus", "Largest cone in a sphere", vec![
             go("R = radius of the sphere (fixed)\nh = height,  r = radius of the cone", ("Draw the figure and name the lengths.", "Figure banao aur lengths ke naam likho."), ("The centre of the sphere lies on the axis of the cone. Its distance from the base is h minus R.", "Sphere ka centre cone ki axis par hota hai. Base se uski doori h minus R hai.")),
             go("r² + (h − R)² = R²", ("Look at the small triangle in the figure. Its longest side is R. Use Pythagoras.", "Figure mein chhota triangle dekho. Iski lambi side R hai. Isme Pythagoras lagao."), ("Now open {_(h − R)²|the bracket}.", "Ab {_(h − R)²|is bracket} ko kholo.")),
-            go("r² + h² − 2Rh + R² = R²", ("A minus B, whole squared.", "A minus B ka whole square."), ("{/+ R²|R squared} on this side and {/= R²|R squared} on that side cancel.", "Dono side R square hai. {/+ R²|Yeh} aur {/= R²|yeh} kat gaye.")),
+            go("r² + h² − 2Rh + R² = R²", ("Use this formula. [[(A − B)²]] [[= A² − 2AB + B²]]", "Formula yaad hai na? [[(A − B)²]] [[= A² − 2AB + B²]]"), ("{/+ R²|R squared} on this side and {/= R²|R squared} on that side cancel.", "Dono side R square hai. {/+ R²|Yeh} aur {/= R²|yeh} kat gaye.")),
             go("r² = 2Rh − h²", ("Take the rest to the other side.", "Baaki ko doosri side le jao."), ("Keep this. We will put it into the volume.", "Ise yaad rakho. Volume mein yahi rakhna hai.")),
             go("V = (1/3) π r² h", ("The volume of a cone.", "Cone ka volume kya hota hai? One by three pi r square h."), ("There are two letters here, {_r} and {_h}. We want only one.", "Isme do cheezein badal rahi hain, {_r|r} aur {_h|h}. Humein ek hi chahiye.")),
             go("V = (π/3) (2Rh − h²) h", ("In place of r squared, write what we found.", "r square ki jagah woh likho jo abhi nikala tha."), ("Multiply h inside.", "Ab h ko andar multiply karo.")),
             go("V = (π/3) (2Rh² − h³)", ("Now V has only h.", "Dekho, ab V mein sirf h bacha."), ("For the maximum, differentiate and put it equal to zero.", "Maximum ke liye kya karte hain? Differentiate karke zero ke barabar rakhte hain.")),
-            go("dV/dh = (π/3)(4Rh − 3h²)", ("Differentiate with respect to h.", "h ke respect mein differentiate karo."), ("R is only a number here.", "Yahan R sirf ek number hai.")),
+            go("dV/dh = (π/3)(4Rh − 3h²)", ("Differentiate with respect to h. R is only a number. [[d/dh h² = 2h]] [[d/dh h³ = 3h²]]", "h ke respect mein differentiate karo. Yahan R sirf ek number hai. [[d/dh h² = 2h]] [[d/dh h³ = 3h²]]"), ("", "")),
             go("4Rh − 3h² = 0", ("Put it equal to zero.", "Ise zero ke barabar rakho."), ("Take h common.", "Dono mein h hai. h common le lo.")),
             go("h (4R − 3h) = 0", ("h comes out.", "h bahar aa gaya."), ("Either h is zero, or the bracket is zero. h zero means no cone at all.", "Ya toh h zero, ya bracket zero. h zero ho toh cone hi nahi banega. Toh {_4R − 3h|bracket} zero hoga.")),
             go("h = 4R/3", ("So 3h is 4R.", "Matlab 3h barabar 4R."), ("But is it a maximum or a minimum? We must check.", "Par yeh maximum hai ya minimum? Check karna padega.")),
             second("d²V/dh² = (π/3)(4R − 6h) = −4πR/3 < 0"),
             go("V = (π/3) (2R (4R/3)² − (4R/3)³)", ("Put h back into the volume.", "Ab h ko volume mein wapas rakho."), ("", "")),
-            go("V = (π/3) (32R³/9 − 64R³/27)", ("Open the powers.", "Powers kholo."), ("The LCM of {_9} and {_27} is 27. 96 minus 64 is 32.", "{_9|9} aur {_27|27} ka LCM 27. 96 minus 64, yaani 32.")),
+            go("V = (π/3) (32R³/9 − 64R³/27)", ("Open the powers. [[4² = 16]] [[2 × 16 = 32]] [[4³ = 64]] [[3³ = 27]]", "Powers kholo. [[4² = 16]] [[2 × 16 = 32]] [[4³ = 64]] [[3³ = 27]]"), ("Now subtract. [[LCM = 27]] [[32 × 3 = 96]] [[96 − 64 = 32]]", "Ab ghatana hai. [[LCM = 27]] [[32 × 3 = 96]] [[96 − 64 = 32]]")),
             go("V = (π/3) (32R³/27)", ("So this is left.", "Toh yeh bacha."), ("", "")),
-            go("V = 32πR³/81", ("3 into 27 is 81.", "3 into 27, 81."), ("", "")),
+            go("V = 32πR³/81", ("Multiply below. [[3 × 27 = 81]]", "Neeche multiply karo. [[3 × 27 = 81]]"), ("", "")),
         ], a, end(("Cone in a sphere: h = 4R/3, volume 8/27 of the sphere.", "Sphere mein cone: h = 4R/3, volume sphere ka 8/27."), ("The largest cylinder in a sphere of radius R", "h = 2R/√3")))?;
         s.steps[0].draw = "figure:cone".into();
         return Some(s);
@@ -985,7 +1102,7 @@ mod tests {
 mod asked_for {
     #[test]
     fn a_film_keeps_the_whole_question() {
-        for q in ["Maximise Z = 3x + 4y subject to x + y <= 4, x >= 0, y >= 0 ka video banao", "dy/dx + 2y/x = x^2 ka video banao", "∫₀^(π/4) log(1 + tan x) dx par video banao"] {
+        for q in ["Maximise Z = 3x + 4y subject to x + y <= 4, x >= 0, y >= 0 ka video banao", "dy/dx + 2y/x = x^2 ka video banao", "∫₀^(π/4) log(1 + tan x) dx par video banao", "A car moving at 72 km/h is brought to rest in 10 s. Find the retardation. video banao", "Balance the equation: C3H8 + O2 -> CO2 + H2O iska video banao", "How many moles are there in 36 g of water? ka video bana do", "Two resistors of 6 Ω and 3 Ω are connected in parallel. Find the equivalent resistance. Video banao"] {
             let e = crate::hindi::english(q).unwrap_or(q.into());
             let (_, t) = crate::tutor::wants(&e).unwrap_or_else(|| panic!("{e}"));
             assert!(crate::solve::solve(&t).is_some(), "{e} -> {t}");
@@ -1021,6 +1138,14 @@ pub fn write_out(mut s: Solved) -> Solved {
                     None
                 };
                 if let Some(l) = line {
+                    // the sum on the number side is done in rough
+                    if let (Some(w), Some((_, v))) = (l.split_once(" = ").map(|r| r.1.to_string()).filter(|w| w.chars().all(|c| c.is_ascii_digit() || " +−/().".contains(c))), x.show.split_once(" = ")) {
+                        if v != w {
+                            let r = format!(" [[{} = {v}]]", w.replace('/', " ÷ "));
+                            let hi = crate::hindi::step(&x.why);
+                            x.why = say(&format!("{}{r}", x.why), &format!("{hi}{r}"));
+                        }
+                    }
                     last = x.show.clone();
                     x.show = format!("{l}\n{}", x.show);
                     continue;
@@ -1032,6 +1157,7 @@ pub fn write_out(mut s: Solved) -> Solved {
             x.why = reason(&x.say).unwrap_or_default();
         }
     }
+    side_sums(&mut s);
     s
 }
 fn reason(t: &str) -> Option<String> {
@@ -1094,8 +1220,8 @@ fn middle_term(s: &Solved) -> Option<Vec<Step>> {
     let br = |a: i128, b: i128| format!("({} {})", lead(a, &xs), t(b, ""));
     let mut o = head(s);
     let show = |k: i128| if k < 0 { format!("(−{})", -k) } else { k.to_string() };
-    o.push(go(format!("{} × {} = {}", show(a), show(c), nice(int(ac))), ("Split the middle term. First multiply the first number and the last number.", "Middle term todenge. Sabse pehle first aur last number ko multiply karo."), (&format!("Now think. Which two numbers multiply to {ac} and add to {b}?"), &format!("Ab socho. Kaunse do numbers hain jinka guna {ac} ho, aur jod {b} ho?"))));
-    o.push(go(format!("{} × {} = {}\n{} + {} = {}", show(m), show(n), nice(int(ac)), show(m), show(n), nice(int(b))), (&format!("They are {m} and {n}."), &format!("Woh hain {m} aur {n}. Check karte hain.")), ("Both conditions are true.", "Dono baatein sahi hain. Toh yahi numbers lenge.")));
+    o.push(go("", (&format!("We will split the middle term. In rough, first multiply the first number and the last number. [[{} × {} = {}]]", show(a), show(c), nice(int(ac))), &format!("Middle term todenge. Rough mein pehle first aur last number ko multiply karo. [[{} × {} = {}]]", show(a), show(c), nice(int(ac)))),
+        (&format!("Now think. Which two numbers multiply to {} and add to {}? [[{} × {} = {}]] [[{} + {} = {}]] Both are true.", nice(int(ac)), nice(int(b)), show(m), show(n), nice(int(ac)), show(m), show(n), nice(int(b))), &format!("Ab socho. Kaunse do numbers hain jinka guna {} ho, aur jod {} ho? [[{} × {} = {}]] [[{} + {} = {}]] Dono sahi hain, toh yahi numbers lenge.", nice(int(ac)), nice(int(b)), show(m), show(n), nice(int(ac)), show(m), show(n), nice(int(b))))));
     o.push(go(format!("{} {} {} {} = 0", lead(a, &sq), t(m, &xs), t(n, &xs), t(c, "")), ("Write the middle term in these two parts.", "Ab beech wale term ko in do hisson mein likho."), ("Nothing has changed. We only wrote the middle in two pieces.", "Kuch badla nahi hai, bas beech wala do tukdon mein likha hai. Ab do do ke group banao.")));
     let first = if g1 == 1 { xs.clone() } else { format!("{g1}{xs}") };
     o.push(go(format!("{first}{} {} {}{} = 0", br(p, q), if g2 < 0 { "−" } else { "+" }, g2.abs(), br(p, q)), ("Take out what is common in each pair.", "Pehle do mein se common nikalo, phir aakhri do mein se."), (&format!("See, {{o:{}|the same bracket}} stands in both places. That tells you it is right.", br(p, q)), &format!("Dekho, dono jagah {{o:{}|same bracket}} aaya. Matlab kaam sahi chal raha hai.", br(p, q)))));
@@ -1122,7 +1248,7 @@ fn by_formula(s: &Solved) -> Option<Vec<Step>> {
     o.push(go(format!("a = {sa},   b = {sb},   c = {sc}"), ("Write a, b and c. Take the signs along.", "Pehle a, b aur c likho. Sign ke saath likhna."), ("No two whole numbers work here, so we cannot split the middle. We use the formula.", "Yahan aise do numbers nahi milte jinse middle term toot jaaye. Isliye formula lagayenge.")));
     o.push(go(format!("{x} = (−b ± √(b² − 4ac))/(2a)"), ("This is the formula.", "Formula yeh hai. Ise zor se do baar bolo, yaad ho jaayega."), ("", "")));
     o.push(go(format!("b² − 4ac = {}² − 4 · {} · {}", br(&sb), br(&sa), br(&sc)), ("First only the part under the root.", "Pehle sirf root ke andar wala hissa nikalte hain."), ("Put brackets around negative numbers.", "Minus wale number ko bracket mein rakho.")));
-    o.push(go(format!("b² − 4ac = {}", nice(d)), ("Work it out.", "Calculate karo."), ("It is positive, so there are two answers.", "Yeh positive hai, matlab do answers aayenge.")));
+    o.push(aside(go(format!("b² − 4ac = {}", nice(d)), ("Work it out in rough.", "Rough mein calculate karo."), ("It is positive, so there are two answers.", "Yeh positive hai, matlab do answers aayenge.")), &[format!("{}² = {}", br(&sb), nice(b * b)), format!("4 · {} · {} = {}", br(&sa), br(&sc), nice(int(4) * a * c)), format!("{} − {} = {}", nice(b * b), put(int(4) * a * c), nice(d))]));
     let nb = nice(int(0) - b);
     o.push(go(format!("{x} = ({nb} ± √{})/{}", nice(d), nice(int(2) * a)), ("Put everything into the formula.", "Ab sab kuch formula mein rakho."), ("", "")));
     if root != format!("√{}", nice(d)) {
@@ -1149,8 +1275,8 @@ fn progression(s: &Solved) -> Option<Vec<Step>> {
         go(format!("n = {n}"), ("n tells which term we want.", "n batata hai ki kaunsa term chahiye."), ("", "")),
         go("aₙ = a + (n − 1) d", ("Now the formula.", "Ab formula."), ("Why n minus one? To reach the second term we jump once, not twice.", "n minus one kyun? Kyunki doosre term tak pahunchne ke liye ek hi baar jump karna padta hai, do baar nahi.")),
         go(format!("a = {a} + ({n} − 1) × {}", br(&d)).replacen("a =", &format!("aₙ ="), 1), ("Put in the values.", "Values rakho."), ("", "")),
-        go(format!("aₙ = {a} + {k} × {}", br(&d)), ("First the bracket.", "Pehle bracket."), ("Multiply first, add later. Many add first and get it wrong.", "Pehle multiply, phir jod. Kai log pehle jod dete hain aur galat ho jaata hai.")),
-        go(format!("aₙ = {a} + {}", br(&prod)), ("Then the multiplication.", "Phir multiply."), ("", "")),
+        go(format!("aₙ = {a} + {k} × {}", br(&d)), (&format!("First the bracket. [[{n} − 1 = {k}]]"), &format!("Pehle bracket. [[{n} − 1 = {k}]]")), ("Multiply first, add later. Many add first and get it wrong.", "Pehle multiply, phir jod. Kai log pehle jod dete hain aur galat ho jaata hai.")),
+        go(format!("aₙ = {a} + {}", br(&prod)), (&format!("Then the multiplication. [[{k} × {} = {prod}]]", br(&d)), &format!("Phir multiply. [[{k} × {} = {prod}]]", br(&d))), ("", "")),
         go(format!("aₙ = {ans}"), ("And add.", "Aur jod do."), ("", "")),
     ])
 }
@@ -1160,7 +1286,7 @@ mod everyday {
     #[test]
     fn nothing_is_skipped() {
         let show = |q: &str| solve(q).unwrap().steps.iter().map(|s| s.show.clone()).collect::<Vec<_>>().join("\n");
-        assert_eq!(show("x^2 - 5x + 6 = 0"), "x² − 5x + 6 = 0\n1 × 6 = 6\n(−3) × (−2) = 6\n(−3) + (−2) = −5\nx² − 3x − 2x + 6 = 0\nx(x − 3) − 2(x − 3) = 0\n(x − 3)(x − 2) = 0\nx − 3 = 0   or   x − 2 = 0\nx = 3   or   x = 2");
+        assert_eq!(show("x^2 - 5x + 6 = 0"), "x² − 5x + 6 = 0\n\nx² − 3x − 2x + 6 = 0\nx(x − 3) − 2(x − 3) = 0\n(x − 3)(x − 2) = 0\nx − 3 = 0   or   x − 2 = 0\nx = 3   or   x = 2");
         assert!(show("2x^2 - 7x + 3 = 0").contains("2x² − 6x − x + 3 = 0\n2x(x − 3) − 1(x − 3) = 0"), "{}", show("2x^2 - 7x + 3 = 0"));
         assert!(show("2x + 5 = 17").contains("2x + 5 − 5 = 17 − 5\n2x = 12\n(2x)/2 = 12/2") || show("2x + 5 = 17").contains("2x/2 = 12/2"), "{}", show("2x + 5 = 17"));
         assert!(show("x^2 + 4x - 7 = 0").contains("(−b ± √(b² − 4ac))/(2a)"));

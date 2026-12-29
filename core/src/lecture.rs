@@ -9,8 +9,14 @@ const PENCIL: u32 = 0x1f2a44;
 const BLUE: u32 = 0x1f5fd0;
 const RED: u32 = 0xd2322d;
 const GREEN: u32 = 0x12804a;
-const LEFT: f32 = 40.0;
+const ROUGH: u32 = 0x6b4fa0;
+const LEFT: f32 = 26.0;
+/// The question has the whole width. Under it the answer is on the left, rough work on the smaller right side.
 const WIDE: f32 = W as f32 - 2.0 * LEFT;
+const RULE: f32 = 490.0;
+const FAIR: f32 = RULE - LEFT - 14.0;
+const SIDE: f32 = RULE + 14.0;
+const SIDE_W: f32 = W as f32 - SIDE - 10.0;
 /// Lines are kept above this; then the page moves up, as when a teacher pushes the sheet.
 const FLOOR: f32 = H as f32 - 150.0;
 
@@ -45,9 +51,31 @@ fn marks(s: &str) -> (String, Vec<(usize, How, String)>) {
     }
     (text + rest, out)
 }
+/// "Yahan [[a = π/4]] hai": what is said, and what goes to the rough side in between.
+enum Part<'a> {
+    Say(&'a str),
+    Rough(&'a str),
+}
+fn parts(s: &str) -> Vec<Part<'_>> {
+    let mut o = vec![];
+    let mut rest = s;
+    while let Some((a, b)) = rest.split_once("[[") {
+        let Some((r, c)) = b.split_once("]]") else { break };
+        if !a.trim().is_empty() {
+            o.push(Part::Say(a.trim()));
+        }
+        o.push(Part::Rough(r.trim()));
+        rest = c;
+    }
+    if rest.chars().any(char::is_alphanumeric) {
+        o.push(Part::Say(rest.trim_start_matches(['.', ',', ' '])));
+    }
+    o
+}
 /// The same sentence without the marks, for reading.
 pub fn plain(s: &str) -> String {
-    if s.contains('{') { marks(s).0 } else { s.into() }
+    let s = if s.contains('{') { marks(s).0 } else { s.to_string() };
+    s.replace("[[", "`").replace("]]", "`")
 }
 fn squeeze(s: &str) -> String {
     s.chars().filter(|c| !c.is_whitespace() && *c != '^').map(|c| if c == '-' { '−' } else { c }).collect()
@@ -81,6 +109,7 @@ fn figure(w: &str, hi: bool) -> String {
 fn aloud(s: &Say, hi: bool) -> String {
     match s {
         Say::Quiet => String::new(),
+        Say::Unit(h, e) => if hi { h } else { e }.to_string(),
         Say::Name(n) => {
             let (h, e) = match *n {
                 "plus" => ("प्लस", "plus"), "minus" => ("माइनस", "minus"), "equal" => ("इक्वल टू", "equals"), "into" => ("इन्टू", "times"), "divided" => ("डिवाइडेड बाय", "divided by"), "dot" => ("डॉट", "dot"),
@@ -173,6 +202,9 @@ pub struct Lecture {
     head: usize,
     head_h: f32,
     seconds: f32,
+    /// The line between the answer and the rough side: when it is drawn, and from where.
+    rule: Option<(f32, f32)>,
+    aside: String,
     /// Every sign as it is written: from, to, and its word.
     pub said: Vec<(f32, f32, String)>,
 }
@@ -188,6 +220,11 @@ struct Desk<'a> {
     shift: f32,
     /// Everything written so far, line by line, to point at.
     lines: Vec<Vec<Tok>>,
+    /// The same for the rough side, and its next free place.
+    notes: Vec<Vec<Tok>>,
+    side: f32,
+    /// Words of a lesson that go to the side when they are said.
+    keys: Vec<String>,
     voiced: bool,
     /// Lines of a solution share a lot: "I equal to integral zero to" is made once.
     ready: std::collections::HashMap<String, Track>,
@@ -223,8 +260,14 @@ impl Desk<'_> {
     }
     /// Moves the paper so that a line of this height fits.
     fn room(&mut self, h: f32) {
-        if self.y + h - self.shift > FLOOR {
-            let to = (self.y + h - FLOOR + 170.0).min(self.y - self.page.head_h - 20.0);
+        self.fit(self.y, h)
+    }
+    fn fit(&mut self, y: f32, h: f32) {
+        if y + h - self.shift > FLOOR {
+            let to = (y + h - FLOOR + 170.0).min(self.y.min(y) - self.page.head_h - 56.0).max(self.shift);
+            if to <= self.shift {
+                return;
+            }
             let t = self.now();
             self.page.moves.push((t, t + 0.55, to));
             self.shift = to;
@@ -232,9 +275,30 @@ impl Desk<'_> {
         }
     }
     /// Writes a line, saying every sign as it is written.
-    fn write(&mut self, t: &str, max: f32, c: u32, indent: f32) {
-        let (toks, h) = formula::dictate(t, LEFT + indent, self.y, WIDE - indent, max, c);
+    fn write(&mut self, t: &str, max: f32, c: u32, w: f32) {
+        let (toks, h) = formula::dictate(t, LEFT, self.y, w, max, c);
         self.room(h);
+        self.say_and_write(&toks);
+        self.lines.push(toks);
+        self.y += h + 8.0;
+        self.sound.silence(0.35);
+    }
+    /// The same on the rough side, next to the line it belongs to.
+    fn rough(&mut self, t: &str) {
+        if self.page.rule.is_none() {
+            return;
+        }
+        // level with the line being worked on
+        let beside = self.lines.last().and_then(|l| l.iter().filter(|t| !t.ops.is_empty()).map(|t| t.at.1).reduce(f32::min)).unwrap_or(0.0);
+        let y = self.side.max(beside - 6.0).max(self.shift + self.page.head_h + 50.0);
+        let (toks, h) = formula::dictate(t, SIDE, y, SIDE_W, 40.0, ROUGH);
+        self.fit(y, h);
+        self.say_and_write(&toks);
+        self.notes.push(toks);
+        self.side = y + h + 4.0;
+        self.sound.silence(0.3);
+    }
+    fn say_and_write(&mut self, toks: &[Tok]) {
         let said: Vec<String> = toks.iter().map(|t| aloud(&t.say, self.hi)).collect();
         // phrases of a natural length, starting at a sign
         let mut from = 0;
@@ -281,9 +345,6 @@ impl Desk<'_> {
             }
             from = to;
         }
-        self.lines.push(toks);
-        self.y += h + 8.0;
-        self.sound.silence(0.35);
     }
     fn stroke(&mut self, ops: &[Op], from: f32, to: f32) {
         let n = ops.len().max(1) as f32;
@@ -294,11 +355,19 @@ impl Desk<'_> {
     }
     /// Finds something on the page, the newest first.
     fn find(&self, what: &str) -> Option<(f32, f32, f32, f32)> {
+        self.find_by(what, &[])
+    }
+    /// Things that cancel each other stand in one line: `mates` must be there as well.
+    fn find_by(&self, what: &str, mates: &[String]) -> Option<(f32, f32, f32, f32)> {
         let want = squeeze(what);
         if want.is_empty() {
             return None;
         }
-        for l in self.lines.iter().rev().take(5) {
+        for l in self.lines.iter().rev().take(5).chain(self.notes.iter().rev().take(3)) {
+            let whole: String = l.iter().map(|t| squeeze(&t.text)).collect();
+            if !mates.iter().all(|m| whole.contains(&squeeze(m))) {
+                continue;
+            }
             let t: Vec<String> = l.iter().map(|t| squeeze(&t.text)).collect();
             for i in 0..t.len() {
                 let mut s = String::new();
@@ -325,6 +394,14 @@ impl Desk<'_> {
         self.tell(s, true)
     }
     fn tell(&mut self, s: &str, follow: bool) {
+        for part in parts(s) {
+            match part {
+                Part::Rough(r) => self.rough(r),
+                Part::Say(s) => self.sentences(s, follow),
+            }
+        }
+    }
+    fn sentences(&mut self, s: &str, follow: bool) {
         for one in crate::photo::sentences(s) {
             let (text, mut marks) = marks(one);
             if marks.is_empty() && follow {
@@ -340,8 +417,11 @@ impl Desk<'_> {
                 let w = |s: &str| if s.trim().is_empty() { 0.0 } else { weight(&if hi { talk_hi(s) } else { s.to_string() }) };
                 (w(&head) / w(&text).max(0.1)).clamp(0.0, 1.0)
             };
+            self.jot(&text, a, b);
+            let cut: Vec<String> = marks.iter().filter(|m| matches!(m.1, How::Strike)).map(|m| m.2.clone()).collect();
             for (k, how, what) in marks {
-                let Some((l, t, r, d)) = self.find(&what) else { continue };
+                let at_line = if matches!(how, How::Strike) { self.find_by(&what, &cut) } else { self.find(&what) };
+                let Some((l, t, r, d)) = at_line else { continue };
                 let at = a + (b - a) * part(k);
                 let op = match how {
                     How::Under => vec![line(&[(l - 3.0, d + 8.0), ((l + r) / 2.0, d + 11.0), (r + 4.0, d + 7.0)], BLUE, 5.0)],
@@ -359,6 +439,51 @@ impl Desk<'_> {
             }
             self.sound.silence(if one.trim_end().ends_with('?') { 0.9 } else { 0.28 });
         }
+    }
+    /// In a lesson, an important word is written at the side at the moment it is said.
+    fn jot(&mut self, text: &str, a: f32, b: f32) {
+        let low = text.to_lowercase();
+        let hit: Vec<(usize, String)> = self.keys.iter().filter_map(|k| {
+            let i = low.find(&k.to_lowercase())?;
+            let free = |c: Option<char>| c.is_none_or(|c| !c.is_alphanumeric());
+            (free(low[..i].chars().last()) && free(low[i + k.len()..].chars().next())).then(|| (low[..i].chars().count(), k.clone()))
+        }).take(2).collect();
+        for (at, k) in hit {
+            self.keys.retain(|x| *x != k);
+            let beside = self.lines.last().and_then(|l| l.iter().map(|t| t.at.1).reduce(f32::min)).unwrap_or(0.0);
+            let y = self.side.max(beside).max(self.shift + self.page.head_h + 50.0);
+            let (ops, h) = words(&k, SIDE, y, SIDE_W, 40.0, ROUGH);
+            if y + h - self.shift > H as f32 - 40.0 {
+                return;
+            }
+            let n = text.chars().count().max(1) as f32;
+            let t = a + (b - a) * at as f32 / n;
+            let ops: Vec<Op> = ops.into_iter().map(|o| o.0).collect();
+            self.stroke(&ops, t, t + (k.chars().count() as f32 * 0.07).max(0.4));
+            self.side = y + h + 10.0;
+        }
+    }
+    /// Words written by hand as they are spoken: the point of a lesson.
+    fn prose(&mut self, t: &str, size: f32, c: u32, w: f32) {
+        let (ops, h) = words(t, LEFT, self.y, w, size, c);
+        self.room(h);
+        let (ops, _) = (ops, ());
+        let say = if self.hi { talk_hi(t) } else { crate::lesson::aloud(t) };
+        let (a, b) = self.speak(&say);
+        let ws: Vec<f32> = ops.iter().map(|o| weight(&if self.hi { talk_hi(&o.1) } else { o.1.clone() }) + 0.35).collect();
+        let all: f32 = ws.iter().sum::<f32>().max(0.01);
+        let mut at = a;
+        let mut toks = vec![];
+        for ((o, word), w) in ops.into_iter().zip(ws) {
+            let d = w / all * (b - a);
+            self.page.said.push((at, at + d, word.clone()));
+            toks.push(Tok { at: o.bounds(), ops: vec![o.clone()], text: word, say: Say::Quiet });
+            self.stroke(&[o], at, at + d * 0.92);
+            at += d;
+        }
+        self.lines.push(toks);
+        self.y += h + 6.0;
+        self.sound.silence(0.3);
     }
     /// With no marks given, the pencil still follows along: things in the sentence that stand on the page.
     fn notice(&self, text: &str) -> Vec<(usize, How, String)> {
@@ -397,7 +522,7 @@ impl Desk<'_> {
     /// A figure, drawn while its explanation is told.
     fn figure(&mut self, vis: &str, say: &str) {
         let mut ops = vec![];
-        let h = crate::board::draw(vis, LEFT, 0.0, WIDE, &mut ops);
+        let h = crate::board::draw(vis, LEFT, 0.0, FAIR, &mut ops);
         self.room(h + 20.0);
         let y = self.y;
         ops.iter_mut().for_each(|o| o.shift(0.0, y));
@@ -417,6 +542,22 @@ impl Desk<'_> {
         self.y += h + 16.0;
     }
 }
+/// A text in lines, one drawing for each word.
+fn words(t: &str, x: f32, y: f32, w: f32, size: f32, c: u32) -> (Vec<(Op, String)>, f32) {
+    let (mut o, mut at, mut row) = (vec![], x, 0.0);
+    // a long word is written smaller, not cut
+    let size = t.split_whitespace().fold(size, |s, k| { let l = crate::board::width(k, s); if l > w { s * w / l } else { s } });
+    for k in t.split_whitespace() {
+        let l = crate::board::width(k, size);
+        if at + l > x + w && at > x {
+            at = x;
+            row += 1.0;
+        }
+        o.push((Op::Text { s: k.into(), x: at, y: y + size * 0.82 + row * size * 1.02, size, c }, k.to_string()));
+        at += l + size * 0.26;
+    }
+    (o, (row + 1.0) * size * 1.02 + size * 0.14)
+}
 fn line(p: &[(f32, f32)], c: u32, w: f32) -> Op {
     Op::Line { pts: p.to_vec(), c, w, fill: None }
 }
@@ -424,42 +565,74 @@ fn line(p: &[(f32, f32)], c: u32, w: f32) -> Op {
 /// Films a worked question. `step` gets 0 to 1 and returns true to stop.
 pub fn film(l: &Lesson, voice: &Voice, rate: (f32, f32), dir: &Path, step: &mut dyn FnMut(f32) -> bool) -> R<Option<(Lecture, Track, bool)>> {
     let hi = l.lang.is_hi();
-    let page = Lecture { ops: vec![], moves: vec![], rests: vec![], head: 0, head_h: 0.0, seconds: 0.0, said: vec![] };
-    let mut d = Desk { voice, dir, hi, sound: Track::new(), page, y: 34.0, shift: 0.0, lines: vec![], voiced: true, ready: Default::default(), rate };
+    let page = Lecture { ops: vec![], moves: vec![], rests: vec![], head: 0, head_h: 0.0, seconds: 0.0, rule: None, aside: String::new(), said: vec![] };
+    let mut d = Desk { voice, dir, hi, sound: Track::new(), page, y: 34.0, shift: 0.0, lines: vec![], notes: vec![], side: 0.0, keys: vec![], voiced: true, ready: Default::default(), rate };
     d.sound.silence(0.3);
-    let n = l.points.len() as f32 + 3.0;
     let tr = |h: &'static str, e: &'static str| if hi { h } else { e };
+    if l.worked {
+        if !solve(&mut d, l, &tr, step) {
+            return Ok(None);
+        }
+    } else if !teach(&mut d, l, &tr, step) {
+        return Ok(None);
+    }
+    d.sound.silence(0.9);
+    let _ = step(1.0);
+    d.page.seconds = d.sound.seconds();
+    // marks are made between the writing: in order of time, keeping the question in front
+    let head = d.page.head;
+    d.page.ops[head..].sort_by(|a, b| a.from.total_cmp(&b.from));
+    d.page.rests.sort_by(|a, b| a.0.total_cmp(&b.0));
+    let voiced = d.voiced;
+    Ok(Some((d.page, d.sound, voiced)))
+}
+
+impl Desk<'_> {
+    /// A line under the head of the page, and the line down between answer and rough side.
+    fn divide(&mut self, aside: &str) {
+        let y = self.y + 4.0;
+        let t = self.now();
+        self.stroke(&[line(&[(LEFT - 10.0, y), (LEFT + WIDE * 0.5, y - 2.0), (LEFT + WIDE + 10.0, y)], RED, 4.0)], t, t + 0.4);
+        self.page.rule = Some((t + 0.45, y + 3.0));
+        self.page.aside = aside.into();
+        self.sound.silence(1.1);
+        self.page.head = self.page.ops.len();
+        self.y = y + 20.0;
+        self.side = y + 56.0;
+        if y < 330.0 { self.page.head_h = y + 6.0 } else { self.page.head = 0 }
+    }
+    fn boxed(&mut self, c: u32) {
+        let last = self.lines.last().map(|l| l.iter().filter(|t| !t.ops.is_empty()).fold((f32::MAX, f32::MAX, f32::MIN, f32::MIN), |r, t| (r.0.min(t.at.0), r.1.min(t.at.1), r.2.max(t.at.2), r.3.max(t.at.3))));
+        if let Some((a, b, c2, e)) = last.filter(|r| r.0 < r.2) {
+            let t = self.now();
+            let r = (c2 + 14.0).min(RULE - 8.0);
+            self.stroke(&[line(&[(a - 14.0, b - 14.0), (r, b - 16.0), (r + 2.0, e + 16.0), (a - 13.0, e + 17.0), (a - 14.0, b - 14.0)], c, 6.0)], t + 0.2, t + 1.4);
+            self.y += 18.0;
+        }
+    }
+}
+
+/// A question, worked on the left with everything else on the rough side.
+fn solve(d: &mut Desk, l: &Lesson, tr: &dyn Fn(&'static str, &'static str) -> &'static str, step: &mut dyn FnMut(f32) -> bool) -> bool {
+    let n = l.points.len() as f32 + 3.0;
+    if l.points.first().is_none_or(|p| p.key != "The question") {
+        d.prose(&l.title, 50.0, PENCIL, WIDE);
+        d.divide("Rough");
+    }
     for (i, p) in l.points.iter().enumerate() {
         if step(i as f32 / n) {
-            return Ok(None);
+            return false;
         }
         let shown = p.vis.strip_prefix(['=', '!']).unwrap_or("");
         match p.key.as_str() {
             "The question" => {
                 d.talk(tr("Chalo, is sawaal ko saath mein solve karte hain.", "Let's solve this question together."));
-                d.write(shown, 60.0, PENCIL, 0.0);
-                d.page.head = d.page.ops.len();
-                // a ruled line under the question; it stays on top from now on
-                let y = d.y + 4.0;
-                let t = d.now();
-                d.stroke(&[line(&[(LEFT - 10.0, y), (LEFT + WIDE * 0.5, y - 2.0), (LEFT + WIDE + 10.0, y)], RED, 4.0)], t, t + 0.4);
-                d.sound.silence(0.5);
-                d.page.head = d.page.ops.len();
-                d.y = y + 18.0;
-                if y < 330.0 {
-                    d.page.head_h = y + 6.0;
-                } else {
-                    d.page.head = 0;
-                }
+                d.write(shown, 60.0, PENCIL, WIDE);
+                d.divide("Rough");
             }
             "Answer" => {
                 // the last line is the answer already: put a box around it
-                let last = d.lines.last().map(|l| l.iter().filter(|t| !t.ops.is_empty()).fold((f32::MAX, f32::MAX, f32::MIN, f32::MIN), |r, t| (r.0.min(t.at.0), r.1.min(t.at.1), r.2.max(t.at.2), r.3.max(t.at.3))));
-                if let Some((a, b, c, e)) = last.filter(|r| r.0 < r.2) {
-                    let t = d.now();
-                    d.stroke(&[line(&[(a - 16.0, b - 14.0), (c + 16.0, b - 16.0), (c + 18.0, e + 16.0), (a - 15.0, e + 17.0), (a - 16.0, b - 14.0)], GREEN, 6.0)], t + 0.2, t + 1.4);
-                    d.y += 16.0;
-                }
+                d.boxed(GREEN);
                 d.talk(tr("Aur yahi hamara answer hai.", "And that is our answer."));
             }
             "Idea" => d.talk(&p.more_or_say()),
@@ -468,12 +641,15 @@ pub fn film(l: &Lesson, voice: &Voice, rate: (f32, f32), dir: &Path, step: &mut 
             }
             _ if shown.is_empty() => {
                 if !p.vis.is_empty() { d.figure(&p.vis, &p.say) } else { d.talk(&p.say) }
+                if !p.more.is_empty() {
+                    d.talk(&p.more);
+                }
             }
             _ => {
                 // what comes next isn't on the page yet, so there is nothing to point at
                 d.tell(&p.say, false);
                 for s in shown.lines() {
-                    d.write(s, 66.0, PENCIL, 0.0);
+                    d.write(s, 60.0, PENCIL, FAIR);
                 }
                 if p.key_line.starts_with("region:") || p.key_line.starts_with("figure:") {
                     d.figure(&p.key_line, &p.more);
@@ -485,26 +661,88 @@ pub fn film(l: &Lesson, voice: &Voice, rate: (f32, f32), dir: &Path, step: &mut 
         }
     }
     if !l.tip.1.is_empty() {
-        d.talk(&if hi { format!("Ek baat dhyan rakhna. {}", l.tip.1) } else { format!("Be careful with one thing. {}", l.tip.1) });
+        d.talk(&if d.hi { format!("Ek baat dhyan rakhna. {}", l.tip.1) } else { format!("Be careful with one thing. {}", l.tip.1) });
     }
     if let Some(q) = l.quiz.first() {
         d.talk(tr("Ab ek sawaal tumhare liye. Ise copy mein likho.", "Now one for you. Write it in your notebook."));
-        d.y += 14.0;
-        d.write(&q.ask, 50.0, BLUE, 0.0);
+        d.y = d.y.max(d.side.min(d.y + 60.0)) + 14.0;
+        d.write(&q.ask, 48.0, BLUE, FAIR);
         d.talk(tr("Video pause karo aur khud solve karo. Answer yeh aana chahiye.", "Pause the video and solve it yourself. You should get this."));
         d.sound.silence(1.5);
-        d.write(&q.right, 50.0, GREEN, 0.0);
+        d.write(&q.right, 48.0, GREEN, FAIR);
     }
     d.talk(tr("Samajh aaya? Nahi aaya toh video ek baar aur dekho.", "Did it make sense? If not, watch it once more."));
-    d.sound.silence(0.9);
-    let _ = step(1.0);
-    d.page.seconds = d.sound.seconds();
-    // marks are made between the writing: in order of time, keeping the question in front
-    let head = d.page.head;
-    d.page.ops[head..].sort_by(|a, b| a.from.total_cmp(&b.from));
-    d.page.rests.sort_by(|a, b| a.0.total_cmp(&b.0));
-    let voiced = d.voiced;
-    Ok(Some((d.page, d.sound, voiced)))
+    true
+}
+
+/// A lesson: heading, drawing and the point to remember on the left, important words on the right.
+fn teach(d: &mut Desk, l: &Lesson, tr: &dyn Fn(&'static str, &'static str) -> &'static str, step: &mut dyn FnMut(f32) -> bool) -> bool {
+    let n = l.points.len() as f32 + 3.0;
+    d.prose(&l.title, 74.0, PENCIL, WIDE);
+    d.divide(tr("Yaad rakho", "Key words"));
+    d.keys = crate::note::key_words(l);
+    let shown_title = l.title.to_lowercase();
+    d.keys.retain(|k| *k != shown_title);
+    d.talk(&l.opening(crate::lesson::Style::Normal));
+    for (i, p) in l.points.iter().enumerate() {
+        if step(i as f32 / n) {
+            return false;
+        }
+        d.y += 8.0;
+        d.prose(&format!("{}. {}", i + 1, p.key), 52.0, BLUE, FAIR);
+        // the drawing grows while the idea is told
+        match p.vis.strip_prefix('=') {
+            Some(m) => {
+                d.tell(&p.say, false);
+                for s in m.lines() {
+                    d.write(s, 58.0, PENCIL, FAIR);
+                }
+            }
+            None if p.vis.is_empty() => d.talk(&p.say),
+            None => d.figure(&p.vis, &p.say),
+        }
+        if !p.key_line.is_empty() {
+            d.prose(&p.key_line, 48.0, PENCIL, FAIR);
+            // underlined, so the eye finds it again
+            if let Some(b) = d.lines.last().and_then(|l| l.last()).map(|t| t.at) {
+                let t = d.now();
+                d.stroke(&[line(&[(LEFT, b.3 + 7.0), (b.2, b.3 + 5.0)], RED, 4.0)], t, t + 0.4);
+                d.sound.silence(0.45);
+            }
+        }
+        let more = if !p.more.is_empty() { p.more.clone() } else if p.kid != p.say { p.kid.clone() } else { String::new() };
+        if !more.is_empty() {
+            d.talk(&more);
+        }
+        d.sound.silence(0.35);
+    }
+    if !l.roast.is_empty() {
+        d.talk(&l.roast);
+    }
+    if !l.remember.is_empty() {
+        d.talk(tr("Ab poore chapter ko ek line mein yaad kar lo.", "Now the whole lesson in one line."));
+        d.y += 14.0;
+        d.prose(&l.remember, 50.0, PENCIL, FAIR - 10.0);
+        d.boxed(GREEN);
+        d.sound.silence(1.4);
+    }
+    if !l.tip.1.is_empty() {
+        d.y += 10.0;
+        d.prose("Exam tip:", 46.0, RED, FAIR);
+        d.prose(&l.tip.0, 46.0, PENCIL, FAIR);
+        d.talk(&l.tip.1);
+    }
+    if let Some(q) = l.quiz.first() {
+        d.talk(tr("Ab tumhari baari.", "Your turn."));
+        d.y += 10.0;
+        d.prose(&q.ask, 46.0, BLUE, FAIR);
+        d.sound.silence(2.6);
+        d.talk(tr("Socha? Sahi jawab hai:", "Did you think? The answer is:"));
+        d.prose(&q.right, 50.0, GREEN, FAIR);
+        d.talk(&q.why);
+    }
+    d.talk(tr("Bas itna hi. Samajh nahi aaya toh ek baar aur dekho.", "That's all. If something is unclear, watch it once more."));
+    true
 }
 
 // ---------- drawing it ----------
@@ -575,6 +813,20 @@ impl Slate {
             }
         }
     }
+    /// The line down the page, with the name of the smaller side. Both stay while the paper moves.
+    fn divider(px: &mut Pixmap, l: &Lecture, up: f32, t: f32) {
+        let Some((from, y)) = l.rule.filter(|r| r.0 <= t) else { return };
+        let top = if l.head > 0 { y } else { (y - up).max(0.0) };
+        let k = ((t - from) / 0.6).clamp(0.0, 1.0);
+        let end = top + (H as f32 - 12.0 - top) * k;
+        line(&[(RULE, top), (RULE + 1.5, (top + end) / 2.0), (RULE, end)], RED, 3.5).paint(px, 1.0);
+        if k >= 1.0 {
+            if up > 0.0 {
+                fill(px, RULE + 3.0, top + 2.0, W as f32 - RULE - 3.0, 44.0, PAPER, 1.0);
+            }
+            Op::Text { s: l.aside.clone(), x: SIDE, y: top + 34.0, size: 34.0, c: RED }.paint(px, 1.0);
+        }
+    }
     pub fn frame(&mut self, l: &Lecture, t: f32) -> &Pixmap {
         let up = l.up(t);
         if up != self.up || self.done > 0 && l.ops[self.done - 1].to > t {
@@ -596,6 +848,7 @@ impl Slate {
             pen = moved(&o.op, up).paint(&mut self.frame, ((t - o.from) / (o.to - o.from).max(0.001)).clamp(0.02, 1.0)).or(pen);
         }
         Slate::question(&mut self.frame, l, up);
+        Slate::divider(&mut self.frame, l, up, t);
         // between strokes the pencil goes on to the next place, or waits where it was
         let (x, y) = pen.unwrap_or_else(|| {
             let end = |o: &Op| { let b = o.bounds(); (b.2, b.3 - up) };

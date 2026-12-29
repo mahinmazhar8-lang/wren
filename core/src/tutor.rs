@@ -255,7 +255,7 @@ pub struct Video {
 /// `step` gets 0 to 1 and returns true to stop. `share`: how much of the work is the voice.
 pub fn video(l: &Lesson, s: Style, voice: &Voice, share: f32, dir: &Path, early: &mut dyn FnMut(video::Early), step: &mut dyn FnMut(f32) -> bool) -> R<Option<Video>> {
     // a worked question is solved on paper, like a good teacher does it
-    if l.worked && s != Style::Caveman {
+    if s != Style::Caveman {
         let (pitch, rate) = sound_of(s);
         let Some((page, sound, voiced)) = crate::lecture::film(l, voice, (pitch, rate), dir, &mut |p| step(share * p))? else { return Ok(None) };
         let said = page.said.clone();
@@ -314,6 +314,7 @@ fn caveman_title(t: &str) -> String {
 // ---------- notes ----------
 
 pub fn note_pages(l: &Lesson, s: Style) -> Vec<Vec<u8>> {
+    let l = &l.clean();
     let parts: Vec<(String, String, String, String)> = l.points.iter().map(|p| {
         let t = l.line(p, s);
         (if l.worked && p.key.starts_with("Step") { "Step".to_string() + p.key.trim_start_matches("Step") } else { p.key.clone() }, t, if s == Style::Caveman || p.key_line.contains(':') && l.worked { String::new() } else { p.key_line.clone() }, p.vis.clone())
@@ -462,7 +463,7 @@ pub fn worked(s: &solve::Solved, style: Style) -> String {
     let mut o = format!("**{}{}**\n\n", if cave { "Answer: " } else { "" }, s.answer);
     let n = s.steps.len();
     for (i, x) in s.steps.iter().enumerate() {
-        let say = if cave { caveman(&x.say) } else { x.say.clone() };
+        let say = crate::lecture::plain(&if cave { caveman(&x.say) } else { x.say.clone() });
         let lead = if n > 1 { format!("{}. ", i + 1) } else { String::new() };
         o += &match (say.is_empty(), x.show.is_empty()) {
             (true, _) => format!("{lead}`{}`\n", x.show),

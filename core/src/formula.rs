@@ -26,7 +26,29 @@ fn plain(set: &str, to: &str, c: char) -> Option<char> {
     set.chars().position(|x| x == c).and_then(|i| to.chars().nth(i))
 }
 const NAMES: &[&str] = &["sin", "cos", "tan", "cot", "sec", "cosec", "log", "ln", "lim", "sin⁻¹", "cos⁻¹", "tan⁻¹", "sin²", "cos²", "tan²", "sec²"];
-const UNITS: &[(&str, &str)] = &[("m", "s"), ("km", "h"), ("km", "s"), ("m", "s²"), ("g", "cm³"), ("kg", "m³"), ("J", "kg"), ("N", "m²"), ("and", "or")];
+const UNITS: &[(&str, &str)] = &[("m", "s"), ("km", "h"), ("km", "s"), ("m", "s²"), ("g", "cm³"), ("kg", "m³"), ("J", "kg"), ("N", "m²"), ("g", "mol"), ("mol", "L"), ("N", "m"), ("J", "kg°C"), ("and", "or")];
+
+thread_local!(static SENTENCE: std::cell::Cell<bool> = const { std::cell::Cell::new(false) });
+/// How a unit is said after a number.
+const SPOKEN: &[(&str, &str, &str)] = &[
+    ("m", "मीटर", "metres"), ("cm", "सेंटीमीटर", "centimetres"), ("mm", "मिलीमीटर", "millimetres"), ("km", "किलोमीटर", "kilometres"),
+    ("s", "सेकंड", "seconds"), ("min", "मिनट", "minutes"), ("h", "घंटे", "hours"), ("g", "ग्राम", "grams"), ("kg", "किलोग्राम", "kilograms"), ("mg", "मिलीग्राम", "milligrams"),
+    ("N", "न्यूटन", "newtons"), ("kN", "किलोन्यूटन", "kilonewtons"), ("J", "जूल", "joules"), ("kJ", "किलोजूल", "kilojoules"), ("W", "वॉट", "watts"), ("kW", "किलोवॉट", "kilowatts"), ("V", "वोल्ट", "volts"), ("A", "एम्पियर", "amperes"), ("mA", "मिली एम्पियर", "milliamperes"),
+    ("Ω", "ओम", "ohms"), ("C", "कूलॉम", "coulombs"), ("Hz", "हर्ट्ज़", "hertz"), ("kHz", "किलोहर्ट्ज़", "kilohertz"), ("Pa", "पास्कल", "pascals"), ("kPa", "किलोपास्कल", "kilopascals"), ("K", "केल्विन", "kelvin"), ("°C", "डिग्री सेल्सियस", "degrees Celsius"), ("T", "टेस्ला", "tesla"), ("F", "फैरड", "farads"),
+    ("mol", "मोल", "moles"), ("L", "लीटर", "litres"), ("mL", "मिलीलीटर", "millilitres"), ("ml", "मिलीलीटर", "millilitres"),
+    ("m/s", "मीटर पर सेकंड", "metres per second"), ("km/h", "किलोमीटर पर आवर", "kilometres per hour"), ("km/s", "किलोमीटर पर सेकंड", "kilometres per second"), ("m/s²", "मीटर पर सेकंड स्क्वेयर", "metres per second squared"), ("m/s^2", "मीटर पर सेकंड स्क्वेयर", "metres per second squared"),
+    ("m²", "मीटर स्क्वेयर", "square metres"), ("cm²", "सेंटीमीटर स्क्वेयर", "square centimetres"), ("m³", "मीटर क्यूब", "cubic metres"), ("cm³", "सेंटीमीटर क्यूब", "cubic centimetres"),
+    ("kg/m³", "किलोग्राम पर मीटर क्यूब", "kilograms per cubic metre"), ("g/cm³", "ग्राम पर सेंटीमीटर क्यूब", "grams per cubic centimetre"), ("g/mol", "ग्राम पर मोल", "grams per mole"), ("mol/L", "मोल पर लीटर", "moles per litre"),
+    ("N/m", "न्यूटन पर मीटर", "newtons per metre"), ("J/kg", "जूल पर किलोग्राम", "joules per kilogram"), ("J/kg°C", "जूल पर किलोग्राम डिग्री सेल्सियस", "joules per kilogram degree Celsius"), ("N/m²", "न्यूटन पर मीटर स्क्वेयर", "newtons per square metre"),
+];
+/// Is the thing at k a unit: a number, a space, and then something known?
+fn unit(v: &[Bit], k: usize) -> Option<Say> {
+    let Text(t) = &v[k] else { return None };
+    let t = t.trim_end_matches([',', '.', '?', ';']);
+    let number = match v.get(k.checked_sub(2)?)? { Text(n) => n.starts_with(|c: char| c.is_ascii_digit()), Over(..) | Up(_) => true, _ => false };
+    (number && matches!(v[k - 1], Space)).then_some(())?;
+    SPOKEN.iter().find(|u| u.0 == t).map(|u| Say::Unit(u.1, u.2))
+}
 
 /// Is there anything here that a single line of letters shows badly?
 pub fn needed(s: &str) -> bool {
@@ -156,7 +178,7 @@ fn seq(c: &[char], i: &mut usize, end: Option<char>) -> Vec<Bit> {
                 continue;
             }
             if let ([Text(a)], [Text(b)]) = (&top[..], &under[..]) {
-                if UNITS.contains(&(a.as_str(), b.as_str())) || a.ends_with("km") && b == "h" {
+                if UNITS.contains(&(a.as_str(), b.trim_end_matches(['.', '?']))) || a.ends_with("km") && b == "h" {
                     o.push(Text(format!("{a}/{b}")));
                     continue;
                 }
@@ -234,6 +256,8 @@ pub enum Say {
     Word(String),
     /// A sign with a name of its own: "plus", "by", "integral"
     Name(&'static str),
+    /// A unit behind a number, in Hindi and in English letters: "metre per second"
+    Unit(&'static str, &'static str),
     /// Drawn without a word
     Quiet,
 }
@@ -278,7 +302,7 @@ fn pieces(t: &str) -> Vec<String> {
     }
     // letters that are no word are separate quantities
     o.into_iter().flat_map(|w| {
-        let word = NAMES.contains(&w.as_str()) || w == "IF" || w == "dx" || w.len() > 3 || ["and", "the", "is", "of", "to", "at", "in", "on", "it", "for", "by", "red", "bag", "was", "one", "or", "from", "II", "III", "find", "area", "max", "min", "that", "with"].contains(&w.to_lowercase().as_str());
+        let word = NAMES.contains(&w.as_str()) || w == "IF" || w == "dx" || w.len() > 3 || ["and", "the", "is", "of", "to", "at", "in", "on", "it", "for", "by", "red", "bag", "was", "one", "or", "from", "ka", "ki", "ke", "ko", "se", "me", "hai", "ho", "par", "aur", "kis", "kya", "ek", "do", "mai", "km", "cm", "kg", "th", "st", "nd", "rd", "AP", "GP", "HCF", "LCM", "log", "are", "an", "as", "its", "how", "two", "has", "if", "not", "sum", "sin", "cos", "tan", "cot", "sec", "II", "III", "find", "area", "max", "min", "that", "with"].contains(&w.to_lowercase().as_str());
         if w.chars().all(|c| c.is_ascii_alphabetic()) && w.len() > 1 && !word { w.chars().map(|c| c.to_string()).collect::<Vec<_>>() } else { vec![w] }
     }).collect()
 }
@@ -298,10 +322,23 @@ fn sign(c: char) -> Say {
 }
 fn lay(v: &[Bit], fs: f32, c: u32) -> Laid {
     let mut o = Laid { toks: vec![], w: 0.0, up: fs * 0.72, down: fs * 0.2, ops: vec![] };
-    for b in v {
+    for (k, b) in v.iter().enumerate() {
         let x = o.w;
         match b {
             Space => o.w += fs * 0.2,
+            Text(t) if unit(v, k).is_some() => {
+                let mut l = text(t, fs, c);
+                l.toks = vec![(0, 1, t.clone(), unit(v, k).unwrap_or(Say::Quiet))];
+                o.w += l.w;
+                put(&mut o, l, x, 0.0);
+            }
+            // "car", "bus": in a sentence three letters with a vowel are a word, not c × a × r
+            Text(t) if SENTENCE.with(|s| s.get()) && t.len() == 3 && t.chars().all(|c| c.is_ascii_alphabetic()) && t[1..].chars().all(|c| c.is_ascii_lowercase()) && t.to_lowercase().contains(['a', 'e', 'i', 'o', 'u']) && t != "abc" => {
+                let mut l = text(t, fs, c);
+                l.toks = vec![(0, 1, t.clone(), said(t))];
+                o.w += l.w;
+                put(&mut o, l, x, 0.0);
+            }
             Text(t) => {
                 for w in pieces(t) {
                     let mut l = text(&w, fs, c);
@@ -465,7 +502,9 @@ fn lines(v: Vec<Bit>, fs: f32, w: f32) -> Vec<Vec<Bit>> {
     let push = |out: &mut Vec<Vec<Bit>>, piece: &mut Vec<Bit>| {
         let mut both = out.last().unwrap().clone();
         both.extend(piece.iter().cloned());
-        if lay(&both, fs, 0).w > w && !out.last().unwrap().is_empty() {
+        // "I =" is never torn apart: the line is written smaller instead
+        let stub = lay(out.last().unwrap(), fs, 0).w < w * 0.24 && out.len() == 1;
+        if lay(&both, fs, 0).w > w && !out.last().unwrap().is_empty() && !stub {
             while piece.first() == Some(&Space) {
                 piece.remove(0);
             }
@@ -476,7 +515,7 @@ fn lines(v: Vec<Bit>, fs: f32, w: f32) -> Vec<Vec<Bit>> {
         }
     };
     for b in v {
-        if matches!(b, Sign('=' | '+' | '−' | '→')) && !piece.is_empty() {
+        if matches!(b, Sign('=' | '+' | '−' | '→')) && piece.iter().any(|p| !matches!(p, Space | Sign(_))) {
             push(&mut out, &mut piece);
         }
         // a question in words may also break between words
@@ -501,8 +540,15 @@ pub struct Tok {
 }
 /// A line of maths or words, laid out from (x, y) down, in the order it is written and said. Also the height used.
 pub fn dictate(t: &str, x: f32, y: f32, w: f32, max: f32, c: u32) -> (Vec<Tok>, f32) {
-    let v = parse(t.trim());
+    let mut v = parse(t.trim());
+    if t.contains('→') {
+        // 2 C in a reaction is two atoms, not coulombs
+        let near: Vec<bool> = (0..v.len()).map(|i| i > 0 && i + 1 < v.len() && matches!((&v[i - 1], &v[i], &v[i + 1]), (Text(a), Space, Text(b)) if a.chars().all(|c| c.is_ascii_digit()) && b.starts_with(|c: char| c.is_ascii_uppercase()))).collect();
+        let mut i = 0;
+        v.retain(|_| { i += 1; !near[i - 1] });
+    }
     let wordy = t.split(|c: char| !c.is_ascii_alphabetic()).filter(|w| w.len() > 3).count() > 4;
+    SENTENCE.with(|s| s.set(wordy));
     let mut fs = if wordy { max * 0.74 } else { max };
     while !wordy && lay(&v, fs, c).w > w && fs > max * 0.74 {
         fs -= 2.0;
@@ -525,10 +571,13 @@ pub fn dictate(t: &str, x: f32, y: f32, w: f32, max: f32, c: u32) -> (Vec<Tok>, 
                 let q = o.bounds();
                 r = (r.0.min(q.0), r.1.min(q.1), r.2.max(q.2), r.3.max(q.3));
             }
+            // Al + O₂ gives Al₂O₃
+            let say = if text == "→" && t.contains(['₂', '₃', '₄']) { Say::Unit("गिव्स", "gives") } else { say };
             out.push(Tok { ops, text, say, at: r });
         }
         at += b.down + fs * 0.16;
     }
+    SENTENCE.with(|s| s.set(false));
     (out, at - y + 12.0)
 }
 /// Writes one line of maths from (x, y) down. Returns the height used.

@@ -324,6 +324,22 @@ fn picture(px: &mut Pixmap, icon: &str, mood: Option<char>, cx: f32, cy: f32, si
     }
 }
 
+/// The words of a lesson worth writing at the side of a film, best ones first.
+pub fn key_words(l: &Lesson) -> Vec<String> {
+    const PLAIN: &[&str] = &["water", "paani", "blood", "money", "light", "plant", "plants", "house", "people", "friend", "school", "always", "never", "nothing", "first", "every", "bahar", "andar", "upar", "neeche", "khana", "cheez", "wapas", "kabhi", "hamesha"];
+    let mut v: Vec<String> = l.quiz.iter().map(|q| q.right.clone()).chain(l.points.iter().flat_map(|p| p.vis.split('"').skip(1).step_by(2).map(String::from).collect::<Vec<_>>())).chain(l.points.iter().map(|p| p.key.clone())).collect();
+    // scientific names inside the text: long words from English
+    for t in l.points.iter().flat_map(|p| [&p.more, &p.say]) {
+        v.extend(t.split(|c: char| !c.is_alphabetic()).filter(|w| w.len() > 7 && ["tion", "sis", "phyll", "cose", "zyme", "gen", "tein", "cule", "ments", "ity", "ance", "ium", "logy", "graph", "ture", "cess", "force", "meter", "stomata"].iter().any(|e| w.to_lowercase().ends_with(e))).map(String::from));
+    }
+    let mut seen = std::collections::HashSet::new();
+    v.retain(|w| {
+        let n = w.chars().count();
+        (5..22).contains(&n) && w.split_whitespace().count() < 3 && !w.contains([':', '=']) && !PLAIN.contains(&w.to_lowercase().as_str()) && w.chars().next().is_some_and(char::is_alphabetic) && seen.insert(w.to_lowercase())
+    });
+    v.sort_by_key(|w| std::cmp::Reverse(w.len()));
+    v.into_iter().map(|w| crate::lesson::first_up(&w)).collect()
+}
 /// Words worth a highlighter: names used in the drawings and the quiz, amounts, and the long special words.
 struct Marker(Vec<String>);
 impl Marker {

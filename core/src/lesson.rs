@@ -321,6 +321,16 @@ impl Point {
     }
 }
 impl Lesson {
+    /// Without the pencil marks and rough work that only the film uses.
+    pub fn clean(&self) -> Lesson {
+        let mut l = self.clone();
+        let p = crate::lecture::plain;
+        for x in &mut l.points {
+            (x.say, x.kid, x.more) = (p(&x.say), p(&x.kid), p(&x.more));
+        }
+        l.tip.1 = p(&l.tip.1);
+        l
+    }
     pub fn line(&self, p: &Point, s: Style) -> String {
         if self.lang.is_hi() {
             return if s == Style::Caveman { hindi::caveman(&p.say) } else { p.say.clone() };
@@ -344,6 +354,9 @@ impl Lesson {
 
     /// The chat answer: the short version first, five points at most, no filler.
     pub fn answer(&self, s: Style) -> String {
+        if self.worked && self.points.iter().any(|p| p.say.contains("[[") || p.more.contains(['[', '{'])) {
+            return self.clean().answer(s);
+        }
         let mut o = format!("**{}**\n\n", self.opening(s).trim());
         for (i, p) in self.points.iter().enumerate() {
             o += &format!("{}. **{}:** {}", i + 1, p.key, self.line(p, s));
@@ -369,6 +382,10 @@ impl Lesson {
 
     /// Markdown for a PDF: fuller than the chat answer.
     pub fn document(&self, s: Style) -> String {
+        let this = self.clean();
+        this.pages(s)
+    }
+    fn pages(&self, s: Style) -> String {
         let mut o = format!("# {}\n\n{}\n\n", self.title, self.opening(s));
         for p in &self.points {
             o += &format!("## {}\n\n{}\n\n", p.key, self.line(p, s));
@@ -432,7 +449,7 @@ pub fn from_solved(s: &Solved, seed: u64) -> Lesson {
     let skip = !s.question.is_empty() && s.question.chars().count() < 330 && s.steps.len() > 1 && AGAIN.iter().any(|a| *a == s.steps[0].say || hindi::step(a) == s.steps[0].say);
     for (i, x) in s.steps.iter().skip(skip as usize).enumerate() {
         let say = if x.say.is_empty() { x.show.clone() } else { x.say.clone() };
-        points.push(Point { key: format!("Step {}", i + 1), kid: say.clone(), say, vis: format!("={}", x.show), more: x.why.clone(), key_line: x.draw.clone(), ..Default::default() });
+        points.push(Point { key: format!("Step {}", i + 1), kid: say.clone(), say, vis: if x.show.is_empty() { String::new() } else { format!("={}", x.show) }, more: x.why.clone(), key_line: x.draw.clone(), ..Default::default() });
     }
     if let Pic::Plot(e, p) = &s.pic {
         points.push(Point { key: "See it".into(), say: "Here is what it looks like.".into(), kid: "Look, a picture of it!".into(), vis: format!("plot:{}:{}", crate::maths::show(&e.0), p.iter().map(|q| format!("{:.4},{:.4}", q.0, q.1)).collect::<Vec<_>>().join(";")), ..Default::default() });

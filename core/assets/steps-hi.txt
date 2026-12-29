@@ -322,3 +322,18 @@ Selling price is more, so it is a profit. | Selling price zyada hai, matlab prof
 Selling price is less, so it is a loss. | Selling price kam hai, matlab loss.
 Divide by the cost price and multiply by 100. | Cost price se divide karo aur 100 se multiply karo.
 Profit and loss percent are always on the cost price. | Profit aur loss percent hamesha cost price par nikalta hai.
+
+Write the mirror formula. | Mirror formula likho.
+Write the lens formula. | Lens formula likho.
+Keep 1/v alone. | 1/v ko akela karo.
+Take the LCM and add. | LCM lo aur jodo.
+Turn it over. | Ab ulta kar do.
+Now the magnification. | Ab magnification nikalte hain.
+Image height = m × object height. | Image height matlab m multiply object height.
+In series, resistances simply add. | Series mein resistance seedhe jud jaate hain.
+In parallel, the upside-down values add. | Parallel mein ulte values judte hain, yaani one upon R.
+Add them. | Sabko jodo.
+Work out each part. | Har part ko calculate karo.
+Write it with its unit. | Answer unit ke saath likho.
+Write the equation and count each atom, left and right. | Equation likho aur dono taraf har atom gino.
+Keep {} on one side. | {1} wala part ek side rakho.
