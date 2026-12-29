@@ -77,8 +77,9 @@ pub fn solve(question: &str) -> Option<Solved> {
     let r = std::panic::catch_unwind(|| inner(q)).ok().flatten();
     WORKING.with(|w| w.set(false));
     r.filter(|s| !s.answer.contains("undefined") && !s.answer.contains("NaN")).map(|mut s| {
-        if !s.idea.is_empty() {
-            s.question = crate::photo::plain(q).trim().trim_end_matches("solve karo").trim().to_string();
+        s = crate::twelve::write_out(s);
+        if q.chars().count() < 330 {
+            s.question = crate::photo::plain(q).trim().trim_end_matches("solve karo").trim().replace(">=", "≥").replace("<=", "≤").replace(" - ", " − ");
         }
         s
     })

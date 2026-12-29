@@ -315,6 +315,11 @@ pub fn first_up(s: &str) -> String {
     c.next().map(|f| f.to_uppercase().collect::<String>() + c.as_str()).unwrap_or_default()
 }
 
+impl Point {
+    pub(crate) fn more_or_say(&self) -> String {
+        if self.more.is_empty() { self.say.clone() } else { self.more.clone() }
+    }
+}
 impl Lesson {
     pub fn line(&self, p: &Point, s: Style) -> String {
         if self.lang.is_hi() {
@@ -368,7 +373,7 @@ impl Lesson {
         for p in &self.points {
             o += &format!("## {}\n\n{}\n\n", p.key, self.line(p, s));
             if !p.more.is_empty() {
-                o += &format!("{}\n\n", p.more);
+                o += &format!("{}\n\n", crate::lecture::plain(&p.more));
             }
             if s == Style::Normal && !p.kid.is_empty() && p.kid != p.say && !self.worked {
                 o += &format!("*In short:* {}\n\n", p.kid);
@@ -422,7 +427,10 @@ pub fn from_solved(s: &Solved, seed: u64) -> Lesson {
         Pic::Shape(k, l) => points.push(Point { key: "Draw it".into(), say: "Draw it and write the numbers on.".into(), kid: "Draw it first!".into(), vis: format!("shape:{k}:{}", l.join(",")), ..Default::default() }),
         _ => {}
     }
-    for (i, x) in s.steps.iter().enumerate() {
+    // the question stands at the top already
+    const AGAIN: [&str; 4] = ["Write down the equation.", "Write the equations neatly.", "This is what we need to integrate.", "Start with the function."];
+    let skip = !s.question.is_empty() && s.question.chars().count() < 330 && s.steps.len() > 1 && AGAIN.iter().any(|a| *a == s.steps[0].say || hindi::step(a) == s.steps[0].say);
+    for (i, x) in s.steps.iter().skip(skip as usize).enumerate() {
         let say = if x.say.is_empty() { x.show.clone() } else { x.say.clone() };
         points.push(Point { key: format!("Step {}", i + 1), kid: say.clone(), say, vis: format!("={}", x.show), more: x.why.clone(), key_line: x.draw.clone(), ..Default::default() });
     }

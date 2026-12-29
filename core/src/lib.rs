@@ -9,6 +9,7 @@ pub mod files;
 pub mod intent;
 pub mod formula;
 pub mod hindi;
+pub mod lecture;
 pub mod lesson;
 pub mod library;
 pub mod maths;

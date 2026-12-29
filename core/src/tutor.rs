@@ -248,10 +248,22 @@ pub struct Video {
     pub seconds: f32,
     /// False when the phone has no voice: the film then only has captions.
     pub voiced: bool,
+    /// For a worked question: every sign, when it is written and its word.
+    pub said: Vec<(f32, f32, String)>,
 }
 
 /// `step` gets 0 to 1 and returns true to stop. `share`: how much of the work is the voice.
 pub fn video(l: &Lesson, s: Style, voice: &Voice, share: f32, dir: &Path, early: &mut dyn FnMut(video::Early), step: &mut dyn FnMut(f32) -> bool) -> R<Option<Video>> {
+    // a worked question is solved on paper, like a good teacher does it
+    if l.worked && s != Style::Caveman {
+        let (pitch, rate) = sound_of(s);
+        let Some((page, sound, voiced)) = crate::lecture::film(l, voice, (pitch, rate), dir, &mut |p| step(share * p))? else { return Ok(None) };
+        let said = page.said.clone();
+        let film = board::Film::on_paper(page);
+        let seconds = film.seconds;
+        let out = video::make(&film, &sound, early, &mut |p| step(share + (1.0 - share) * p))?;
+        return Ok(out.map(|(mp4, poster)| Video { mp4, poster, seconds, voiced, said }));
+    }
     let beats = script(l, s);
     let mut sound = Track::new();
     sound.silence(0.35);
@@ -293,7 +305,7 @@ pub fn video(l: &Lesson, s: Style, voice: &Voice, share: f32, dir: &Path, early:
     let title = if s == Style::Caveman && !l.worked && !l.lang.is_hi() { caveman_title(&l.title) } else { l.title.clone() };
     let film = board::film(&title, note, beats, &spans, secs, if s == Style::Caveman { Host::Caveman } else { Host::Wren }, mouth);
     let out = video::make(&film, &sound, early, &mut |p| step(share + (1.0 - share) * p))?;
-    Ok(out.map(|(mp4, poster)| Video { mp4, poster, seconds: secs, voiced }))
+    Ok(out.map(|(mp4, poster)| Video { mp4, poster, seconds: secs, voiced, said: vec![] }))
 }
 fn caveman_title(t: &str) -> String {
     lesson::first_up(&caveman(t))
@@ -458,15 +470,15 @@ pub fn worked(s: &solve::Solved, style: Style) -> String {
             _ => format!("{lead}{say}  \n{}", x.show.lines().map(|l| format!("   `{}`  \n", l.trim())).collect::<String>().trim_end_matches("  \n").to_string() + "\n"),
         };
         if !cave && !x.why.is_empty() {
-            o = format!("{}  \n   {}\n", o.trim_end(), x.why);
+            o = format!("{}  \n   {}\n", o.trim_end(), crate::lecture::plain(&x.why));
         }
     }
     if !cave && !s.idea.is_empty() {
         let (a, r) = o.split_once("\n\n").unwrap_or((&o, ""));
-        o = format!("{a}\n\n**Idea:** {}\n\n{r}", s.idea);
+        o = format!("{a}\n\n**Idea:** {}\n\n{r}", crate::lecture::plain(&s.idea));
     }
     if !cave && !s.trap.is_empty() {
-        o += &format!("\n**Careful:** {}\n", s.trap);
+        o += &format!("\n**Careful:** {}\n", crate::lecture::plain(&s.trap));
     }
     if !s.check.is_empty() {
         o += &format!("\n**Check:** {}\n", s.check);

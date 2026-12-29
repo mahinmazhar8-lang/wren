@@ -87,6 +87,12 @@ fn seq(c: &[char], i: &mut usize, end: Option<char>) -> Vec<Bit> {
             *i += 1;
             break;
         }
+        // (4R/3)²: the power stands at the top of the bracket
+        if "²³".contains(x) && matches!(o.last(), Some(Group(..))) {
+            *i += 1;
+            o.push(Up(vec![Text(if x == '²' { "2" } else { "3" }.into())]));
+            continue;
+        }
         // e⁻³ˣ: a run of small letters is one power; x² and tan⁻¹ are fine as they are
         if plain(UP, UPS, x).is_some() {
             let run: String = c[*i..].iter().map_while(|x| plain(UP, UPS, *x)).collect();
@@ -139,7 +145,8 @@ fn seq(c: &[char], i: &mut usize, end: Option<char>) -> Vec<Bit> {
             }
         } else if x == '/' {
             // "a / b" is written with spaces when a line is meant, else a bar
-            let top = numerator(&mut o);
+            // sin x/(…) is all of sin x over something; tan π/4 is the tan of π/4
+            let top = numerator(&mut o, c.get(*i) == Some(&'('));
             let from = *i;
             let under = denominator(c, i);
             if top.is_empty() || under.is_empty() {
@@ -178,13 +185,13 @@ fn bare(mut v: Vec<Bit>) -> Vec<Bit> {
 fn solid(b: &Bit) -> bool {
     matches!(b, Text(_) | Group(..) | Root(_) | Up(_) | Over(..))
 }
-fn numerator(o: &mut Vec<Bit>) -> Vec<Bit> {
+fn numerator(o: &mut Vec<Bit>, names: bool) -> Vec<Bit> {
     let mut k = o.len();
     while k > 0 && solid(&o[k - 1]) {
         k -= 1;
     }
     // "sin x/…": the name belongs to it
-    while k >= 2 && k < o.len() && o[k - 1] == Space && matches!(&o[k - 2], Text(t) if NAMES.iter().any(|n| t.ends_with(n))) {
+    while names && k >= 2 && k < o.len() && o[k - 1] == Space && matches!(&o[k - 2], Text(t) if NAMES.iter().any(|n| t.ends_with(n))) {
         k -= 2;
         while k > 0 && solid(&o[k - 1]) {
             k -= 1;
@@ -220,20 +227,34 @@ fn denominator(c: &[char], i: &mut usize) -> Vec<Bit> {
     seq(&part, &mut k, None)
 }
 
+/// How a sign is read aloud.
+#[derive(Clone, Debug, PartialEq)]
+pub enum Say {
+    /// Letters, a number or a word, read as it stands
+    Word(String),
+    /// A sign with a name of its own: "plus", "by", "integral"
+    Name(&'static str),
+    /// Drawn without a word
+    Quiet,
+}
 /// Something laid out: its width, how far it reaches above and below the line, and the pen strokes.
 struct Laid {
+    /// Which strokes belong together, what they are and how they are read: (first, end, written, spoken).
+    toks: Vec<(usize, usize, String, Say)>,
     w: f32,
     up: f32,
     down: f32,
     ops: Vec<Op>,
 }
 fn text(s: &str, fs: f32, c: u32) -> Laid {
-    Laid { w: width(s, fs), up: fs * 0.72, down: fs * 0.22, ops: vec![Op::Text { s: s.into(), x: 0.0, y: 0.0, size: fs, c }] }
+    Laid { toks: vec![], w: width(s, fs), up: fs * 0.72, down: fs * 0.22, ops: vec![Op::Text { s: s.into(), x: 0.0, y: 0.0, size: fs, c }] }
 }
 fn stroke(pts: &[(f32, f32)], c: u32, w: f32) -> Op {
     Op::Line { pts: pts.to_vec(), c, w, fill: None }
 }
 fn put(to: &mut Laid, mut b: Laid, dx: f32, dy: f32) {
+    let n = to.ops.len();
+    to.toks.extend(b.toks.drain(..).map(|(a, e, t, s)| (a + n, e + n, t, s)));
     for mut o in b.ops.drain(..) {
         o.shift(dx, dy);
         to.ops.push(o);
@@ -241,35 +262,83 @@ fn put(to: &mut Laid, mut b: Laid, dx: f32, dy: f32) {
     to.up = to.up.max(b.up - dy);
     to.down = to.down.max(b.down + dy);
 }
+/// The words a run of letters falls into: "2xy" is 2, x, y; "E₁" is E, 1; "sin²" is sin, squared.
+fn pieces(t: &str) -> Vec<String> {
+    let mut o: Vec<String> = vec![];
+    let kind = |c: char| if c.is_ascii_digit() || c == '.' { 0 } else if LOW.contains(c) { 1 } else if UP.contains(c) { 2 } else if c.is_ascii_alphabetic() { 3 } else { 4 };
+    let mut last = 9;
+    for c in t.chars() {
+        let k = kind(c);
+        if k == last && k < 4 {
+            o.last_mut().unwrap().push(c);
+        } else {
+            o.push(c.into());
+        }
+        last = k;
+    }
+    // letters that are no word are separate quantities
+    o.into_iter().flat_map(|w| {
+        let word = NAMES.contains(&w.as_str()) || w == "IF" || w == "dx" || w.len() > 3 || ["and", "the", "is", "of", "to", "at", "in", "on", "it", "for", "by", "red", "bag", "was", "one", "or", "from", "II", "III", "find", "area", "max", "min", "that", "with"].contains(&w.to_lowercase().as_str());
+        if w.chars().all(|c| c.is_ascii_alphabetic()) && w.len() > 1 && !word { w.chars().map(|c| c.to_string()).collect::<Vec<_>>() } else { vec![w] }
+    }).collect()
+}
+fn said(w: &str) -> Say {
+    match w {
+        "²" => Say::Name("squared"),
+        "³" => Say::Name("cubed"),
+        "⁻¹" => Say::Name("inverse"),
+        "′" => Say::Name("dash"),
+        _ if w.chars().all(|c| LOW.contains(c)) => Say::Word(w.chars().filter_map(|c| plain(LOW, LOWS, c)).collect()),
+        _ if w.chars().all(|c| UP.contains(c)) => Say::Word(format!("^{}", w.chars().filter_map(|c| plain(UP, UPS, c)).collect::<String>())),
+        _ => Say::Word(w.into()),
+    }
+}
+fn sign(c: char) -> Say {
+    Say::Name(match c { '+' => "plus", '−' | '-' => "minus", '=' => "equal", '×' => "into", '÷' => "divided", '·' => "dot", '<' => "less", '>' => "greater", '≤' => "lesseq", '≥' => "greatereq", '≈' => "about", '→' => "so", _ => return Say::Quiet })
+}
 fn lay(v: &[Bit], fs: f32, c: u32) -> Laid {
-    let mut o = Laid { w: 0.0, up: fs * 0.72, down: fs * 0.2, ops: vec![] };
+    let mut o = Laid { toks: vec![], w: 0.0, up: fs * 0.72, down: fs * 0.2, ops: vec![] };
     for b in v {
         let x = o.w;
         match b {
             Space => o.w += fs * 0.2,
             Text(t) => {
-                let l = text(t, fs, c);
-                o.w += l.w;
-                put(&mut o, l, x, 0.0);
+                for w in pieces(t) {
+                    let mut l = text(&w, fs, c);
+                    l.toks = vec![(0, 1, w.clone(), said(&w))];
+                    let x = o.w;
+                    o.w += l.w;
+                    put(&mut o, l, x, 0.0);
+                }
             }
             Sign(s) => {
-                let l = text(&s.to_string(), fs, c);
+                let mut l = text(&s.to_string(), fs, c);
+                l.toks = vec![(0, 1, s.to_string(), sign(*s))];
                 o.w += l.w;
                 put(&mut o, l, x, 0.0);
             }
             Up(p) => {
-                let l = lay(p, fs * 0.62, c);
+                let mut l = lay(p, fs * 0.62, c);
+                match &p[..] {
+                    [Text(t)] if t == "2" || t == "3" => l.toks[0].3 = Say::Name(if t == "2" { "squared" } else { "cubed" }),
+                    _ => l.toks.insert(0, (0, 0, "^".into(), Say::Name("power"))),
+                }
+                let lift = if matches!(v.iter().position(|q| std::ptr::eq(q, b)).and_then(|k| k.checked_sub(1)).map(|k| &v[k]), Some(Group(..))) { (o.up - fs * 0.45).max(fs * 0.42) } else { fs * 0.42 };
                 o.w += l.w + 2.0;
-                put(&mut o, l, x + 1.0, -fs * 0.42);
+                put(&mut o, l, x + 1.0, -lift);
             }
             Over(a, b) => {
                 let k = if fs > 34.0 { 0.8 } else { 0.92 };
                 let (a, b) = (lay(a, fs * k, c), lay(b, fs * k, c));
-                let w = a.w.max(b.w) + fs * 0.3;
+                // the bar between two fractions is the longest one
+                let deep = a.toks.iter().chain(&b.toks).any(|t| t.2 == "/");
+                let w = a.w.max(b.w) + fs * if deep { 0.9 } else { 0.3 };
                 let bar = -fs * 0.26;
                 let (aw, bw, ad, bu) = (a.w, b.w, a.down, b.up);
                 o.w += w + fs * 0.12;
+                let big = a.toks.len() > 2 || b.toks.len() > 2;
                 put(&mut o, a, x + fs * 0.06 + (w - aw) / 2.0, bar - fs * 0.08 - ad);
+                o.toks.push((o.ops.len(), o.ops.len() + 1, "/".into(), Say::Name(if big { "upon" } else { "by" })));
                 o.ops.push(stroke(&[(x + fs * 0.06, bar), (x + fs * 0.06 + w * 0.5, bar - 1.5), (x + fs * 0.06 + w, bar)], c, (fs * 0.06).max(2.4)));
                 put(&mut o, b, x + fs * 0.06 + (w - bw) / 2.0, bar + fs * 0.1 + bu);
             }
@@ -277,6 +346,7 @@ fn lay(v: &[Bit], fs: f32, c: u32) -> Laid {
                 let l = lay(v, fs, c);
                 let (h, d, w) = (l.up + fs * 0.1, l.down, l.w);
                 let s = x + fs * 0.42;
+                o.toks.push((o.ops.len(), o.ops.len() + 1, "√".into(), Say::Name("root")));
                 o.ops.push(stroke(&[(x + 2.0, -fs * 0.25), (x + fs * 0.12, -fs * 0.32), (x + fs * 0.24, d * 0.8), (x + fs * 0.38, -h), (s + w + 4.0, -h - 1.0)], c, (fs * 0.06).max(2.4)));
                 o.w += fs * 0.42 + w + fs * 0.1;
                 o.up = o.up.max(h + 3.0);
@@ -284,15 +354,22 @@ fn lay(v: &[Bit], fs: f32, c: u32) -> Laid {
             }
             Group(q, v) => {
                 let l = lay(v, fs, c);
+                // "(4R − 6h)" is said with its bracket, "f(x)" and "log(1 + x)" are not
+                let sum = v.iter().any(|b| matches!(b, Sign('+' | '−' | '-')));
+                let after = o.toks.last().map(|t| t.2.clone()).unwrap_or_default();
+                let quiet = !sum || NAMES.contains(&after.as_str()) || o.toks.is_empty() || after == "⁻¹" || after == "=";
+                let open = if quiet { Say::Quiet } else { Say::Name("bracket") };
                 let e = closing(*q).unwrap_or(')');
                 let tall = l.up + l.down > fs * 1.25;
                 if !tall {
-                    let a = text(&q.to_string(), fs, c);
+                    let mut a = text(&q.to_string(), fs, c);
+                    a.toks = vec![(0, 1, q.to_string(), open)];
                     let aw = a.w;
                     put(&mut o, a, x, 0.0);
                     let w = l.w;
                     put(&mut o, l, x + aw, 0.0);
-                    let b = text(&e.to_string(), fs, c);
+                    let mut b = text(&e.to_string(), fs, c);
+                    b.toks = vec![(0, 1, e.to_string(), Say::Quiet)];
                     o.w += aw + w + b.w;
                     put(&mut o, b, x + aw + w, 0.0);
                 } else {
@@ -302,8 +379,10 @@ fn lay(v: &[Bit], fs: f32, c: u32) -> Laid {
                         if *q == '[' { vec![(x + s * k, t), (x, t), (x, d), (x + s * k, d)] } else { (0..=10).map(|i| { let a = i as f32 / 10.0; (x + s * k * (1.0 - (a * std::f32::consts::PI).sin()), t + (d - t) * a) }).collect() }
                     };
                     let w = l.w;
+                    o.toks.push((o.ops.len(), o.ops.len() + 1, q.to_string(), open));
                     o.ops.push(stroke(&curve(x + 4.0, 1.0), c, (fs * 0.06).max(2.4)));
                     put(&mut o, l, x + k + 8.0, 0.0);
+                    o.toks.push((o.ops.len(), o.ops.len() + 1, e.to_string(), Say::Quiet));
                     o.ops.push(stroke(&curve(x + w + k * 2.0 + 12.0, -1.0), c, (fs * 0.06).max(2.4)));
                     o.w += w + k * 2.0 + 18.0;
                     o.up = o.up.max(-t);
@@ -318,6 +397,7 @@ fn lay(v: &[Bit], fs: f32, c: u32) -> Laid {
                 let top = -fs * 0.26 - n * step / 2.0;
                 let total: f32 = wide.iter().map(|w| w + fs * 0.45).sum::<f32>() + fs * 0.1;
                 for e in [x + 4.0, x + total + 8.0] {
+                    o.toks.push((o.ops.len(), o.ops.len() + 1, "|".into(), if e < x + 5.0 { Say::Name("determinant") } else { Say::Quiet }));
                     o.ops.push(stroke(&[(e, top), (e + 1.0, top + n * step)], c, (fs * 0.06).max(2.4)));
                 }
                 for (j, r) in cells.into_iter().enumerate() {
@@ -333,12 +413,21 @@ fn lay(v: &[Bit], fs: f32, c: u32) -> Laid {
                 o.w += total + 16.0;
             }
             Limits(q, lo, hi) => {
-                let (lo, hi) = (lay(lo, fs * 0.56, c), lay(hi, fs * 0.56, c));
+                let (lo, mut hi) = (lay(lo, fs * 0.56, c), lay(hi, fs * 0.56, c));
+                if !lo.toks.is_empty() && !hi.toks.is_empty() {
+                    hi.toks.insert(0, (0, 0, "to".into(), Say::Name("to")));
+                    if let Some(t) = hi.toks.last_mut() {
+                        if let Say::Word(w) = &mut t.3 {
+                            w.push(',');
+                        }
+                    }
+                }
                 let (mut a, mut s) = (0.0, fs * 0.06);
                 if *q == '∫' {
                     let (t, d) = (-fs * 1.05, fs * 0.42);
                     let m = x + fs * 0.24;
                     let pts: Vec<(f32, f32)> = vec![(m + fs * 0.2, t + fs * 0.1), (m + fs * 0.12, t), (m + fs * 0.03, t + fs * 0.12), (m, (t + d) / 2.0), (m - fs * 0.03, d - fs * 0.12), (m - fs * 0.12, d), (m - fs * 0.2, d - fs * 0.1)];
+                    o.toks.push((o.ops.len(), o.ops.len() + 1, "∫".into(), Say::Name("integral")));
                     o.ops.push(stroke(&smooth(&pts), c, (fs * 0.07).max(3.0)));
                     o.up = o.up.max(-t);
                     o.down = o.down.max(d);
@@ -387,11 +476,12 @@ fn lines(v: Vec<Bit>, fs: f32, w: f32) -> Vec<Vec<Bit>> {
         }
     };
     for b in v {
-        if matches!(b, Sign('=' | '+' | '−' | ',' | ';' | '→' | ':')) && !piece.is_empty() {
+        if matches!(b, Sign('=' | '+' | '−' | '→')) && !piece.is_empty() {
             push(&mut out, &mut piece);
         }
         // a question in words may also break between words
-        let word = matches!(&b, Space) && matches!(piece.last(), Some(Text(t)) if t.chars().count() > 3 && t.chars().all(|c| c.is_ascii_alphabetic()) && !NAMES.contains(&t.as_str()));
+        let comma = matches!(&b, Space) && matches!(piece.last(), Some(Sign(',' | ';')));
+        let word = comma || matches!(&b, Space) && matches!(piece.last(), Some(Text(t)) if t.chars().count() > 3 && t.chars().all(|c| c.is_ascii_alphabetic()) && !NAMES.contains(&t.as_str()));
         if word {
             push(&mut out, &mut piece);
         }
@@ -399,6 +489,47 @@ fn lines(v: Vec<Bit>, fs: f32, w: f32) -> Vec<Vec<Bit>> {
     }
     push(&mut out, &mut piece);
     out
+}
+/// One thing the pencil writes, with the word that belongs to it.
+#[derive(Clone)]
+pub struct Tok {
+    pub ops: Vec<Op>,
+    pub text: String,
+    pub say: Say,
+    /// left, top, right, bottom
+    pub at: (f32, f32, f32, f32),
+}
+/// A line of maths or words, laid out from (x, y) down, in the order it is written and said. Also the height used.
+pub fn dictate(t: &str, x: f32, y: f32, w: f32, max: f32, c: u32) -> (Vec<Tok>, f32) {
+    let v = parse(t.trim());
+    let wordy = t.split(|c: char| !c.is_ascii_alphabetic()).filter(|w| w.len() > 3).count() > 4;
+    let mut fs = if wordy { max * 0.74 } else { max };
+    while !wordy && lay(&v, fs, c).w > w && fs > max * 0.74 {
+        fs -= 2.0;
+    }
+    let mut l = lines(v.clone(), fs, w);
+    while l.iter().any(|l| lay(l, fs, c).w > w) && fs > 24.0 {
+        fs -= 2.0;
+        l = lines(v.clone(), fs, w);
+    }
+    let mut out = vec![];
+    let mut at = y;
+    for l in l {
+        let mut b = lay(&l, fs, c);
+        at += b.up + fs * 0.12;
+        b.ops.iter_mut().for_each(|o| o.shift(x, at));
+        for (i, j, text, say) in b.toks {
+            let ops: Vec<Op> = b.ops[i..j].to_vec();
+            let mut r = (f32::MAX, f32::MAX, f32::MIN, f32::MIN);
+            for o in &ops {
+                let q = o.bounds();
+                r = (r.0.min(q.0), r.1.min(q.1), r.2.max(q.2), r.3.max(q.3));
+            }
+            out.push(Tok { ops, text, say, at: r });
+        }
+        at += b.down + fs * 0.16;
+    }
+    (out, at - y + 12.0)
 }
 /// Writes one line of maths from (x, y) down. Returns the height used.
 pub fn write(t: &str, x: f32, y: f32, w: f32, max: f32, c: u32, o: &mut Vec<Op>) -> f32 {
@@ -434,6 +565,7 @@ mod tests {
         assert_eq!(parse("1/2"), vec![Over(t("1"), t("2"))]);
         assert!(matches!(&parse("I = sin x/(sin x + cos x)")[4], Over(a, b) if a.len() == 3 && b.len() == 9));
         assert!(matches!(&parse("∫₀^(π/4) log 2 dx")[0], Limits('∫', a, b) if *a == t("0") && matches!(b[0], Over(..))));
+        assert_eq!(parse("tan π/4"), vec![Text("tan".into()), Space, Over(t("π"), t("4"))]);
         assert_eq!(parse("10 m/s"), vec![Text("10".into()), Space, Text("m/s".into())]);
         assert!(needed("I = ∫ x dx") && needed("3/4 + 1/4 = 1") && !needed("2x + 3 = 7") && !needed("speed = 10 m/s"));
         // never wider than the board

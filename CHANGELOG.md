@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.1
+
+- Videos of a worked question are filmed like a teacher's notebook: only the question and the working, on a sheet of paper, with a pencil
+- Every sign is written while its word is said: "plus" as + appears, "four" as 4 appears
+- The pencil underlines, circles and cancels what is being explained, and boxes the answer
+- Nothing is skipped: formulas, values, both sides of an equation, splitting the middle term, opening a determinant
+- The question stays at the top while the page moves up
+- Maths is spoken the way Indian teachers say it: "integral zero to pi by four, log one plus tan x, d x"
+
 ## 1.3.0
 
 - Solve from a photo: with Advanced, Wren looks at the page itself, finds the question you name, shows what it read and solves it

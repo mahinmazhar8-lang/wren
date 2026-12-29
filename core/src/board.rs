@@ -217,7 +217,7 @@ pub enum Op {
     Bar { x: f32, y: f32, w: f32, h: f32, c: u32 },
 }
 impl Op {
-    fn weight(&self) -> f32 {
+    pub(crate) fn weight(&self) -> f32 {
         match self {
             Op::Line { pts, .. } => 14.0 + length(pts),
             Op::Text { s, size, .. } => 10.0 + s.chars().count() as f32 * size * 0.55,
@@ -273,6 +273,15 @@ impl Op {
                 }
                 None
             }
+        }
+    }
+    /// left, top, right, bottom
+    pub(crate) fn bounds(&self) -> (f32, f32, f32, f32) {
+        match self {
+            Op::Line { pts, .. } => pts.iter().fold((f32::MAX, f32::MAX, f32::MIN, f32::MIN), |r, p| (r.0.min(p.0), r.1.min(p.1), r.2.max(p.0), r.3.max(p.1))),
+            Op::Text { s, x, y, size, .. } => (*x, y - size * 0.62, x + width(s, *size), y + size * 0.12),
+            Op::Spot { x, y, r, .. } => (x - r, y - r, x + r, y + r),
+            Op::Bar { x, y, w, h, .. } => (*x, *y, x + w, y + h),
         }
     }
     pub(crate) fn shift(&mut self, dx: f32, dy: f32) {
@@ -841,6 +850,13 @@ pub struct Film {
     pub seconds: f32,
     /// Loudness of the voice, 50 values a second.
     mouth: Vec<f32>,
+    /// A worked question has a sheet of paper instead of a board.
+    lecture: Option<crate::lecture::Lecture>,
+}
+impl Film {
+    pub fn on_paper(l: crate::lecture::Lecture) -> Film {
+        Film { host: Host::Wren, beats: vec![], pages: vec![], seconds: l.seconds(), mouth: vec![], lecture: Some(l) }
+    }
 }
 
 const LEFT: f32 = 44.0;
@@ -916,7 +932,7 @@ pub fn film(title: &str, note: &str, beats: Vec<Beat>, spans: &[(f32, f32)], sec
             at += d;
         }
     }
-    Film { host, beats: beats.into_iter().zip(spans).map(|(b, s)| (b, s.0, s.1)).collect(), pages, seconds, mouth }
+    Film { host, beats: beats.into_iter().zip(spans).map(|(b, s)| (b, s.0, s.1)).collect(), pages, seconds, mouth, lecture: None }
 }
 
 /// Draws frames in order. Finished strokes are kept, so each frame only pays for what moves.
@@ -931,6 +947,7 @@ pub struct Painter<'a> {
     /// The teacher as last drawn, and when. It moves twelve times a second, like hand-drawn cartoons do.
     host: Pixmap,
     host_at: i32,
+    slate: crate::lecture::Slate,
 }
 const STRIP: u32 = 236;
 /// The corner the teacher stands in.
@@ -940,10 +957,13 @@ impl<'a> Painter<'a> {
     pub fn new(film: &'a Film) -> Painter<'a> {
         let mut base = Pixmap::new(W, H).unwrap();
         base.fill(rgb(PAPER, 1.0));
-        Painter { film, page: 0, frame: base.clone(), base, done: 0, caption: (usize::MAX, 0), words: Pixmap::new(W, STRIP).unwrap(), host: Pixmap::new(CORNER.0, CORNER.1).unwrap(), host_at: -1 }
+        Painter { film, page: 0, frame: base.clone(), base, done: 0, caption: (usize::MAX, 0), words: Pixmap::new(W, STRIP).unwrap(), host: Pixmap::new(CORNER.0, CORNER.1).unwrap(), host_at: -1, slate: Default::default() }
     }
     pub fn frame(&mut self, t: f32) -> &Pixmap {
         let f = self.film;
+        if let Some(l) = &f.lecture {
+            return self.slate.frame(l, t);
+        }
         while self.page + 1 < f.pages.len() && f.pages[self.page + 1].from <= t {
             self.page += 1;
             self.done = 0;

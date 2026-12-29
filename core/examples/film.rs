@@ -7,9 +7,16 @@ fn main() {
     // a lesson by its name, or a question to work out
     let l = lesson::find_for(&a[1], lang).or_else(|| solve::solve(&a[1]).map(|s| if lang.is_hi() { tutor::solved_lesson_hi(&s, 3, lang) } else { tutor::solved_lesson(&s, 3) })).expect("lesson");
     let worked = l.worked;
-    let me = Mutex::new(voice::Speech::load(a[2].as_ref()).unwrap());
-    let voice: tutor::Voice = Arc::new(move |l, out| { let mut v = me.lock().unwrap(); if worked { v.pace = voice::CAREFUL } v.say(l.text, Style::Normal, lang, voice::FIRST, &|| false).unwrap().is_some_and(|t| std::fs::write(out, t.to_wav()).is_ok()) });
-
+    // "-" instead of the voice: only the picture, to look at quickly
+    let me = (a[2] != "-").then(|| Mutex::new(voice::Speech::load(a[2].as_ref()).unwrap()));
+    let voice: tutor::Voice = Arc::new(move |l, out| {
+        let Some(me) = &me else { return false };
+        let mut v = me.lock().unwrap();
+        if worked {
+            v.pace = voice::CAREFUL
+        }
+        v.say(l.text, Style::Normal, lang, voice::FIRST, &|| false).unwrap().is_some_and(|t| std::fs::write(out, t.to_wav()).is_ok())
+    });
     let (t, mut v, mut ready, mut parts) = (Instant::now(), 0.0, 0.0, vec![]);
     let f = tutor::video(&l, Style::Normal, &voice, 0.25, &std::env::temp_dir(), &mut |e| if let video::Early::Part { bytes, seconds, total, codec } = e {
         parts.extend(bytes);
@@ -20,4 +27,5 @@ fn main() {
     }, &mut |p| { if p <= 0.25 { v = t.elapsed().as_secs_f32() } false }).unwrap().unwrap();
     println!("{}: {:.0} s film, voice {v:.2} s, all {:.2} s, {} bytes", l.title, f.seconds, t.elapsed().as_secs_f32(), f.mp4.len());
     std::fs::write(&a[3], &f.mp4).unwrap();
+    std::fs::write(format!("{}.txt", a[3]), f.said.iter().map(|s| format!("{:.2}\t{:.2}\t{}\n", s.0, s.1, s.2)).collect::<String>()).unwrap();
 }

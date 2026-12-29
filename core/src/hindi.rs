@@ -712,7 +712,7 @@ fn spelled(s: &str) -> String {
     let o = o.replace('।', ".").replace(" .", ".").replace(" ,", ",").replace([':', ';', '–', '—'], ",");
     o.split_whitespace().collect::<Vec<_>>().join(" ").trim_start_matches([',', ' ']).to_string()
 }
-fn letter(c: char) -> &'static str {
+pub(crate) fn letter(c: char) -> &'static str {
     const L: [&str; 26] = ["ए", "बी", "सी", "डी", "ई", "एफ", "जी", "एच", "आई", "जे", "के", "एल", "एम", "एन", "ओ", "पी", "क्यू", "आर", "एस", "टी", "यू", "वी", "डब्ल्यू", "एक्स", "वाई", "ज़ेड"];
     c.is_ascii_lowercase().then(|| L[(c as u8 - b'a') as usize]).unwrap_or("")
 }
@@ -780,7 +780,7 @@ mod higher_maths {
         for q in ["Evaluate the integral of ln(1 + tan x) from 0 to π/4", "Solve the differential equation dy/dx + 2y/x = x^2", "Evaluate ∫ x^2 e^x dx", "Find the maximum volume of a cone inscribed in a sphere of radius R"] {
             let s = crate::solve::solve(q).unwrap();
             for b in crate::tutor::script(&crate::tutor::solved_lesson_hi(&s, 1, Lang::Hinglish), crate::lesson::Style::Normal) {
-                let t = spoken(&b.say);
+                let t = crate::lecture::talk_hi(&crate::lecture::plain(&b.say));
                 assert!(!t.chars().any(|c| "∫₀₁^|Σ′".contains(c)) && !t.contains("लोग "), "{t}");
             }
         }
