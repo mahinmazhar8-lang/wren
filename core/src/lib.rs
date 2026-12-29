@@ -17,6 +17,7 @@ pub mod net;
 pub mod pdf;
 pub mod science;
 pub mod note;
+pub mod pics;
 pub mod photo;
 pub mod slides;
 pub mod solve;
@@ -24,6 +25,7 @@ pub mod twelve;
 pub mod tutor;
 pub mod video;
 pub mod voice;
+pub mod work;
 mod teach;
 mod widths;
 
@@ -126,12 +128,16 @@ fn clean(s: &str) -> String {
     s.replace("<|", "< |").replace("|>", "| >")
 }
 
+/// The school chapters as they are now. When a syllabus changes, this file changes, without a new app.
+const CHAPTERS_URL: &str = "https://raw.githubusercontent.com/mahinmazhar8-lang/wren/main/core/assets/chapters.txt";
+
 impl App {
     /// `starter`: where the built-in chat model is, if not in its usual place.
     pub fn new(dir: &Path, starter: Option<PathBuf>, emit: Emit) -> R<Arc<App>> {
         for d in ["models", "images", "files"] {
             fs::create_dir_all(dir.join(d)).map_err(e)?;
         }
+        lesson::chapters_from(dir.join("chapters.txt"));
         let db = Connection::open(dir.join("wren.db")).map_err(e)?;
         db.execute_batch(
             "PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL; PRAGMA foreign_keys=ON;
@@ -807,6 +813,12 @@ impl App {
                 }
             }
         }
+        // new or changed school chapters, a small text file; they are there from the next start
+        if let Ok(t) = net::get_text(CHAPTERS_URL) {
+            if !lesson::read_chapters(&t).is_empty() {
+                let _ = fs::write(self.dir.join("chapters.txt"), &t);
+            }
+        }
         let cat = lock(&self.catalog).clone();
         let mut failed = None;
         for m in cat.all() {
@@ -1319,8 +1331,13 @@ impl App {
                 if self.stop.load(SeqCst) {
                     return self.save_answer(reply, "", &json!({"stopped": true}));
                 }
+                // sums with a formula and units, or a check that ends in the full right solution
+                if let Some(s) = work::teach(&t).filter(|_| check::check(&t).is_none()) {
+                    let w = if lang.is_hi() { tutor::worked_hi(&s, style) } else { tutor::worked(&s, style) };
+                    return self.save_answer(reply, &w, &json!({"read": t, "solved": "Checked", "more": format!("{}{t}", work::MARK)}));
+                }
                 if let Some(v) = check::check(&t) {
-                    return self.save_answer(reply, &check::words(&v, lang.is_hi()), &json!({"read": t, "solved": "Checked"}));
+                    return self.save_answer(reply, &check::words(&v, lang.is_hi()), &json!({"read": t, "solved": "Checked", "more": format!("{}{t}", work::MARK)}));
                 }
                 // not something exact maths can judge: say what was read, and be honest about it
                 let say = if lang.is_hi() { "Maine jo padha woh upar hai, par ise pakka check nahi kar paayi. Ek hi sawaal ka saaf photo lo, har line alag dikhe, ya line yahan type kar do." } else { "What I read is above, but I couldn’t check it for certain. Take a clear photo of just one question with each line apart, or type the lines here." };

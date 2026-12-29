@@ -276,6 +276,13 @@ impl App {
     /// Photos from the internet, or pictures made here when there is no connection. False if stopped.
     fn slide_pictures(&self, reply: i64, l: &Lesson, plan: &mut [slides::Slide], online: bool) -> R<bool> {
         // bodies and wars are explained better, and more kindly, with drawings
+        // the app's own pictures come first: they were chosen for exactly this idea
+        for i in 0..plan.len() {
+            let own = if plan[i].cover { (0..l.points.len()).find_map(|k| pics::of(l, k).filter(|p| p.best)) } else { l.points.iter().position(|p| p.key == plan[i].title).and_then(|k| pics::of(l, k)) };
+            if let Some((p, size)) = own.and_then(|p| p.pixels().map(|x| (x.width(), x.height())).map(|s| (p, s))) {
+                plan[i].photo = Some(slides::Photo { data: p.data.to_vec(), kind: if p.data.starts_with(&[0xff, 0xd8]) { "jpeg" } else { "png" }, size, credit: p.credit });
+            }
+        }
         const DRAWN: &[&str] = &["Reproduction and growth", "World War 1", "World War 2", "Alcohol and the body", "First aid", "Emotions and mental health"];
         if l.worked || DRAWN.contains(&l.title.as_str()) || self.setting("photos").as_deref() == Some("off") || intent::blocked_picture(&l.title) {
             return Ok(true);
@@ -283,7 +290,7 @@ impl App {
         let mut used: Vec<String> = vec![];
         let (mut made, mut drawn) = (0, vec![]);
         let can_make = self.active("image").is_some();
-        let n = plan.iter().filter(|s| s.wants_photo()).count();
+        let n = plan.iter().filter(|s| s.photo.is_none() && s.wants_photo()).count();
         // one search about the topic serves most slides; the site is free, so it is asked as little as possible
         let mut pool = vec![];
         let mut net_ok = online && n > 0;
@@ -295,7 +302,7 @@ impl App {
             }
         }
         let mut k = 0;
-        for s in plan.iter_mut().filter(|s| s.wants_photo()) {
+        for s in plan.iter_mut().filter(|s| s.photo.is_none() && s.wants_photo()) {
             if self.stop.load(SeqCst) {
                 return Ok(false);
             }
@@ -341,11 +348,39 @@ impl App {
         Ok(true)
     }
 
+    /// A topic without pictures of its own gets one for its first page, when there is internet.
+    fn film_picture(&self, reply: i64, l: &mut Lesson) {
+        if l.worked || (0..l.points.len()).any(|i| pics::of(l, i).is_some()) || self.setting("photos").as_deref() == Some("off") || intent::blocked_picture(&l.title) {
+            return;
+        }
+        self.step(reply, "Finding pictures…");
+        let name = l.title.to_lowercase();
+        let Ok(found) = net::photos(&l.title) else { return };
+        // only one that is named after the topic: a wrong picture teaches something wrong
+        let fits = |f: &&net::Found| { let p = f.page.to_lowercase(); name.split(|c: char| !c.is_alphanumeric()).filter(|w| w.len() > 3).any(|w| p.contains(w)) };
+        if let Some(f) = found.iter().find(fits) {
+            if let Ok(b) = net::get_bytes(&f.url, 6 << 20) {
+                let p = pics::Photo { data: b.into(), credit: f.credit.clone(), ..Default::default() };
+                if p.pixels().is_some() {
+                    l.photos.push((usize::MAX, p));
+                }
+            }
+        }
+    }
     /// The lesson behind a video, notes, slides or quiz.
     fn material(&self, chat: i64, user: i64, reply: i64, topic: &str, lang: Lang) -> R<Lesson> {
         let mut topic = topic.trim().to_string();
         if topic.is_empty() {
             topic = self.talked_about(chat, user).ok_or("What should it be about? Try “make a video about gravity”.")?;
+        }
+        // a student's own solution: the same method, checked line by line
+        if topic.starts_with(work::MARK) || topic.lines().filter(|l| l.contains('=')).count() > 1 {
+            if let Some(s) = work::teach(&topic) {
+                return Ok(if lang.is_hi() { tutor::solved_lesson_hi(&s, seed(), lang) } else { tutor::solved_lesson(&s, seed()) });
+            }
+            if topic.starts_with(work::MARK) {
+                return Err(if lang.is_hi() { "Maine yeh solution padha, par ise pakka check nahi kar paayi, isliye iska video nahi banaungi. Poora question aur har line saaf dikhe, aisa photo lo, ya type kar do." } else { "I read this solution but couldn’t check it for certain, so I won’t make a video of it. Take a clear photo with the whole question and every line, or type it." }.into());
+            }
         }
         if let Some(s) = solve::solve(&topic) {
             return Ok(if lang.is_hi() { tutor::solved_lesson_hi(&s, seed(), lang) } else { tutor::solved_lesson(&s, seed()) });
@@ -354,7 +389,7 @@ impl App {
         if solve::is_a_task(&topic) {
             return Err(if lang.is_hi() { "Yeh sawaal main pakka solve nahi kar paayi, isliye iska video nahi banaungi. Galat video se achha hai koi video nahi. Ise chat mein poochho, ya sawaal poora likho." } else { "I couldn’t work this one out for certain, so I won’t make a video of it: no video is better than a wrong one. Ask it in the chat, or type the whole question." }.into());
         }
-        if let Some(l) = lesson::find_for(&topic, lang) {
+        if let Some(l) = lesson::question(&topic, lang).or_else(|| lesson::find_for(&topic, lang)) {
             return Ok(l);
         }
         self.step(reply, "Reading about it…");
@@ -397,8 +432,24 @@ impl App {
                 return self.save_answer(reply, "", &json!({"quiz": q, "name": heading(&t)}));
             }
         }
+        // a photo sent along: the solution in it, or the question in it
+        let topic = match self.photo_for(chat, user, &text).filter(|_| self.installed(DESI).is_some() && self.eyes().exists()) {
+            Some(f) if topic.split_whitespace().count() < 6 => {
+                self.step(reply, "Reading the photo…");
+                let ask = if photo::number(&text).is_some() { photo::copy_ask(&text) } else { "Write out the question and its whole solution in this photo exactly as written, line by line. Write only that.".into() };
+                let t = photo::tidy(&self.see(reply, &f, &ask, 460, false)?)?;
+                if t.lines().filter(|l| l.contains('=')).count() > 2 { format!("{}{t}", work::MARK) } else { photo::unnumbered(&t).to_string() }
+            }
+            _ => topic,
+        };
         let topic = if topic.is_empty() { self.talked_about(chat, user).unwrap_or_default() } else { topic };
-        let l = self.material(chat, user, reply, &topic, lang)?;
+        let mut l = self.material(chat, user, reply, &topic, lang)?;
+        // "for class 10" asks for the plain exam notebook, a lower class for the colourful pages
+        if let Some(c) = lesson::class_of(&text) {
+            l.class = c;
+        } else if style == Style::Kid {
+            l.class = 1;
+        }
         if self.stop.load(SeqCst) {
             return self.save_answer(reply, "", &json!({"stopped": true}));
         }
@@ -459,6 +510,9 @@ impl App {
                 meta["pages"] = json!(names);
             }
             _ => {
+                if online {
+                    self.film_picture(reply, &mut l);
+                }
                 let lang = l.lang;
                 let script = tutor::script(&l, style);
                 let own = self.own_voice(lang, style, &script.iter().map(|b| b.say.as_str()).collect::<Vec<_>>()).0;

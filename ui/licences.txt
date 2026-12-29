@@ -398,10 +398,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ========
-HANDWRITING: Caveat (SIL Open Font License 1.1, full text above)
-Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
-
-This Font Software is licensed under the SIL Open Font License, Version 1.1.
+PICTURES IN THE LESSONS: OpenStax textbooks (Rice University), Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/)
+Cropped and made smaller. Each picture and its maker: https://github.com/mahinmazhar8-lang/wren/blob/main/docs/PICTURES.md
+Access the books for free at openstax.org
 
 ========
 SYMBOLS: DejaVu Sans. Bitstream Vera Fonts Copyright (c) 2003 by Bitstream, Inc. DejaVu changes are in the public domain.

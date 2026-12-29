@@ -1,5 +1,7 @@
 //! Handmade notes: lined paper, a title cloud, coloured boxes with yellow labels, highlighted words
 //! and coloured-pencil pictures. Everything is drawn here, so it needs no internet and no model.
+pub mod leaf;
+pub mod senior;
 use crate::board::{self, rgb};
 use crate::lesson::Lesson;
 use std::{cell::RefCell, collections::HashMap, io::Read, sync::OnceLock};
@@ -56,7 +58,7 @@ fn faces() -> &'static [ttf_parser::Face<'static>; 3] {
 type Glyph = (Option<Path>, f32);
 thread_local!(static GLYPHS: RefCell<HashMap<(Pen, char), Glyph>> = RefCell::new(HashMap::new()));
 /// Small letters above and below the line are made from the pen's own numbers, so they match.
-fn small(c: char) -> Option<(char, f32)> {
+pub(crate) fn small(c: char) -> Option<(char, f32)> {
     const DOWN: &str = "₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎";
     const UP: &str = "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿˣ";
     const PLAIN: &str = "0123456789+-=()nx";

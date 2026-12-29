@@ -5,7 +5,7 @@ fn main() {
     let old: BTreeSet<String> = include_str!("../assets/hinglish.txt").to_lowercase().split(|c: char| !c.is_ascii_alphabetic()).map(String::from).collect();
     let (mut left, mut new) = (BTreeSet::new(), BTreeMap::new());
     for l in lesson::hinglish() {
-        for t in l.points.iter().map(|p| &p.more).chain([&l.tip.1]) {
+        for t in l.points.iter().flat_map(|p| [&p.more, &p.say, &p.key, &p.key_line]).chain(l.quiz.iter().flat_map(|q| [&q.ask, &q.why, &q.right])).chain([&l.tip.1, &l.hook, &l.remember]) {
             for w in hindi::spoken(t).split(|c: char| !c.is_ascii_alphabetic()).filter(|w| !w.is_empty()) {
                 left.insert(w.to_string());
             }

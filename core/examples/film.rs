@@ -1,11 +1,11 @@
 //! Times making a lesson video: `film <lesson> <folder with the voice> <out.mp4> [english]`.
 use std::{sync::{Arc, Mutex}, time::Instant};
-use wren_core::{hindi::Lang, lesson::{self, Style}, solve, tutor, video, voice};
+use wren_core::{hindi::Lang, lesson::{self, Style}, solve, tutor, video, voice, work};
 fn main() {
     let a: Vec<String> = std::env::args().collect();
     let lang = if a.len() > 4 { Lang::English } else { Lang::Hinglish };
     // a lesson by its name, or a question to work out
-    let l = lesson::find_for(&a[1], lang).or_else(|| solve::solve(&a[1]).map(|s| if lang.is_hi() { tutor::solved_lesson_hi(&s, 3, lang) } else { tutor::solved_lesson(&s, 3) })).expect("lesson");
+    let l = std::fs::read_to_string(&a[1]).ok().and_then(|t| work::teach(&t)).map(|s| tutor::solved_lesson_hi(&s, 3, Lang::Hinglish)).or_else(|| lesson::question(&a[1], lang).or_else(|| lesson::find_for(&a[1], lang))).or_else(|| solve::solve(&a[1]).map(|s| if lang.is_hi() { tutor::solved_lesson_hi(&s, 3, lang) } else { tutor::solved_lesson(&s, 3) })).expect("lesson");
     let worked = l.worked;
     // "-" instead of the voice: only the picture, to look at quickly
     let me = (a[2] != "-").then(|| Mutex::new(voice::Speech::load(a[2].as_ref()).unwrap()));

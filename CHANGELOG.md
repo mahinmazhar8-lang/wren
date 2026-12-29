@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.4.0
+
+- Lesson videos show proper notes that are already written: ruled pages, labelled diagrams and photos, formulas. The pencil circles parts of the diagram, underlines words as they are said and writes a short note
+- Every lesson ends with exam questions with answers, and a page of important points
+- 167 diagrams and photos from OpenStax textbooks (CC BY 4.0), also in presentations. See [the list](docs/PICTURES.md)
+- 25 new school chapters: life processes (class 10), microorganisms, vertebrates, plant kingdom, human eye, forests, pollution, Indus Valley, Parliament, active and passive voice, letter writing and more
+- PDF notes are written like an exam notebook. Colourful pages stay for small children: ask "for class 3" or "for kids"
+- Send a photo of a solved answer and ask for a video: it keeps the same method, explains every line, strikes out the first wrong one and goes on correctly from there. Work that can't be checked for certain is refused
+- A typed theory question that a chapter answers gets a video of its own
+- New and changed chapters are fetched as a small text file, without a new app
+- Solving videos are written with the same pen as the notes
+
 ## 1.3.2
 
 - Videos have a rough side: the answer is on the left, and small sums, values and formulas that are only said go on the smaller right side, next to the line they belong to

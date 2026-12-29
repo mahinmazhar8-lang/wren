@@ -21,6 +21,10 @@ pub struct Point {
     /// A few words for the board while the reason or an example is told, and what is told.
     pub key_line: String,
     pub more: String,
+    /// What stands in the book, in simple English. Empty: the same as `say`.
+    pub text: String,
+    /// Which idea of the original lesson this is, for its picture.
+    pub place: Option<usize>,
 }
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Quiz {
@@ -28,6 +32,13 @@ pub struct Quiz {
     pub right: String,
     pub wrong: Vec<String>,
     pub why: String,
+    /// Question, answer and reason in English for the page, when they are told in Hinglish.
+    pub book: Option<Box<(String, String, String)>>,
+}
+impl Quiz {
+    pub fn page(&self) -> (&str, &str, &str) {
+        match &self.book { Some(b) => (&b.0, &b.1, &b.2), None => (&self.ask, &self.right, &self.why) }
+    }
 }
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Lesson {
@@ -48,6 +59,12 @@ pub struct Lesson {
     /// Steps of a worked answer rather than an explanation.
     pub worked: bool,
     pub lang: Lang,
+    /// Pictures found for it on the internet, by point.
+    pub photos: Vec<(usize, crate::pics::Photo)>,
+    /// The class it belongs to; 0 for any age. Up to class 5 the notes are colourful, after that like an exam notebook.
+    pub class: u8,
+    /// The lesson whose pictures it uses, if that isn't its own name.
+    pub from: String,
 }
 
 static LESSONS: &str = include_str!("../assets/lessons.txt");
@@ -70,13 +87,74 @@ fn all() -> &'static [(Lesson, Vec<Vec<String>>)] {
                     "-" => l.points.push(Point { key: g(0), say: g(1), kid: g(2), vis: g(3), ..Default::default() }),
                     "j:" => l.joke = r.into(),
                     "r:" => l.remember = r.into(),
-                    "q:" => l.quiz.push(Quiz { ask: g(0), right: g(1), wrong: vec![g(2), g(3)], why: g(4) }),
+                    "q:" => l.quiz.push(Quiz { ask: g(0), right: g(1), wrong: vec![g(2), g(3)], why: g(4), book: None }),
                     _ => {}
                 }
             }
             Some((l, names))
-        }).collect()
+        }).chain(chapters().iter().map(|c| (c.0.clone(), c.2.clone()))).collect()
     })
+}
+type Chapter = (Lesson, Lesson, Vec<Vec<String>>);
+/// Chapters written for Indian schools: English for the page, Hinglish for the voice. A newer set can be fetched.
+fn chapters() -> &'static [Chapter] {
+    static C: OnceLock<Vec<Chapter>> = OnceLock::new();
+    C.get_or_init(|| {
+        let newer = NEWER.get().and_then(|f| std::fs::read_to_string(f).ok()).map(|t| read_chapters(&t)).unwrap_or_default();
+        let mut v = read_chapters(CHAPTERS);
+        for c in newer {
+            match v.iter_mut().find(|x| x.0.title == c.0.title) {
+                Some(x) => *x = c,
+                None => v.push(c),
+            }
+        }
+        v
+    })
+}
+static CHAPTERS: &str = include_str!("../assets/chapters.txt");
+static NEWER: OnceLock<std::path::PathBuf> = OnceLock::new();
+/// Where fetched chapters are kept. Has to be told before the first lesson is asked for.
+pub fn chapters_from(f: std::path::PathBuf) {
+    let _ = NEWER.set(f);
+}
+/// Every line has its parts, or the chapter is left out: a half-written lesson is worse than none.
+pub fn read_chapters(t: &str) -> Vec<Chapter> {
+    format!("\n{}", t.trim_start()).split("\n# ").filter_map(|b| {
+        let mut lines = b.lines();
+        let mut head = lines.next()?.split(" | ").map(str::trim);
+        let (title, subject, names) = (head.next()?, head.next()?, head.next()?);
+        let class = head.next().and_then(|c| c.parse().ok()).unwrap_or(0);
+        let names: Vec<Vec<String>> = names.split(',').chain([title]).map(words).filter(|w| !w.is_empty()).collect();
+        let mut en = Lesson { title: title.into(), subject: subject.into(), class, ..Default::default() };
+        let mut hi = Lesson { lang: Lang::Hinglish, ..en.clone() };
+        for x in lines.filter(|x| !x.trim().is_empty()) {
+            let (k, r) = x.split_once(' ')?;
+            let p: Vec<String> = r.split(" | ").map(|s| s.trim().to_string()).collect();
+            match (k, p.len()) {
+                ("h:", _) => hi.hook = r.into(),
+                ("-", 6) => {
+                    let base = Point { key: p[0].clone(), vis: p[5].clone(), ..Default::default() };
+                    en.points.push(Point { say: p[1].clone(), kid: p[1].clone(), ..base.clone() });
+                    hi.points.push(Point { say: p[2].clone(), text: p[1].clone(), key_line: p[3].clone(), more: p[4].clone(), ..base });
+                }
+                ("r:", _) => hi.remember = r.into(),
+                ("t:", 2) => hi.tip = (p[0].clone(), p[1].clone()),
+                ("q:", 7) => {
+                    let wrong = vec![p[2].clone(), p[3].clone()];
+                    en.quiz.push(Quiz { ask: p[0].clone(), right: p[1].clone(), wrong: wrong.clone(), why: p[4].clone(), book: None });
+                    hi.quiz.push(Quiz { ask: p[5].clone(), right: p[1].clone(), wrong, why: p[6].clone(), book: Some(Box::new((p[0].clone(), p[1].clone(), p[4].clone()))) });
+                }
+                _ => return None,
+            }
+        }
+        en.hook = first_sentence(&en.points.first()?.say);
+        en.kid_hook = en.hook.clone();
+        en.remember = hi.quiz.first().map(|q| format!("{} {}", q.right, q.page().2)).unwrap_or_default();
+        (hi.points.len() > 2 && !hi.quiz.is_empty() && !hi.remember.is_empty() && !hi.tip.1.is_empty()).then_some((en, hi, names))
+    }).collect()
+}
+fn first_sentence(s: &str) -> String {
+    s.split_once(". ").map_or(s.to_string(), |x| format!("{}.", x.0))
 }
 /// The Hinglish lessons, with the drawings of the English ones.
 fn all_hi() -> &'static [(Lesson, Vec<Vec<String>>)] {
@@ -89,9 +167,13 @@ fn all_hi() -> &'static [(Lesson, Vec<Vec<String>>)] {
             let mut head = lines.next().unwrap_or("").split(" | ").map(str::trim);
             let mut l = Lesson { title: head.next().unwrap_or("").into(), subject: head.next().unwrap_or("").into(), ..Default::default() };
             let names = head.next().unwrap_or("").split(',').chain([l.title.as_str()]).map(words).filter(|w| !w.is_empty()).collect();
-            l.points = lines.filter_map(|x| x.strip_prefix("- ")?.split_once(" | ")).map(|(k, v)| Point { key: k.trim().into(), vis: v.trim().into(), ..Default::default() }).collect();
+            l.points = lines.filter_map(|x| x.strip_prefix("- ")?.split_once(" | ")).map(|(k, v)| {
+                let (v, t) = v.split_once(" | ").unwrap_or((v, ""));
+                Point { key: k.trim().into(), vis: v.trim().into(), say: t.trim().into(), ..Default::default() }
+            }).collect();
             frames.push((l, names));
         }
+        let english = frames.clone();
         include_str!("../assets/hinglish.txt").split("\n# ").filter_map(|b| {
             let mut lines = b.trim_start_matches("# ").lines();
             let mut head = lines.next()?.split(" | ").map(str::trim);
@@ -105,7 +187,7 @@ fn all_hi() -> &'static [(Lesson, Vec<Vec<String>>)] {
                 match k {
                     "h:" => l.hook = r.into(),
                     "-" if i < l.points.len() => {
-                        l.points[i].say = r.into();
+                        l.points[i].text = std::mem::replace(&mut l.points[i].say, r.into());
                         l.points[i].kid = String::new();
                         i += 1;
                     }
@@ -115,7 +197,7 @@ fn all_hi() -> &'static [(Lesson, Vec<Vec<String>>)] {
                     "q:" => {
                         let p: Vec<String> = r.split(" | ").map(|s| s.trim().to_string()).collect();
                         if p.len() == 5 {
-                            l.quiz.push(Quiz { ask: p[0].clone(), right: p[1].clone(), wrong: vec![p[2].clone(), p[3].clone()], why: p[4].clone() });
+                            l.quiz.push(Quiz { ask: p[0].clone(), right: p[1].clone(), wrong: vec![p[2].clone(), p[3].clone()], why: p[4].clone(), book: None });
                         }
                     }
                     _ => {}
@@ -133,8 +215,15 @@ fn all_hi() -> &'static [(Lesson, Vec<Vec<String>>)] {
                     _ => {}
                 }
             }
+            // the same question from the English lesson stands on the page
+            if let Some((e, _)) = english.iter().find(|f| f.0.title == title) {
+                for (i, q) in l.quiz.iter_mut().enumerate() {
+                    let same = |a: &str, b: &str| { let (a, b) = (words(a), words(b)); a.iter().any(|w| b.contains(w)) };
+                    q.book = e.quiz.get(i).filter(|x| same(&x.right, &q.right)).map(|x| Box::new((x.ask.clone(), x.right.clone(), x.why.clone())));
+                }
+            }
             Some((l, names))
-        }).collect()
+        }).chain(chapters().iter().map(|c| (c.1.clone(), c.2.clone()))).collect()
     })
 }
 fn deep() -> &'static HashMap<&'static str, Vec<(&'static str, &'static str)>> {
@@ -231,6 +320,41 @@ fn find_in(all: &[(Lesson, Vec<Vec<String>>)], topic: &str) -> Option<Lesson> {
 
 // ---------- how to say it ----------
 
+/// A theory question the chapters answer: a short lesson with the question, its answer and the idea behind it.
+pub fn question(asked: &str, lang: Lang) -> Option<Lesson> {
+    let t = words(asked);
+    if t.len() < 2 {
+        return None;
+    }
+    let set = |s: &str| words(s).into_iter().collect::<HashSet<String>>();
+    let ask: HashSet<String> = t.into_iter().collect();
+    let from = if lang.is_hi() { all_hi() } else { all() };
+    let mut best: Option<(f32, &Lesson, usize)> = None;
+    for (l, _) in from {
+        for (i, q) in l.quiz.iter().enumerate() {
+            for a in [q.ask.as_str(), q.page().0] {
+                let have = set(a);
+                let same = ask.intersection(&have).count() as f32;
+                let s = same / ask.len().max(have.len()).max(1) as f32;
+                if s >= 0.7 && same >= 2.0 && best.is_none_or(|b| s > b.0) {
+                    best = Some((s, l, i));
+                }
+            }
+        }
+    }
+    let (_, l, i) = best?;
+    let q = l.quiz[i].clone();
+    // the idea of the chapter that has most to do with it
+    let w = set(&format!("{} {} {}", q.page().0, q.page().1, q.page().2));
+    let k = (0..l.points.len()).max_by_key(|k| (set(&format!("{} {}", l.points[*k].key, l.points[*k].page())).intersection(&w).count(), std::cmp::Reverse(*k)))?;
+    let hook = q.ask.clone();
+    Some(Lesson {
+        title: q.page().0.to_string(), subject: l.subject.clone(), class: l.class, hook: hook.clone(), kid_hook: hook, from: l.title.clone(),
+        points: vec![Point { place: Some(k), ..l.points[k].clone() }],
+        remember: String::new(), quiz: vec![q], lang, ..Default::default()
+    })
+}
+
 /// "like I'm a caveman", "for a 1st grader": the style asked for, and the message without it.
 pub fn style(text: &str) -> (Option<Style>, String) {
     let low = text.to_lowercase();
@@ -316,11 +440,27 @@ pub fn first_up(s: &str) -> String {
 }
 
 impl Point {
+    /// What is written on the page.
+    pub fn page(&self) -> &str {
+        if self.text.is_empty() { &self.say } else { &self.text }
+    }
     pub(crate) fn more_or_say(&self) -> String {
         if self.more.is_empty() { self.say.clone() } else { self.more.clone() }
     }
 }
+/// "class 10", "10th class", "kaksha 6": which class a message speaks of.
+pub fn class_of(text: &str) -> Option<u8> {
+    let low = text.to_lowercase().replace(['-', ',', '.', '?'], " ");
+    let w: Vec<&str> = low.split_whitespace().collect();
+    let num = |s: &str| s.trim_end_matches("st").trim_end_matches("nd").trim_end_matches("rd").trim_end_matches("th").parse::<u8>().ok().filter(|n| (1..=12).contains(n));
+    const NAME: &[&str] = &["class", "std", "standard", "grade", "kaksha"];
+    (0..w.len()).find_map(|i| if NAME.contains(&w[i]) { w.get(i + 1).and_then(|x| num(x)).or_else(|| i.checked_sub(1).and_then(|k| num(w[k]))) } else { None }).or_else(|| (low.contains("high school") || low.contains("board exam")).then_some(10))
+}
 impl Lesson {
+    /// Plain notebook pages; small children get the colourful ones.
+    pub fn notebook(&self) -> bool {
+        !(1..=5).contains(&self.class)
+    }
     /// Without the pencil marks and rough work that only the film uses.
     pub fn clean(&self) -> Lesson {
         let mut l = self.clone();
@@ -466,6 +606,7 @@ pub fn from_solved(s: &Solved, seed: u64) -> Lesson {
         quiz: if s.practice.0.is_empty() { vec![] } else { vec![Quiz { ask: s.practice.0.clone(), right: s.practice.1.clone(), ..Default::default() }] },
         article: None,
         worked: true, roast: String::new(), lang: Lang::English,
+        ..Default::default()
     }
 }
 
@@ -557,7 +698,7 @@ pub fn from_article(title: &str, body: &str, id: i64, seed: u64) -> Option<Lesso
         used.push(k.to_lowercase());
         Point { key: first_up(&k), say: x.clone(), kid: x.clone(), vis: board::suggest(x, title), ..Default::default() }
     }).collect();
-    Some(Lesson { tip: Default::default(), title: title.into(), subject: "Encyclopedia".into(), hook: hook.clone(), kid_hook: hook, points, joke: joke(seed), remember: String::new(), quiz: vec![], article: Some(id), worked: false, roast: String::new(), lang: Lang::English })
+    Some(Lesson { tip: Default::default(), title: title.into(), subject: "Encyclopedia".into(), hook: hook.clone(), kid_hook: hook, points, joke: joke(seed), remember: String::new(), quiz: vec![], article: Some(id), worked: false, roast: String::new(), lang: Lang::English, ..Default::default() })
 }
 /// A word or two that says what a sentence is about.
 fn keyword(s: &str, used: &[String]) -> String {
@@ -637,7 +778,7 @@ mod tests {
         assert!(count() >= 90, "{}", count());
         for (l, _) in all() {
             assert!(l.points.len() >= 3 && !l.hook.is_empty() && !l.kid_hook.is_empty() && !l.remember.is_empty(), "{}", l.title);
-            assert!(l.quiz.len() == 2, "{}", l.title);
+            assert!((2..=3).contains(&l.quiz.len()), "{}", l.title);
             for p in &l.points {
                 assert!(!p.kid.is_empty() && !p.vis.is_empty(), "{}: {}", l.title, p.key);
             }
@@ -648,9 +789,9 @@ mod tests {
     }
     #[test]
     fn hinglish_lessons() {
-        assert_eq!(all_hi().len(), 109);
+        assert_eq!((all_hi().len(), chapters().len()), (134, 25));
         for (l, names) in all_hi() {
-            assert!(l.points.iter().all(|p| !p.say.is_empty() && !p.vis.is_empty()) && l.quiz.len() == 2 && !l.remember.is_empty() && names.len() > 1, "{}", l.title);
+            assert!(l.points.iter().all(|p| !p.say.is_empty() && !p.vis.is_empty()) && l.quiz.len() >= 2 && !l.remember.is_empty() && names.len() > 1, "{}", l.title);
             for t in l.points.iter().map(|p| &p.say).chain([&l.hook, &l.joke, &l.roast, &l.remember]).chain(l.quiz.iter().flat_map(|q| [&q.ask, &q.right, &q.why])) {
                 assert!(board::writable(t), "{t}");
                 assert!(!hindi::spoken(t).chars().any(|c| c.is_ascii_digit()), "{t}");

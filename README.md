@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img alt="Version 1.3.2" src="https://img.shields.io/badge/version-1.3.2-0f6157"></a>
+  <a href="CHANGELOG.md"><img alt="Version 1.4.0" src="https://img.shields.io/badge/version-1.4.0-0f6157"></a>
   <img alt="Android 9 or newer" src="https://img.shields.io/badge/Android-9%2B-0f6157">
   <img alt="Works offline" src="https://img.shields.io/badge/works-offline-0f6157">
   <a href="../../actions/workflows/test.yml"><img alt="Tests" src="https://github.com/mahinmazhar8-lang/wren/actions/workflows/test.yml/badge.svg"></a>
@@ -62,7 +62,7 @@ Wren is an Android app. The file downloads on any device, but iPhones, Windows a
 | | In the app | Starter (251 MB) | Advanced (1.6 GB) |
 | --- | --- | --- | --- |
 | School maths, physics, chemistry | Exact solver | Exact solver | Exact solver |
-| Lessons | 97 in English, 109 in Hinglish | The same | Any topic |
+| Lessons | 122 in English, 134 in Hinglish | The same | Any topic |
 | Encyclopedia | 10,000 short articles | The same | The same |
 | Wren's voice, any sentence, Hinglish and English | No | Yes | With Starter |
 | Solve from a photo, printed or handwritten | Words only | Words only | Sees the page |

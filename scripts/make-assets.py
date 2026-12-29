@@ -5,7 +5,7 @@
   scripts/make-assets.py icons <folder of the @tabler/icons npm package>
   scripts/make-assets.py crayons <folder of the @iconify-json/fluent-emoji-flat npm package>
   scripts/make-assets.py notes <patrick-hand .woff2> <kalam 700 .woff2>
-  scripts/make-assets.py fonts <Caveat[wght].ttf> <DejaVuSans.ttf>
+  scripts/make-assets.py fonts <DejaVuSans.ttf>
   scripts/make-assets.py pocket <library.db with Simple English Wikipedia imported>
 """
 import gzip, json, re, struct, sys, zlib
@@ -135,13 +135,12 @@ def notes(body, heads):
         print(to, (OUT / to).stat().st_size)
 
 
-def fonts(hand, maths):
+def fonts(maths):
     from fontTools.ttLib import TTFont
     from fontTools.varLib.instancer import instantiateVariableFont
     from fontTools.subset import Subsetter, Options
-    latin = list(range(0x20, 0x17F)) + list(map(ord, "–—‘’“”…•·°²³¹⁴⁵⁶⁷⁸⁹⁰₀₁₂₃₄₅₆₇₈₉½⅓¼¾×÷−≠≈≤≥±€£₹μ✓"))
     greek = list(range(0x391, 0x3CA)) + list(map(ord, "√∛ⁿ₊₋⁺⁻∫∑∞→←↔⇌∂∴∵∈∉∪∩⊂⊥∠✓✗ₙₓ′″ⁱ∆∇≡∝∥ˣ⁽⁾ʸ·•₍₎¹²³⁴⁵⁶⁷⁸⁹⁰₀₁₂₃₄₅₆₇₈₉≤≥≠≈±×÷−½⅓¼¾⅔⅕⅛ᵃᵇᵐᵗ"))
-    for path, chars, name, wght in ((hand, latin, "hand.ttf", 650), (maths, greek, "symbols.ttf", None)):
+    for path, chars, name, wght in ((maths, greek, "symbols.ttf", None),):
         f = TTFont(path)
         if wght:
             f = instantiateVariableFont(f, {"wght": wght})

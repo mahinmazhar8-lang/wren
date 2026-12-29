@@ -126,8 +126,24 @@ pub fn copy_ask(t: &str) -> String {
     }
 }
 
+/// "x ^ { 2 } - 6 x" is how the model sometimes spaces LaTeX: x^{2} - 6x
+fn close_up(t: &str) -> String {
+    if !t.contains("^ {") && !t.contains("{ ") && !t.contains("_ {") {
+        return t.into();
+    }
+    t.lines().map(|l| {
+        let mut l = l.to_string();
+        for (a, b) in [(" ^ ", "^"), ("^ ", "^"), (" _ ", "_"), ("{ ", "{"), (" }", "}"), ("( ", "("), (" )", ")")] {
+            l = l.replace(a, b);
+        }
+        // "6 x" is 6x, but "6 or" and "5 kg" stay
+        let c: Vec<char> = l.chars().collect();
+        (0..c.len()).filter(|&i| !(c[i] == ' ' && i > 0 && c[i - 1].is_ascii_digit() && c.get(i + 1).is_some_and(|x| "xyzabn".contains(*x)) && !c.get(i + 2).is_some_and(|x| x.is_alphanumeric()) && !(c[i + 1] == 'x' && c.get(i + 2) == Some(&' ') && c.get(i + 3).is_some_and(|x| x.is_ascii_digit())))).map(|i| c[i]).collect::<String>()
+    }).collect::<Vec<_>>().join("\n")
+}
 /// The model writes maths in LaTeX; the solver and the page want plain signs.
 pub fn plain(t: &str) -> String {
+    let t = &close_up(t);
     let mut s = t.replace("\\left", "").replace("\\right", "").replace("\\dfrac", "\\frac").replace("\\tfrac", "\\frac").replace("\\,", " ").replace("\\;", " ").replace("\\!", "").replace("\\%", "%").replace("\\$", "$");
     // \frac{a}{b} and \sqrt{a}, innermost first
     for _ in 0..40 {
@@ -142,6 +158,13 @@ pub fn plain(t: &str) -> String {
             (if a.chars().all(char::is_alphanumeric) { format!("√{a}") } else { format!("√({a})") }, i + 5 + n)
         };
         s.replace_range(i..end, &new);
+    }
+    // x^{2} is x², and 2^{x+1} is 2^(x+1)
+    while let Some(i) = s.find("^{").filter(|i| !s[*i..].starts_with("^{°") && !s[*i..].starts_with("^{\\circ")) {
+        let Some((a, n)) = group(&s[i + 1..]) else { break };
+        let a = a.trim().to_string();
+        let new = match a.as_str() { "2" => "²".into(), "3" => "³".into(), _ if a.chars().all(char::is_alphanumeric) => format!("^{a}"), _ => format!("^({a})") };
+        s.replace_range(i..i + 1 + n, &new);
     }
     for (a, b) in [("\\times", "×"), ("\\cdot", "·"), ("\\div", "÷"), ("\\pm", "±"), ("\\leq", "≤"), ("\\geq", "≥"), ("\\neq", "≠"), ("\\le", "≤"), ("\\ge", "≥"), ("\\ne", "≠"), ("\\pi", "π"), ("\\theta", "θ"), ("\\alpha", "α"), ("\\beta", "β"), ("\\gamma", "γ"), ("\\lambda", "λ"), ("\\Delta", "Δ"), ("\\Omega", "Ω"), ("\\mu", "μ"), ("\\infty", "∞"), ("\\int", "∫"), ("\\sum", "∑"), ("\\circ", "°"), ("^°", "°"), ("^{°}", "°"), ("\\Rightarrow", "⇒"), ("\\implies", "⇒"), ("\\rightarrow", "→"), ("\\to", "→"), ("\\therefore", "∴"), ("\\because", "∵"), ("\\angle", "∠"), ("\\triangle", "△"), ("\\perp", "⊥"), ("\\parallel", "∥"), ("\\quad", " "), ("\\sin", "sin"), ("\\cos", "cos"), ("\\tan", "tan"), ("\\cot", "cot"), ("\\sec", "sec"), ("\\log", "log"), ("\\ln", "ln"), ("\\lim", "lim"), ("\\(", ""), ("\\)", ""), ("\\[", ""), ("\\]", "")] {
         s = s.replace(a, b);
@@ -273,6 +296,9 @@ mod tests {
         assert_eq!(plain("$\\frac{1-x}{0} = y = z$"), "(1-x)/0 = y = z");
         assert_eq!(plain("(B) $0, \\frac{-1}{\\sqrt{2}}$"), "(B) 0, (-1)/√2");
         assert_eq!(plain("costs $5"), "costs $5");
+        let t = plain("x ^ { 2 } - 6 x + 5 = 0\n\nx ^ { 2 } - 6 x + 9 = 4\n\n( x - 3 ) ^ { 2 } = 4\n\nx - 3 = 2 or x - 3 = -2\n\nx = 5 or x = 1");
+        assert!(crate::work::teach(&t).is_some_and(|s| s.title.contains("explained")), "{t}");
+        assert!(plain("F ^ { 2 } = 5 x 3").contains("5 x 3"));
         assert_eq!(sentences("1. Light is very fast. Sound is slow at 3.5 units. Ok"), ["1. Light is very fast.", "Sound is slow at 3.5 units.", "Ok"]);
         assert!(agree("5/36", "so the chance is **5/36**.") && agree("282.743 cm³", "about 282.7 cm³") && !agree("12", "the answer is 6 m"));
         let q = "Direction cosines of line (1 - x)/0 = y = z are\n\n(A) 1, 1, 1\n(B) 0, (-1)/√2, (-1)/√2\n(C) 1, 0, 0\n(D) 0, -1, -1";

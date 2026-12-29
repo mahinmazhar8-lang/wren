@@ -24,6 +24,23 @@ Caveman speech is made from the first-grade sentence.
 
 The Hinglish version of a lesson is in `core/assets/hinglish.txt`. Its reasons, examples and exam tip are in `core/assets/deep.txt`: one `- key words for the board | what is said` line for each point, in order, then one `x key words | exam tip` line. New English words get a line in `say.txt` (how they sound) and Hindi words that are read wrongly one in `say-hi.txt`. `cargo run -p wren-core --example list` shows words the voice doesn't know yet.
 
+## School chapters
+
+`core/assets/chapters.txt` has the chapters for Indian schools, English and Hinglish together. The app also fetches this file from the repository when it looks for updates, so a changed syllabus needs no new app. A chapter with a wrong line is left out, so run `cargo test -p wren-core` first.
+
+```text
+# Life processes | Biology | life processes, nutrition in human beings | 10
+h: opening line in Hinglish
+- Key | what the page says, in English | the same in Hinglish, for the voice | a short note | an example or reason in Hinglish | drawing
+r: the chapter in one line
+t: exam tip, short | exam tip, in full
+q: question | right answer | wrong | wrong | why | question in Hinglish | why in Hinglish
+```
+
+The number at the end of the first line is the class. Up to class 5 the pages are colourful, after that they look like an exam notebook.
+
+Pictures are in `core/assets/pics.bin`, listed in `pics.txt`: lesson, point, size in bytes, credit, parts to point at with their place in percent, and `*` for the picture on the front page. Only use pictures in the public domain, CC0 or CC BY.
+
 ## Drawings
 
 - `sun "sunlight" > leaf ^ "leaf"`: pictures with labels. `>` draws an arrow, `+` puts them side by side

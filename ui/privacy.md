@@ -1,9 +1,9 @@
 # Privacy policy
 
-Last updated: 28 December 2026
+Last updated: 29 December 2026
 
 - Chats, photos, files, videos and notes stay on the phone. Wren has no account and no server.
-- Models are downloaded from Hugging Face, and the voice from GitHub. They see the phone’s internet address, not the chats.
+- Models are downloaded from Hugging Face, and the voice and new school chapters from GitHub. They see the phone’s internet address, not the chats.
 - If "Also search Wikipedia online" is switched on, the topic of a research request is sent to Wikipedia. It is off by default.
 - When a presentation is made online, its topic is sent to Wikimedia Commons to find photos. Switch it off with "Pictures in slides" in Settings.
 - Speech uses the phone's own voice service. Wren asks for offline recognition; a phone without the offline language pack may send speech to its voice provider, usually Google.

@@ -1,0 +1,167 @@
+Life processes|1|32102|Robert R. Wise / OpenStax Biology, CC BY 4.0|stomata,stoma@42,83;guard cells@46,81;chlorophyll@40,30;carbon dioxide@37,68;oxygen@46,68|
+Life processes|3|31426|OpenStax Biology, CC BY 4.0|pseudopodia@15,33;food vacuole@52,36;enzymes@32,62;undigested food@95,36|
+Life processes|4|28816|OpenStax Biology, CC BY 4.0|mouth,saliva@44,18;stomach@58,60;liver@37,54;bile@41,61;pancreas@51,66;small intestine@45,78;large intestine@64,68|*
+Life processes|5|44270|OpenStax Biology, CC BY 4.0|villi@45,20;blood vessels@63,45;small intestine@8,28|
+Life processes|7|59757|NCI / OpenStax Biology, CC BY 4.0|nostrils@71,3;pharynx@56,11;larynx@55,19;trachea@52,27;lungs@35,35;alveoli,alveolus@30,82;diaphragm@55,49;capillaries,capillary@92,82|
+Life processes|8|49935|OpenStax Biology, CC BY 4.0|right side@39,70;left side@66,68;ventricles@50,80;atria@38,56;valves@49,72;left ventricle@66,72|
+Life processes|9|70771|OpenStax Biology, CC BY 4.0|heart@47,64;arteries@57,45;veins@61,66;lungs@32,55;body@48,82|
+Life processes|10|41568|OpenStax Biology, CC BY 4.0|xylem@10,30;phloem@47,20;leaves@68,32;roots@66,90;transpiration@11,45|
+Life processes|11|55012|NIDDK / OpenStax Biology, CC BY 4.0|glomerulus@41,36;bowman's capsule@37,34;tubule@49,20;collecting duct@79,45|
+Photosynthesis|1|78159|Roger Griffith / OpenStax Biology, CC BY 4.0||*
+Photosynthesis|2|58994|Louisa Howard, Rippel Electron Microscope Facility, Dartmout / OpenStax Biology, CC BY 4.0||
+Photosynthesis|4|82119|OpenStax Biology, CC BY 4.0||
+Cells|1|76689|Ed Uthman, MD / OpenStax Biology, CC BY 4.0||
+Cells|2|85983|OpenStax Biology, CC BY 4.0||*
+Cells|3|54602|Matthew Britton / OpenStax Microbiology, CC BY 4.0||
+Cells|4|67809|OpenStax Biology, CC BY 4.0||
+Digestion|1|69947|OpenStax Anatomy and Physiology, CC BY 4.0||
+Digestion|2|54063|OpenStax Anatomy and Physiology, CC BY 4.0||
+Digestion|3|44270|OpenStax Biology, CC BY 4.0||
+Digestion|4|28816|OpenStax Biology, CC BY 4.0||*
+Heart and blood|1|49935|OpenStax Biology, CC BY 4.0|right side@39,70;left side@66,68;ventricles@50,80;atria@38,56;valves@49,72;left ventricle@66,72|*
+Heart and blood|2|82482|Mariana Ruiz Villareal / OpenStax Microbiology, CC BY 4.0||
+Heart and blood|3|43209|OpenStax Biology, CC BY 4.0||
+Breathing|1|39982|OpenStax Anatomy and Physiology, CC BY 4.0||*
+Breathing|2|38160|Mariana Ruiz Villareal / OpenStax Biology, CC BY 4.0||
+Breathing|3|46839|OpenStax Anatomy and Physiology, CC BY 4.0||
+Evolution|1|64186|OpenStax Biology, CC BY 4.0||*
+Evolution|2|31303|OpenStax Biology, CC BY 4.0||
+DNA and genes|1|46717|OpenStax Anatomy and Physiology, CC BY 4.0||*
+DNA and genes|3|18565|National Human Genome Research Institute / OpenStax Anatomy and Physiology, CC BY 4.0||
+Food chains|1|27316|OpenStax Biology, CC BY 4.0||
+Food chains|2|74971|Kevin Bacher, NPS / OpenStax Biology, CC BY 4.0||*
+Food chains|4|71068|Jason Hollinger / OpenStax Biology, CC BY 4.0||
+Germs and immunity|1|33378|American Society for Microbiology / OpenStax Microbiology, CC BY 4.0||
+Germs and immunity|2|22717|Mariana Ruiz Villareal / OpenStax Biology, CC BY 4.0||*
+Germs and immunity|3|39239|Navy Medicine / OpenStax Biology, CC BY 4.0||
+The skeleton|1|37067|Mariana Ruiz Villareal / OpenStax Biology, CC BY 4.0||*
+The skeleton|2|43374|OpenStax Biology, CC BY 4.0||
+The skeleton|3|45474|OpenStax Anatomy and Physiology, CC BY 4.0||
+The brain|1|46748|OpenStax Biology, CC BY 4.0||*
+The brain|2|44279|OpenStax Biology, CC BY 4.0||
+Classification of living things|1|63460|OpenStax Biology, CC BY 4.0||*
+Classification of living things|2|54674|OpenStax Biology, CC BY 4.0||
+Classification of living things|3|32705|OpenStax Biology, CC BY 4.0||
+Atoms|1|21260|OpenStax Microbiology, CC BY 4.0||*
+Atoms|2|13773|OpenStax Physics, CC BY 4.0||
+The periodic table|1|75807|OpenStax Physics, CC BY 4.0||*
+The periodic table|2|30739|OpenStax Chemistry, CC BY 4.0||
+Chemical bonds|1|61426|OpenStax Anatomy and Physiology, CC BY 4.0||*
+Acids and bases|1|26710|Mark Ott / OpenStax Chemistry, CC BY 4.0||
+Acids and bases|3|26000|Edward Stevens / OpenStax Biology, CC BY 4.0||*
+States of matter|1|15981|OpenStax Chemistry, CC BY 4.0||
+States of matter|2|21653|OpenStax Chemistry, CC BY 4.0||
+States of matter|3|14840|OpenStax Chemistry, CC BY 4.0||
+States of matter|4|31497|OpenStax Chemistry, CC BY 4.0||*
+Chemical reactions|3|95458|Tony Hisgett / OpenStax Chemistry, CC BY 4.0||*
+Forces|2|23953|OpenStax Physics, CC BY 4.0||*
+Forces|4|15026|OpenStax Physics, CC BY 4.0||
+Gravity|1|60034|OpenStax Astronomy, CC BY 4.0||*
+Gravity|4|51091|NASA / OpenStax Astronomy, CC BY 4.0||
+Energy|1|23884|OpenStax Physics, CC BY 4.0||
+Energy|2|76637|OpenStax Physics, CC BY 4.0||*
+Electricity|1|6713|OpenStax Physics, CC BY 4.0||*
+Magnets|1|75243|OpenStax Physics, CC BY 4.0||*
+Magnets|2|42485|OpenStax Physics, CC BY 4.0||
+Magnets|3|52631|OpenStax Physics, CC BY 4.0||
+Light|2|60982|OpenStax Microbiology, CC BY 4.0||
+Light|3|21484|OpenStax Astronomy, CC BY 4.0||*
+Sound|1|9027|OpenStax Physics, CC BY 4.0||
+Sound|3|42106|OpenStax Anatomy and Physiology, CC BY 4.0||*
+The solar system|1|15775|NASA/SDO / OpenStax Astronomy, CC BY 4.0||
+The solar system|3|9304|NASA, Solar System Exploration / OpenStax Astronomy, CC BY 4.0||*
+Day, night and seasons|1|24063|NASA / OpenStax Astronomy, CC BY 4.0||*
+Day, night and seasons|3|19671|OpenStax Astronomy, CC BY 4.0||
+Stars and black holes|1|32954|Filip Lolić / OpenStax Astronomy, CC BY 4.0||*
+Stars and black holes|4|41456|ESO/L. Calçada / OpenStax Astronomy, CC BY 4.0||
+Volcanoes and earthquakes|1|64380|OpenStax Astronomy, CC BY 4.0||*
+Volcanoes and earthquakes|2|52209|OpenStax Physics, CC BY 4.0||
+Volcanoes and earthquakes|3|27098|NASA / OpenStax Astronomy, CC BY 4.0||
+Climate change|1|24876|OpenStax Chemistry, CC BY 4.0||*
+Climate change|3|41432|USGS / OpenStax Biology, CC BY 4.0||
+Continents and oceans|3|64380|OpenStax Astronomy, CC BY 4.0||*
+Maps and directions|1|33939|OpenStax Physics, CC BY 4.0||
+Maps and directions|2|55012|OpenStax Astronomy, CC BY 4.0||*
+Rocks and soil|2|80927|USGS / OpenStax Biology, CC BY 4.0||*
+Ancient Egypt|2|83214|"The Giza-pyramids and Giza Necropolis, Egypt" by “Robster19 / OpenStax World History, CC BY 4.0||*
+Ancient Egypt|4|127423|"Stela of the Steward Mentuwoser" by Gift of Edward S. Harkn / OpenStax World History, CC BY 4.0||
+Ancient Greece and Rome|1|75905|Steve Swayne/Flickr, Public Domain / OpenStax World History, CC BY 4.0||*
+Ancient civilisations|1|21118|"Ziggarat of Ur" by “Tla2006”/Wikimedia Commons, Public Doma / OpenStax World History, CC BY 4.0||*
+Ancient civilisations|2|32486|"Stamp seal and modern impression: unicorn and incense burne / OpenStax World History, CC BY 4.0||
+Colonialism and independence|1|38236|OpenStax World History, CC BY 4.0||
+Colonialism and independence|3|64870|Unknown/Wikimedia Commons, Public Domain / OpenStax World History, CC BY 4.0||*
+The Industrial Revolution|1|55917|OpenStax Physics, CC BY 4.0||*
+The Industrial Revolution|2|70253|Tekniska museet/Wikimedia Commons, CC0 1.0 / OpenStax World History, CC BY 4.0||
+The Industrial Revolution|3|68731|Unknown/Library of Congress / OpenStax World History, CC BY 4.0||
+The Islamic Golden Age|1|85355|www.muhammadanism.org/Wikimedia Commons, Public Domain / OpenStax World History, CC BY 4.0||*
+The French and American revolutions|2|94818|Museum of the History of France/Wikimedia Commons, Public Do / OpenStax World History, CC BY 4.0||*
+World religions|1|73196|“Mekke Suudi Arabistan” by “Konevi”/Pxhere, CC0 1.0 / OpenStax World History, CC BY 4.0||*
+Healthy eating|1|49672|USDA / OpenStax Biology, CC BY 4.0||*
+Farming and food|1|41827|USDA / OpenStax Biology, CC BY 4.0||*
+Simple machines|1|18182|OpenStax Physics, CC BY 4.0||*
+Simple machines|2|10103|OpenStax Physics, CC BY 4.0||
+Simple machines|3|22168|OpenStax Physics, CC BY 4.0||
+Space travel|3|51091|NASA / OpenStax Astronomy, CC BY 4.0||*
+Dinosaurs|2|95465|Mario Modesto / OpenStax Biology, CC BY 4.0||*
+Dinosaurs|4|61565|Daderot/Wikimedia Commons, CC0 1.0 / OpenStax Biology, CC BY 4.0||
+Pressure and floating|2|59641|Mark Goodchild / OpenStax Chemistry, CC BY 4.0||*
+Nuclear energy and radioactivity|1|40998|OpenStax Physics, CC BY 4.0||*
+Nuclear energy and radioactivity|4|24339|OpenStax Physics, CC BY 4.0||
+Quantum physics|1|29785|OpenStax Physics, CC BY 4.0||*
+Reproduction and growth|1|55587|Mariana Ruiz Villareal / OpenStax Biology, CC BY 4.0||*
+Reproduction and growth|2|30533|OpenStax Biology, CC BY 4.0||
+Indian freedom struggle|1|80247|National Army Museum/Wikimedia Commons, Public Domain / OpenStax World History, CC BY 4.0||
+Indian freedom struggle|2|64870|Unknown/Wikimedia Commons, Public Domain / OpenStax World History, CC BY 4.0||*
+Mughal Empire|2|66902|“Jesuits at Akbar's court” by Chester Beatty/Wikimedia Commo / OpenStax World History, CC BY 4.0||
+Mughal Empire|3|29492|David Castor/Wikimedia Commons, Public Domain / OpenStax World History, CC BY 4.0||*
+Maurya Empire and Ashoka|3|49585|Thomas A. Rust/Wikimedia Commons, Public Domain / OpenStax World History, CC BY 4.0||*
+Indus Valley Civilisation|1|12147|"Stupa at Mohenjo-Daro" by Omair Anwer/Flickr, CC BY 2.0 / OpenStax World History, CC BY 4.0||
+Indus Valley Civilisation|3|32486|"Stamp seal and modern impression: unicorn and incense burne / OpenStax World History, CC BY 4.0||*
+Indus Valley Civilisation|4|26817|“Bronze ‘Dancing Girl,’ Mohenjo-daro, c. 2500 BC” by Gary To / OpenStax World History, CC BY 4.0||
+Microorganisms|1|37193|OpenStax Microbiology, CC BY 4.0||*
+Microorganisms|2|52614|OpenStax Microbiology, CC BY 4.0||
+Microorganisms|3|35574|Claudio Miklos / OpenStax Microbiology, CC BY 4.0||
+Microorganisms|4|57509|"polandeze"/Flickr / OpenStax Biology, CC BY 4.0||
+Vertebrates|1|20894|Timothy Knepp, USFWS / OpenStax Biology, CC BY 4.0||
+Vertebrates|2|63460|OpenStax Biology, CC BY 4.0||*
+Vertebrates|3|110054|Steve Jurvetson / OpenStax Biology, CC BY 4.0||
+Vertebrates|4|64186|OpenStax Biology, CC BY 4.0||
+Vertebrates|5|32705|OpenStax Biology, CC BY 4.0||
+Invertebrates|1|21731|OpenStax Biology, CC BY 4.0||
+Invertebrates|2|60674|Rob Hille / OpenStax Biology, CC BY 4.0||
+Invertebrates|3|54674|OpenStax Biology, CC BY 4.0||*
+Invertebrates|4|45116|Murray Stevenson / OpenStax Biology, CC BY 4.0||
+Invertebrates|5|54705|OpenStax Biology, CC BY 4.0||
+Plant kingdom|2|69385|"Lordgrunt"/Wikimedia Commons / OpenStax Biology, CC BY 4.0||*
+Plant kingdom|3|45126|Myriam Feldman / OpenStax Biology, CC BY 4.0||
+Plant kingdom|4|61340|“Geographer”/Wikimedia Commons / OpenStax Biology, CC BY 4.0||
+Plant kingdom|5|34448|Ianaré Sévi. http://bioimages.vanderbilt.edu/baskauf/10949 / OpenStax Biology, CC BY 4.0||
+Flower and pollination|1|55587|Mariana Ruiz Villareal / OpenStax Biology, CC BY 4.0||*
+Flower and pollination|2|60762|LibreTexts / OpenStax Biology, CC BY 4.0||
+Flower and pollination|3|52850|John Severns / OpenStax Biology, CC BY 4.0||
+Flower and pollination|4|30533|OpenStax Biology, CC BY 4.0||
+Human eye|1|31093|OpenStax Physics, CC BY 4.0||*
+Human eye|2|31072|Corey Theiss / Vulegenda/Wikimedia Commons / OpenStax Anatomy and Physiology, CC BY 4.0||
+Human eye|3|31343|OpenStax Physics, CC BY 4.0||
+Kidneys and excretion|1|55113|OpenStax Anatomy and Physiology, CC BY 4.0||
+Kidneys and excretion|2|55012|NIDDK / OpenStax Biology, CC BY 4.0|glomerulus@41,36;bowman's capsule@37,34;tubule@49,20;collecting duct@79,45|*
+Kidneys and excretion|3|41634|OpenStax Microbiology, CC BY 4.0||
+Kidneys and excretion|4|59561|OpenStax Microbiology, CC BY 4.0||
+Life cycles|2|11818|Brian Gratwicke / OpenStax Biology, CC BY 4.0||
+Life cycles|3|36076|Bill Ebbesen / OpenStax Biology, CC BY 4.0||
+Life cycles|5|41791|John & Karen Hollingsworth, USFWS / OpenStax Biology, CC BY 4.0||*
+Forests and wildlife|1|107766|Frank Vassen / OpenStax Biology, CC BY 4.0||*
+Forests and wildlife|3|41250|Jesse Allen and Robert Simmon, NASA Earth Observatory / OpenStax Biology, CC BY 4.0||
+Forests and wildlife|4|50312|Magnus Kjaergaard / OpenStax Biology, CC BY 4.0||
+Air pollution|3|42469|Chris M Morris / OpenStax Chemistry, CC BY 4.0||*
+Water pollution and saving water|1|57891|OpenStax Biology, CC BY 4.0||*
+Water pollution and saving water|2|65512|/Wikimedia Commons / OpenStax Chemistry, CC BY 4.0||
+Latitudes and longitudes|1|55012|OpenStax Astronomy, CC BY 4.0||*
+Heat transfer|1|35876|OpenStax Physics, CC BY 4.0||
+Heat transfer|2|22274|OpenStax Physics, CC BY 4.0||*
+Heat transfer|3|15272|OpenStax Physics, CC BY 4.0||
+Metals and non-metals|1|36949|Emilian Robert Vicol / OpenStax Chemistry, CC BY 4.0||*
+Metals and non-metals|2|86096|“PHGCOM”/Wikimedia Commons, CC0 1.0 / OpenStax World History, CC BY 4.0||
+Metals and non-metals|4|95458|Tony Hisgett / OpenStax Chemistry, CC BY 4.0||
+Separation of mixtures|1|37224|OpenStax Chemistry, CC BY 4.0||
+Separation of mixtures|3|31372|“Rifleman82”/Wikimedia commons / OpenStax Chemistry, CC BY 4.0||*

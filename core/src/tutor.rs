@@ -315,6 +315,9 @@ fn caveman_title(t: &str) -> String {
 
 pub fn note_pages(l: &Lesson, s: Style) -> Vec<Vec<u8>> {
     let l = &l.clean();
+    if l.notebook() && !l.worked && s == Style::Normal {
+        return crate::note::senior::pages(l).iter().map(board::png).collect();
+    }
     let parts: Vec<(String, String, String, String)> = l.points.iter().map(|p| {
         let t = l.line(p, s);
         (if l.worked && p.key.starts_with("Step") { "Step".to_string() + p.key.trim_start_matches("Step") } else { p.key.clone() }, t, if s == Style::Caveman || p.key_line.contains(':') && l.worked { String::new() } else { p.key_line.clone() }, p.vis.clone())

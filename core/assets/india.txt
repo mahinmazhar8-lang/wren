@@ -1,60 +1,60 @@
 # Indian freedom struggle | History | indian independence movement, freedom struggle, mahatma gandhi, revolt of 1857, bhagat singh, quit india
-- 1857 | sword ^ "Rani Lakshmibai" + flame "Revolt of 1857"
-- Satyagraha | walk ^ "Dandi March 1930" > salt "salt"
-- Heroes | user ^ "Bhagat Singh" + user ^ "Netaji Bose"
-- Azaadi | flag ^ "15 August 1947"
+- 1857 | sword ^ "Rani Lakshmibai" + flame "Revolt of 1857" | The Revolt of 1857 began at Meerut. Rani Lakshmibai of Jhansi was one of its bravest leaders.
+- Satyagraha | walk ^ "Dandi March 1930" > salt "salt" | In 1930 Mahatma Gandhi walked from Sabarmati to Dandi and broke the salt law. This began the Civil Disobedience Movement.
+- Heroes | user ^ "Bhagat Singh" + user ^ "Netaji Bose" | Bhagat Singh, Chandrashekhar Azad and Netaji Subhas Chandra Bose gave their lives for the freedom of India.
+- Azaadi | flag ^ "15 August 1947" | India became independent on 15 August 1947. Jawaharlal Nehru became the first Prime Minister.
 # Constitution of India | Civics | constitution of india, indian constitution, fundamental rights, ambedkar
-- Dr. Ambedkar | user ^ "Dr. Ambedkar" > books "1950"
-- Rights | scale ^ "equality" + speakerphone "freedom"
-- Duties | flag ^ "respect the flag" + tree ^ "save nature"
-- Balance | building "Parliament" + building "Government" + gavel "Court"
+- Dr. Ambedkar | user ^ "Dr. Ambedkar" > books "1950" | Dr. B. R. Ambedkar was the chairman of the Drafting Committee. The Constitution came into force on 26 January 1950.
+- Rights | scale ^ "equality" + speakerphone "freedom" | The Constitution gives every citizen six Fundamental Rights, such as the right to equality and the right to freedom.
+- Duties | flag ^ "respect the flag" + tree ^ "save nature" | Fundamental Duties tell us what we owe to the country, such as respecting the national flag and protecting nature.
+- Balance | building "Parliament" + building "Government" + gavel "Court" | Power is divided among the legislature, the executive and the judiciary, so that no one becomes too powerful.
 # Mughal Empire | History | mughal empire, mughals, akbar, shah jahan, babur, taj mahal
-- Babur 1526 | sword ^ "Panipat 1526"
-- Akbar | crown ^ "Akbar" + users "together"
-- Taj Mahal | building-castle ^ "Taj Mahal"
-- The end | crown ~ "1857"
+- Babur 1526 | sword ^ "Panipat 1526" | Babur defeated Ibrahim Lodi in the First Battle of Panipat in 1526 and founded the Mughal Empire.
+- Akbar | crown ^ "Akbar" + users "together" | Akbar was a great ruler who respected all religions. He ended the jizya tax and gave high posts to Rajputs.
+- Taj Mahal | building-castle ^ "Taj Mahal" | Shah Jahan built the Taj Mahal at Agra in memory of his wife Mumtaz Mahal. It is made of white marble.
+- The end | crown ~ "1857" | The empire became weak after Aurangzeb died in 1707. The last Mughal emperor was Bahadur Shah Zafar.
 # Maurya Empire and Ashoka | History | maurya empire, ashoka, chandragupta maurya, kalinga war, chanakya
-- Chandragupta | crown ^ "Chandragupta" + books "Chanakya"
-- Kalinga | swords ! "Kalinga" > heart ^ "change"
-- Peace | peace ^ "peace"
-- Emblem | flag ^ "Ashoka Chakra"
+- Chandragupta | crown ^ "Chandragupta" + books "Chanakya" | Chandragupta Maurya founded the Maurya Empire in about 321 BCE with the help of his teacher Chanakya.
+- Kalinga | swords ! "Kalinga" > heart ^ "change" | Ashoka fought the Kalinga War in about 261 BCE. The great loss of life changed his heart.
+- Peace | peace ^ "peace" | Ashoka gave up war and followed dhamma. He spread the message of peace on rocks and pillars.
+- Emblem | flag ^ "Ashoka Chakra" | The Lion Capital of Ashoka from Sarnath is the national emblem of India.
 # Monsoon and rivers of India | Geography | monsoon, indian monsoon, rivers of india, ganga river
-- Hot land | sun ^ "hot land" > wind "sea wind"
-- June to September | cloud-rain ^ "75% of rain"
-- Himalaya | mountain ^ "Himalaya" > cloud-rain "rain"
-- Rivers | mountain "Himalaya" > ripple "Ganga"
+- Hot land | sun ^ "hot land" > wind "sea wind" | In summer the land becomes hotter than the sea. Moist winds blow from the sea towards the land.
+- June to September | cloud-rain ^ "75% of rain" | The south-west monsoon lasts from June to September and brings about 75% of India's yearly rain.
+- Himalaya | mountain ^ "Himalaya" > cloud-rain "rain" | The Himalayas stop the monsoon winds and make them rise, cool and drop their rain.
+- Rivers | mountain "Himalaya" > ripple "Ganga" | Himalayan rivers such as the Ganga are fed by snow and flow all year. Rivers of the south depend on rain.
 # ISRO and Chandrayaan | Science | isro, chandrayaan, mangalyaan, indian space programme, vikram sarabhai
-- ISRO | rocket ^ "ISRO 1969"
-- Mars | satellite "Aryabhata 1975" + rocket "Mars 2014"
-- Moon | rocket "Chandrayaan-3" > moon ^ "south pole"
-- Daily help | satellite ^ > cloud-rain "weather" + map "maps"
+- ISRO | rocket ^ "ISRO 1969" | Dr. Vikram Sarabhai is called the father of the Indian space programme. ISRO was formed in 1969.
+- Mars | satellite "Aryabhata 1975" + rocket "Mars 2014" | India's first satellite, Aryabhata, was launched in 1975. Mangalyaan reached the orbit of Mars in 2014 on its first attempt.
+- Moon | rocket "Chandrayaan-3" > moon ^ "south pole" | Chandrayaan-3 landed near the south pole of the Moon on 23 August 2023. India was the first country to do so.
+- Daily help | satellite ^ > cloud-rain "weather" + map "maps" | Satellites help us every day in weather reports, fishing, farming, television and maps.
 # Green Revolution | Geography | green revolution, ms swaminathan, high yielding seeds
-- Problem | wheat ~ "not enough food"
-- New seeds | seedling "new seeds" + droplets "water" > wheat ^ "more wheat"
-- Punjab | wheat ^ "Punjab, Haryana"
-- Side effects | droplet ! "less groundwater"
+- Problem | wheat ~ "not enough food" | In the 1960s India did not grow enough food. Scientist M. S. Swaminathan led the Green Revolution.
+- New seeds | seedling "new seeds" + droplets "water" > wheat ^ "more wheat" | High yielding seeds, fertilisers and irrigation greatly increased the production of wheat and rice.
+- Punjab | wheat ^ "Punjab, Haryana" | Punjab, Haryana and western Uttar Pradesh gained the most.
+- Side effects | droplet ! "less groundwater" | Too much fertiliser and water harmed the soil and lowered the ground water.
 # UPI and online safety | Life skills | upi, online fraud, cyber safety, otp fraud
-- UPI | phone "scan" > coins ^ "paid"
-- PIN | lock ^ "PIN: only to pay"
-- OTP | message "OTP?" > lock ! "never share"
-- 1930 | phone ! "call 1930"
+- UPI | phone "scan" > coins ^ "paid" | UPI sends money directly from one bank account to another in a few seconds.
+- PIN | lock ^ "PIN: only to pay" | The UPI PIN is needed only to send money. You never need a PIN to receive money.
+- OTP | message "OTP?" > lock ! "never share" | Never share your OTP, PIN or phone screen with anyone, even if the caller says he is from the bank.
+- 1930 | phone ! "call 1930" | If you are cheated, call 1930 at once or report it at cybercrime.gov.in.
 # Board exam preparation | Study skills | board exam preparation, exam preparation, jee preparation, neet preparation, exam tips
-- NCERT | books ^ "NCERT first"
-- 50 + 10 | clock "50 min" > cup "10 min break"
-- Old papers | writing "10 years" > search "find mistakes"
-- Last week | bed ^ "sleep well"
+- NCERT | books ^ "NCERT first" | Look at the syllabus and the marks of each chapter first. Study every line and example of the NCERT book.
+- 50 + 10 | clock "50 min" > cup "10 min break" | Study for 50 minutes and then rest for 10 minutes. Keep the phone in another room.
+- Old papers | writing "10 years" > search "find mistakes" | Solve the papers of the last 10 years within the time limit. Write your mistakes in a notebook.
+- Last week | bed ^ "sleep well" | In the last week only revise. Do not start new chapters, and sleep well.
 # Cricket rules | Sport | cricket rules, rules of cricket, lbw, how to play cricket
-- Two teams | users ^ "11 players" + users "11 players"
-- Over | ball-tennis "6 balls = 1 over"
-- Out | flag ! "OUT!"
-- Formats | clock "T20: 20 overs" + clock "ODI: 50 overs"
+- Two teams | users ^ "11 players" + users "11 players" | Two teams of 11 players play cricket. One team bats while the other bowls and fields.
+- Over | ball-tennis "6 balls = 1 over" | One over has 6 balls. A ball that reaches the boundary gives 4 runs, and one that crosses it in the air gives 6.
+- Out | flag ! "OUT!" | A batter can be out in many ways: bowled, caught, LBW, run out or stumped.
+- Formats | clock "T20: 20 overs" + clock "ODI: 50 overs" | A T20 innings has 20 overs and an ODI innings has 50. A Test match lasts up to 5 days.
 # Festivals of India | Culture | festivals of india, indian festivals, diwali, holi, onam, pongal
-- Diwali, Holi | candle ^ "Diwali" + palette ^ "Holi"
-- Eid, Christmas | moon ^ "Eid" + star ^ "Christmas"
-- Harvest | wheat ^ "Pongal, Onam, Bihu"
-- Together | users ^ "sab saath"
+- Diwali, Holi | candle ^ "Diwali" + palette ^ "Holi" | Diwali is the festival of lights and Holi is the festival of colours. Both celebrate the victory of good over evil.
+- Eid, Christmas | moon ^ "Eid" + star ^ "Christmas" | Eid-ul-Fitr comes after the fasting month of Ramzan. Christmas is the birthday of Jesus. Gurpurab honours the Sikh Gurus.
+- Harvest | wheat ^ "Pongal, Onam, Bihu" | Pongal, Onam, Bihu, Baisakhi and Makar Sankranti are harvest festivals.
+- Together | users ^ "sab saath" | Every festival teaches us to share food and live together happily.
 # Indian economy | Economics | indian economy, gst, rbi, union budget
-- Three parts | tractor "farm" + building-factory "factory" + bank "services"
-- GST | tag ^ "GST 2017"
-- RBI | bank ^ "RBI"
-- Budget | calendar "1 February" > coins "plan"
+- Three parts | tractor "farm" + building-factory "factory" + bank "services" | An economy has three sectors: agriculture, industry and services.
+- GST | tag ^ "GST 2017" | GST is one tax on goods and services for the whole country. It began on 1 July 2017.
+- RBI | bank ^ "RBI" | The Reserve Bank of India is the bank of all banks. It issues currency notes and controls inflation.
+- Budget | calendar "1 February" > coins "plan" | The Union Budget is presented on 1 February every year. It shows the income and the spending of the government.

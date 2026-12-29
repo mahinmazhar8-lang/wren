@@ -121,7 +121,7 @@ struct Fonts {
 fn fonts() -> &'static Fonts {
     static F: OnceLock<Fonts> = OnceLock::new();
     F.get_or_init(|| Fonts {
-        hand: ttf_parser::Face::parse(include_bytes!("../assets/hand.ttf"), 0).expect("font"),
+        hand: ttf_parser::Face::parse(include_bytes!("../assets/note.ttf"), 0).expect("font"),
         signs: ttf_parser::Face::parse(include_bytes!("../assets/symbols.ttf"), 0).expect("font"),
     })
 }
@@ -143,6 +143,8 @@ impl ttf_parser::OutlineBuilder for Pen {
         self.0.close()
     }
 }
+/// The pen of the notes writes a little large for its size.
+const HAND: f32 = 0.9;
 type Glyph = (Option<Path>, f32);
 thread_local!(static GLYPHS: RefCell<HashMap<char, Glyph>> = RefCell::new(HashMap::new()));
 /// Outline at size 1, and how far to move on.
@@ -151,9 +153,10 @@ fn glyph<T>(c: char, f: impl FnOnce(&Glyph) -> T) -> T {
         let mut g = g.borrow_mut();
         let e = g.entry(c).or_insert_with(|| {
             let fs = fonts();
-            // the hand font is small for its size, so the signs are scaled to sit beside it
-            let (face, id, k) = match fs.hand.glyph_index(c) {
-                Some(i) => (&fs.hand, i, 1.0),
+            // small numbers above and below the line are made from the pen's own
+            let (d, shrink, drop) = crate::note::small(c).map_or((match c { '’' | '‘' => '\'', '“' | '”' => '"', _ => c }, 1.0, 0.0), |(d, y)| (d, 0.62, y * HAND));
+            let (face, id, k) = match fs.hand.glyph_index(d) {
+                Some(i) => (&fs.hand, i, HAND * shrink),
                 None => match fs.signs.glyph_index(c) {
                     Some(i) => (&fs.signs, i, 0.70),
                     None => return (None, if c == ' ' { 0.25 } else { 0.0 }),
@@ -162,7 +165,7 @@ fn glyph<T>(c: char, f: impl FnOnce(&Glyph) -> T) -> T {
             let s = k / face.units_per_em() as f32;
             let mut p = Pen(PathBuilder::new());
             face.outline_glyph(id, &mut p);
-            (p.0.finish().and_then(|p| p.transform(Transform::from_scale(s, s))), face.glyph_hor_advance(id).unwrap_or(0) as f32 * s)
+            (p.0.finish().and_then(|p| p.transform(Transform::from_scale(s, s).post_translate(0.0, drop))), face.glyph_hor_advance(id).unwrap_or(0) as f32 * s)
         });
         f(e)
     })

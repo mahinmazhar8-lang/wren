@@ -20,7 +20,7 @@ pub enum Verdict {
 }
 
 /// A written line without its arrows, numbers and words.
-fn bare(l: &str) -> String {
+pub(crate) fn bare(l: &str) -> String {
     let mut s = l.trim().to_string();
     for w in ["=>", "⇒", "∴", "->", "→", "⟹", "\\"] {
         s = s.replace(w, " ");

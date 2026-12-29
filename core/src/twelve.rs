@@ -3,7 +3,7 @@
 use crate::{hindi::pair, maths::{self, *}, solve::*};
 
 /// English and Hinglish of the same sentence.
-fn say(en: &str, hi: &str) -> String {
+pub(crate) fn say(en: &str, hi: &str) -> String {
     pair(en, hi);
     en.into()
 }
