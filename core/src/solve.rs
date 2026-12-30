@@ -50,6 +50,8 @@ pub struct Solved {
     pub idea: String,
     /// The mistake most people make.
     pub trap: String,
+    /// Made by the method for exactly this kind of question.
+    pub of: bool,
     /// One to try alone, and its answer.
     pub practice: (String, String),
 }
@@ -76,8 +78,12 @@ pub fn solve(question: &str) -> Option<Solved> {
     WORKING.with(|w| w.set(true));
     let r = std::panic::catch_unwind(|| inner(q)).ok().flatten();
     WORKING.with(|w| w.set(false));
-    r.filter(|s| !s.answer.contains("undefined") && !s.answer.contains("NaN")).map(|mut s| {
-        s = crate::twelve::write_out(s);
+    // a proof, a reason or a number of places isn't answered by working out a number that stands in the question
+    let more = crate::rational::asks_more(q);
+    r.filter(|s| !(more && !s.of && ["Numbers", "Algebra"].contains(&s.topic))).filter(|s| !s.answer.contains("undefined") && !s.answer.contains("NaN")).map(|mut s| {
+        if !s.of {
+            s = crate::twelve::write_out(s);
+        }
         if q.chars().count() < 330 {
             s.question = crate::photo::plain(q).trim().trim_end_matches("solve karo").trim().replace(">=", "≥").replace("<=", "≤").replace(" - ", " − ").replace("-->", "→").replace("->", "→");
             if s.topic.starts_with("Chem") {
@@ -104,6 +110,9 @@ pub fn compares(l: &str) -> bool {
 }
 
 fn inner(q: &str) -> Option<Solved> {
+    if let Some(s) = crate::rational::solve(q) {
+        return Some(s);
+    }
     let q = &crate::twelve::limits_last(q);
     let q = q.as_str();
     let low = words_to_signs(q);
@@ -1281,6 +1290,11 @@ fn raw_expand(t: &T) -> Option<String> {
 
 /// Works out plain arithmetic one operation at a time, in the right order.
 pub fn arithmetic(l: &str) -> Option<Solved> {
+    // a sum inside a long text that asks for something else is not the answer to it
+    let prose = l.split_whitespace().filter(|w| { let b = w.trim_matches(|c: char| !c.is_alphanumeric()); b.len() > 2 && b.chars().all(char::is_alphabetic) && !["what", "the", "value", "find", "calculate", "compute", "evaluate", "simplify", "solve", "work", "out", "please", "result", "answer", "and", "how", "much", "tell", "sum", "exact", "exactly", "its", "with", "steps", "show", "karo", "hai", "kya", "kitna", "hoga", "nikalo", "nikaalo", "batao", "following", "expression", "using", "bodmas"].contains(&b) && !is_maths(b) }).count();
+    if prose > 3 {
+        return None;
+    }
     let f = formula_in(l)?;
     let f = f.trim_end_matches(['=', ' ']).to_string();
     if f.contains('=') {

@@ -184,6 +184,75 @@ pub fn check(text: &str) -> Option<Verdict> {
     (seen > 1).then_some(Verdict::Right { lines: seen })
 }
 
+/// A page with several answers: every sum with numbers on both sides of an equals sign is worked out.
+#[derive(Debug, PartialEq)]
+pub struct Page { pub sums: usize, pub wrong: Vec<(String, String, String)> }
+pub fn page(text: &str) -> Option<Page> {
+    let mut lines: Vec<String> = vec![];
+    for l in text.lines() {
+        let mut l = l.replace(['₹', '£', '[', ']', '|'], " ").replace("°C", " ").replace("°", " ").replace("Rs.", " ").replace("Rs", " ").replace("∴", " ").replace("⇒", " ").replace("=>", " ").replace("$", "");
+        let low = l.trim_start().to_lowercase();
+        // "sol.", "(iv)", "Q1."
+        for k in ["solution:", "solution", "sol.", "sol", "ans.", "ans"] {
+            if low.starts_with(k) {
+                l = l.trim_start()[k.len()..].to_string();
+                break;
+            }
+        }
+        let t = l.trim();
+        let t = if t.starts_with('(') { t.split_once(')').filter(|x| x.0[1..].chars().all(|c| "ivxabcde".contains(c)) && x.0.len() > 1).map_or(t, |x| x.1.trim()) } else { t };
+        let new = t.to_string();
+        // "… =" goes on in the next line, and "= …" belongs to the one before
+        match lines.last_mut() {
+            Some(p) if p.trim_end().ends_with('=') || new.starts_with('=') && !p.trim().is_empty() => { p.push(' '); p.push_str(new.trim_start_matches(|c| c == '=' && p.trim_end().ends_with('='))); }
+            _ => lines.push(new),
+        }
+    }
+    let value = |p: &str| -> Option<f64> {
+        let p = p.trim().trim_end_matches(['.', ',', ';']);
+        (p.chars().any(|c| c.is_ascii_digit()) && !p.chars().any(char::is_alphabetic) || p.chars().all(|c| c.is_ascii_digit() || " x()-−.".contains(c)) && p.contains(" x ")).then(|| expr(&p.replace(" x ", " × "))).flatten().filter(|e| vars(e).is_empty()).map(|e| e.f()).filter(|x| x.is_finite())
+    };
+    let mut o = Page { sums: 0, wrong: vec![] };
+    let mut asked: Option<f64> = None;
+    for l in &lines {
+        // a sum alone on its line is the question for the next one
+        if !l.contains('=') {
+            asked = value(l).filter(|_| l.contains(['÷', '×', '+', '/', '-', '−'])).or(if l.trim().is_empty() { asked } else { None });
+            continue;
+        }
+        let parts: Vec<&str> = l.split('=').collect();
+        let nums: Vec<(&str, f64)> = parts.iter().filter_map(|p| value(p).map(|v| (p.trim(), v))).collect();
+        // "notes of ₹100 = 8" has words before it and says nothing to work out
+        let Some((first, v)) = nums.first().copied() else { continue };
+        if let Some(q) = asked.take().filter(|_| value(parts[0]).is_some()) {
+            if !close(q, v) {
+                return None; // another sum than the one that was asked: read wrongly, most likely
+            }
+        }
+        if nums.len() < 2 {
+            continue;
+        }
+        o.sums += 1;
+        if nums[1..].iter().any(|x| !close(x.1, v) && (x.1 - v).abs() > 0.006 * v.abs()) {
+            o.wrong.push((l.split_whitespace().collect::<Vec<_>>().join(" "), first.to_string(), num(v)));
+        }
+    }
+    (o.sums > 1).then_some(o)
+}
+/// What the page check found, in words.
+pub fn page_words(p: &Page, hi: bool) -> String {
+    let n = p.sums;
+    if p.wrong.is_empty() {
+        return if hi { format!("**Shabaash! Page par jo {n} calculations hain, sab sahi hain.** Maine har ek dobara nikaal kar dekhi.\n\nMaine sirf calculations check ki hain. Sawaal sahi copy hua hai ya nahi, yeh book se mila lo.") }
+            else { format!("**Well done! All {n} calculations on this page are right.** I worked each one out again.\n\nI checked only the calculations. Compare the questions with your book to see that they are copied correctly.") };
+    }
+    let mut o = if hi { format!("**{n} mein se {} calculation galat hai:**\n\n", p.wrong.len()) } else { format!("**{} of the {n} calculations {} wrong:**\n\n", p.wrong.len(), if p.wrong.len() == 1 { "is" } else { "are" }) };
+    for (l, a, v) in &p.wrong {
+        o += &if hi { format!("- `{l}`  \n  `{a}` ka sahi jawab **{v}** hai.\n") } else { format!("- `{l}`  \n  `{a}` is **{v}**.\n") };
+    }
+    o.trim_end().into()
+}
+
 /// The verdict in words.
 pub fn words(v: &Verdict, hi: bool) -> String {
     match v {
@@ -216,6 +285,16 @@ mod tests {
     use super::*;
     fn wrong(t: &str) -> (String, Wrong) {
         match check(t) { Some(Verdict::Wrong { line, why, .. }) => (line, why), x => panic!("{t}: {x:?}") }
+    }
+    #[test]
+    fn a_whole_page() {
+        let a = "Q3. Aman has 8 notes of ₹100 each, 6 notes of ₹50 each and 4 notes of ₹20 each. What is the total amount Aman has ?\n\nsol. Aman has notes of ₹100 = 8\n∴ 8 × ₹100 = ₹800\nHe has ₹50 notes = 6\n⇒ 6 × ₹50 = ₹300\nSimilarly, he has ₹20 notes = 4\n⇒ 4 × ₹20 = ₹80\n∴ Total amount = ₹ (800 + 300 + 80)\n= ₹ 1180\n\nsol. When Monu's age = x years\n⇒ Sonu's age = (x + 5) years\n∴ y = x + 5\nWhen x = 25, y = 25 + 5 = y = 30.";
+        assert_eq!(page(a), Some(Page { sums: 5, wrong: vec![] }));
+        let b = "sol. Initial temperature = [ 10°C ]\nChange in temperature in 6 minutes =\n6 x (-3°C) = [ -18°C ]\nFinal temperature = 10°C + (-18°C)\n= [ -8°C ]\n\nEx-1.3\n\nQ1. Find the quotients:\n(i) 16 ÷ (-4)\nsol. 16 ÷ (-4) = - 16/4 = [ -4 ]\n(iii) (-16) ÷ (-4)\nsol. (-16) ÷ (-4) = - 16/-4 = [ 4 ]\n(iv) 0 ÷ (-8)\nsol. 0 ÷ (-8) = [ 0 ]\n(vii) 1000 ÷ (-10)\nsol. 1000 ÷ (-10) = 1000/-10 = [ -100 ]";
+        assert_eq!(page(b), Some(Page { sums: 6, wrong: vec![] }));
+        let w = page(&b.replace("[ -100 ]", "[ 100 ]")).unwrap();
+        assert_eq!((w.sums, w.wrong.len(), w.wrong[0].2.as_str()), (6, 1, "−100"));
+        assert_eq!(page("He was born in 1911.\nHe wrote novels."), None);
     }
     #[test]
     fn finds_the_first_mistake() {

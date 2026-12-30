@@ -472,11 +472,19 @@ pub fn practice(topic: &str, seed: u64, lang: Lang) -> Option<Vec<Ask>> {
 /// A worked answer in chat: steps first to last, answer on top.
 pub fn worked(s: &solve::Solved, style: Style) -> String {
     let cave = style == Style::Caveman;
-    let mut o = format!("**{}{}**\n\n", if cave { "Answer: " } else { "" }, s.answer);
+    let mut o = if s.answer.contains('\n') { s.answer.lines().map(|l| format!("- **{l}**\n")).collect::<String>() + "\n" } else { format!("**{}{}**\n\n", if cave { "Answer: " } else { "" }, s.answer) };
     let n = s.steps.len();
-    for (i, x) in s.steps.iter().enumerate() {
-        let say = crate::lecture::plain(&if cave { caveman(&x.say) } else { x.say.clone() });
-        let lead = if n > 1 { format!("{}. ", i + 1) } else { String::new() };
+    let mut k = 0;
+    for x in &s.steps {
+        let mut say = crate::lecture::plain(&if cave { caveman(&x.say) } else { x.say.clone() });
+        // "(ii) …" begins the next part of the question, counted from one again
+        if let Some((p, r)) = say.split_once(") ").filter(|(p, _)| s.answer.contains('\n') && p.starts_with('(') && p[1..].chars().all(|c| "ivx".contains(c))) {
+            o += &format!("\n**{p})**\n\n");
+            k = 0;
+            say = r.to_string();
+        }
+        k += 1;
+        let lead = if n > 1 { format!("{k}. ") } else { String::new() };
         o += &match (say.is_empty(), x.show.is_empty()) {
             (true, _) => format!("{lead}`{}`\n", x.show),
             (_, true) => format!("{lead}{say}\n"),

@@ -1,5 +1,6 @@
 //! Everything Wren does, independent of the phone it runs on.
 //! The interface calls `App::call(command, args)` and listens for events.
+pub mod bars;
 pub mod board;
 pub mod catalog;
 pub mod check;
@@ -15,6 +16,7 @@ pub mod library;
 pub mod maths;
 pub mod net;
 pub mod pdf;
+pub mod rational;
 pub mod science;
 pub mod note;
 pub mod pics;
@@ -1195,11 +1197,30 @@ impl App {
                     if live {
                         (self.emit)("token", json!({"id": reply, "text": t}));
                     }
+                    if photo::stuck(&out) {
+                        return true;
+                    }
                 }
                 self.stop.load(SeqCst)
             })?;
             Ok(out.trim().to_string())
         })
+    }
+
+    /// Puts the bars over repeating digits where the photo has them.
+    pub(crate) fn with_bars(&self, reply: i64, photo: &Path, t: String) -> R<String> {
+        // only decimals can have one
+        if !t.as_bytes().windows(2).any(|w| w[0] == b'.' && w[1].is_ascii_digit()) || self.stop.load(SeqCst) {
+            return Ok(t);
+        }
+        let Some(g) = fs::read(photo).ok().and_then(|b| bars::Grey::read(&b)) else { return Ok(t) };
+        let found = bars::find(&g);
+        let Some(cut) = g.cut(&found).filter(|_| !found.is_empty() && found.len() < 25) else { return Ok(t) };
+        let file = self.dir.join("images").join("bars.png");
+        fs::write(&file, cut).map_err(e)?;
+        let read = self.see(reply, &file, "Write down the numbers in this picture from top to bottom, one per line. Write only the digits and the decimal point. Ignore the lines above the digits.", 260, false);
+        let _ = fs::remove_file(&file);
+        Ok(bars::put(&t, &found, &read?.replace("\\overline", "").replace(['$', '{', '}'], "")))
     }
 
     /// Says an English answer again in Hinglish. The model thinks far better in English,
@@ -1377,14 +1398,37 @@ impl App {
                 if let Some(v) = check::check(&t) {
                     return self.save_answer(reply, &check::words(&v, lang.is_hi()), &json!({"read": t, "solved": "Checked", "more": format!("{}{t}", work::MARK)}));
                 }
+                if let Some(p) = check::page(&t) {
+                    return self.save_answer(reply, &check::page_words(&p, lang.is_hi()), &json!({"read": t, "solved": "Checked"}));
+                }
                 // not something exact maths can judge: say what was read, and be honest about it
                 let say = if lang.is_hi() { "Maine jo padha woh upar hai, par ise pakka check nahi kar paayi. Ek hi sawaal ka saaf photo lo, har line alag dikhe, ya line yahan type kar do." } else { "What I read is above, but I couldn’t check it for certain. Take a clear photo of just one question with each line apart, or type the lines here." };
                 return self.save_answer(reply, say, &json!({"read": t}));
             }
             if photo::about_it(&asked) {
                 self.step(reply, "Looking at the photo…");
-                let t = self.see(reply, &f, &format!("{} Be brief and correct. If you can't read a part, say so.", clean(&asked)), 500, !lang.is_hi())?;
-                let t = photo::plain(&t);
+                let copy = ["read ", "write out", "padho", "all the text", "word by word"].iter().any(|k| asked.to_lowercase().contains(k));
+                let ask = format!("{} {} If you can't read a part, say so.", clean(&asked), if copy { "Copy it exactly." } else { "Be brief and correct." });
+                let most = if copy { 1100 } else { 500 };
+                let mut t = self.see(reply, &f, &ask, most, !lang.is_hi() && !copy)?;
+                if photo::stuck(&t) && !self.stop.load(SeqCst) {
+// one place it can't get past: read the page in strips, so that the rest isn't lost
+                    let strips = fs::read(&f).ok().and_then(|b| bars::Grey::read(&b)).map(|g| g.strips()).unwrap_or_default();
+                    let mut o = vec![];
+                    for (i, s) in strips.iter().enumerate() {
+                        self.step(reply, &format!("Reading part {} of {}…", i + 1, strips.len()));
+                        let file = self.dir.join("images").join("strip.png");
+                        fs::write(&file, s).map_err(e)?;
+                        let r = self.see(reply, &file, "Write out all the text in this picture exactly as printed or written. Write only that.", most, false);
+                        let _ = fs::remove_file(&file);
+                        o.push(photo::unstuck(&photo::plain(&r?)));
+                        if self.stop.load(SeqCst) {
+                            break;
+                        }
+                    }
+                    t = if o.is_empty() { photo::unstuck(&t) } else { o.join("\n\n") };
+                }
+                let t = photo::plain(&t).replace('£', "₹");
                 if self.stop.load(SeqCst) {
                     return self.save_answer(reply, "", &json!({"stopped": true}));
                 }
@@ -1403,10 +1447,26 @@ impl App {
                     }
                 }
             }
+            // the question next to it was copied: read the ones around it and pick
+            if let Some(n) = photo::number(&asked).and_then(|n| n.parse::<u32>().ok()).filter(|_| !photo::right_one(&asked, &t) && !self.stop.load(SeqCst)) {
+                let more = photo::tidy(&self.see(reply, &f, &photo::around_ask(n), 700, false)?)?;
+                match photo::picked(&more, n) {
+                    Some(q) => t = q,
+                    None => {
+                        let say = if lang.is_hi() { format!("Is photo mein mujhe question {n} saaf nahi dikha. Us question ka paas se photo lo.") } else { format!("I couldn’t find question {n} clearly in this photo. Take a closer photo of that question.") };
+                        return self.save_answer(reply, &say, &json!({"read": t}));
+                    }
+                }
+            }
+            t = self.with_bars(reply, &f, t)?;
             if self.stop.load(SeqCst) {
                 return self.save_answer(reply, "", &json!({"stopped": true}));
             }
             question = photo::unnumbered(&t).to_string();
+            // "question 3 part (v)": only that part
+            if let Some(q) = rational::only_part(&question, &asked) {
+                question = q;
+            }
             meta["read"] = json!(t);
             self.step(reply, "Solving it…");
             // the exact solver never slips; with options it can't tell which letter is right
@@ -1558,6 +1618,7 @@ impl App {
         let thinks = deep.is_some();
         let most = if thinks { 4600 } else { MAX_ANSWER };
         let model = match deep { Some(m) => m, None => (if research || !docs.is_empty() { self.best("chat") } else { self.active("chat") }).ok_or("NEED:text")? };
+        let mut circles = false;
         let end = self.with_model(reply, model, |c| {
             let f = c.params.clone();
             let build = |h: &[(String, String, String)]| {
@@ -1612,9 +1673,15 @@ impl App {
                     Event::Progress(a, b) if !started && b > 600 => self.step(reply, &format!("Reading… {}%", a * 100 / b.max(1))),
                     _ => {}
                 }
-                self.stop.load(SeqCst)
+                circles = !thinks && photo::stuck(&out);
+                circles || self.stop.load(SeqCst)
             })
         })?;
+        if circles && !self.stop.load(SeqCst) {
+            // half an answer that goes round in circles helps nobody
+            let say = if lang.is_hi() { "Yeh sawaal main pakka solve nahi kar paayi, isliye galat jawab nahi dungi. Iska ek part alag se poochho, jaise “sirf (i) karo”." } else { "I couldn’t work this one out for certain, and I don’t want to give you a wrong answer. Ask for one part of it at a time, like “only part (i)”." };
+            return self.save_answer(reply, say, &meta);
+        }
         if thinks {
             // only the conclusion is shown; if it ran out of time, say so
             match out.rsplit_once("</think>") {
@@ -1640,7 +1707,7 @@ impl App {
             meta["stopped"] = json!(true);
         } else if let Some(s) = checked.filter(|s| photo::agree(&s.answer, &out)) {
             meta["solved"] = json!(s.topic); // two different ways gave the same answer
-        } else if solve::looks_like_a_sum(&question) && docs.is_empty() {
+        } else if (solve::looks_like_a_sum(&question) || rational::asks_more(&question)) && docs.is_empty() {
             meta["unsure"] = json!(true);
         }
         if out.trim().is_empty() && end != End::Stopped {

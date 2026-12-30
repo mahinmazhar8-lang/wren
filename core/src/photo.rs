@@ -117,11 +117,61 @@ pub fn follows(t: &str) -> bool {
     t.split_whitespace().count() <= 12 && (number(t).is_some() && ["question", "ques", "sawa", "q", "next", "aur", "and", "now", "solve", "number", "no"].iter().any(|k| low.contains(k)) || ["photo", "picture", "page", "image", "tasveer"].iter().any(|k| low.contains(k)))
 }
 
+const BAR: &str = "A bar over digits means they repeat: put those digits in round brackets, like 0.1(6).";
+/// Is this the question that was asked for? "7" and a text that begins with "6." are not the same.
+pub fn right_one(asked: &str, t: &str) -> bool {
+    let (Some(n), Some(d)) = (number(asked), leading(t)) else { return true };
+    !n.chars().all(|c| c.is_ascii_digit()) || n == d
+}
+/// The number a question begins with.
+fn leading(t: &str) -> Option<String> {
+    let t = t.trim_start().trim_start_matches(['*', '#', ' ']);
+    let t = ["Question", "Ques", "Q"].iter().find_map(|k| t.strip_prefix(k)).unwrap_or(t).trim_start_matches(['.', ' ']);
+    let d: String = t.chars().take_while(char::is_ascii_digit).collect();
+    (!d.is_empty() && t[d.len()..].starts_with(['.', ')', ':'])).then_some(d)
+}
+/// For another try: the questions around it as well, so that the right one can be picked out.
+pub fn around_ask(n: u32) -> String {
+    format!("Write out questions {}, {n} and {} exactly as printed, each on a new line with its number. {BAR}", n.saturating_sub(1).max(1), n + 1)
+}
+/// Question 7 out of several.
+pub fn picked(t: &str, n: u32) -> Option<String> {
+    let l: Vec<&str> = t.lines().collect();
+    let a = l.iter().position(|x| leading(x).as_deref() == Some(&n.to_string()))?;
+    let b = l[a + 1..].iter().position(|x| leading(x).is_some_and(|d| d.parse::<u32>().is_ok_and(|d| d == n + 1))).map_or(l.len(), |i| a + 1 + i);
+    Some(l[a..b].join("\n").trim().to_string())
+}
+/// A copy that ended in a long row of the same signs, with the row made short.
+pub fn unstuck(t: &str) -> String {
+    let c: Vec<char> = t.trim_end().chars().collect();
+    let k = (1..=6).find(|k| c.len() > 60 && (c.len() - 40..c.len()).all(|i| c[i] == c[i - k]));
+    let Some(k) = k else { return t.trim_end().into() };
+    let mut n = c.len();
+    while n > k && c[n - 1] == c[n - 1 - k] {
+        n -= 1;
+    }
+    c[..n].iter().collect::<String>().replace("\\_", "_").trim_end().to_string() + " …"
+}
+/// The model goes round in circles: the same sign again and again, or the same line a third time.
+pub fn stuck(t: &str) -> bool {
+    let end: Vec<char> = t.chars().rev().take(60).collect();
+    if end.len() == 60 && (1..=6).any(|k| (k..60).all(|i| end[i] == end[i - k])) && !end.iter().all(|c| c.is_whitespace()) {
+        return true;
+    }
+    if !t.ends_with('\n') {
+        return false;
+    }
+    // "= 0.0600" and "= 0.06000" are the same line for this
+    let bare = |l: &str| l.chars().filter(|c| c.is_alphabetic() || "+=×÷/()".contains(*c)).collect::<String>();
+    let l: Vec<String> = t.lines().map(bare).filter(|l| l.len() > 12).collect();
+    l.last().is_some_and(|z| l.iter().filter(|x| *x == z).count() > 3)
+}
+
 /// What to ask the model so it copies the right question and nothing else.
 pub fn copy_ask(t: &str) -> String {
     match number(t).as_deref() {
         Some("last") => "Write out the last question exactly as printed, with its options if it has any. Write only the question.".into(),
-        Some(n) => format!("Write out question {n} exactly as printed: the whole question, and every answer choice (A), (B), (C), (D) under it if there are any. Write only this question."),
+        Some(n) => format!("Write out question {n} exactly as printed: the whole question, and every answer choice (A), (B), (C), (D) under it if there are any. Write only this question. {BAR}"),
         None => "Write out the question exactly as it is printed or written here, with its options if it has any. If there are several questions, write all of them. Write only that.".into(),
     }
 }
@@ -169,7 +219,13 @@ pub fn plain(t: &str) -> String {
     for (a, b) in [("\\times", "×"), ("\\cdot", "·"), ("\\div", "÷"), ("\\pm", "±"), ("\\leq", "≤"), ("\\geq", "≥"), ("\\neq", "≠"), ("\\le", "≤"), ("\\ge", "≥"), ("\\ne", "≠"), ("\\pi", "π"), ("\\theta", "θ"), ("\\alpha", "α"), ("\\beta", "β"), ("\\gamma", "γ"), ("\\lambda", "λ"), ("\\Delta", "Δ"), ("\\Omega", "Ω"), ("\\mu", "μ"), ("\\infty", "∞"), ("\\int", "∫"), ("\\sum", "∑"), ("\\circ", "°"), ("^°", "°"), ("^{°}", "°"), ("\\Rightarrow", "⇒"), ("\\implies", "⇒"), ("\\rightarrow", "→"), ("\\to", "→"), ("\\therefore", "∴"), ("\\because", "∵"), ("\\angle", "∠"), ("\\triangle", "△"), ("\\perp", "⊥"), ("\\parallel", "∥"), ("\\quad", " "), ("\\sin", "sin"), ("\\cos", "cos"), ("\\tan", "tan"), ("\\cot", "cot"), ("\\sec", "sec"), ("\\log", "log"), ("\\ln", "ln"), ("\\lim", "lim"), ("\\(", ""), ("\\)", ""), ("\\[", ""), ("\\]", "")] {
         s = s.replace(a, b);
     }
-    for k in ["\\text{", "\\mathrm{", "\\mathbf{", "\\boxed{", "\\vec{", "\\overline{", "\\hat{"] {
+    // the bar over repeating digits: 1.2\overline{35} is 1.2(35)
+    while let Some(i) = s.find("\\overline{") {
+        let Some((a, n)) = group(&s[i + 9..]) else { break };
+        let digits = !a.is_empty() && a.chars().all(|c| c.is_ascii_digit()) && s[..i].ends_with(|c: char| c.is_ascii_digit() || c == '.');
+        s.replace_range(i..i + 9 + n, &if digits { format!("({a})") } else { a });
+    }
+    for k in ["\\text{", "\\mathrm{", "\\mathbf{", "\\boxed{", "\\vec{", "\\hat{"] {
         while let Some(i) = s.find(k) {
             let Some((a, n)) = group(&s[i + k.len() - 1..]) else { break };
             s.replace_range(i..i + k.len() - 1 + n, &a);
@@ -220,7 +276,8 @@ pub fn sentences(l: &str) -> Vec<&str> {
 /// Takes the wrapping off: "Question 1:", code fences, "Here is the question".
 pub fn tidy(t: &str) -> R<String> {
     let s = t.replace("```latex", "").replace("```", "").replace("**", "");
-    let s = plain(s.trim());
+    // the rupee sign is often taken for a pound sign
+    let s = plain(s.trim()).replace('£', "₹");
     let s = s.lines().map(str::trim_end).filter(|l| !["here is", "based on the image", "based on the photo", "sure"].iter().any(|k| l.trim().to_lowercase().starts_with(k))).collect::<Vec<_>>().join("\n");
     let s = s.trim().to_string();
     if s.chars().filter(|c| c.is_alphanumeric()).count() < 3 { Err("I couldn’t read this photo. Try again closer, with good light and the page flat.".into()) } else { Ok(s) }
@@ -296,6 +353,11 @@ mod tests {
         assert_eq!(plain("$\\frac{1-x}{0} = y = z$"), "(1-x)/0 = y = z");
         assert_eq!(plain("(B) $0, \\frac{-1}{\\sqrt{2}}$"), "(B) 0, (-1)/√2");
         assert_eq!(plain("costs $5"), "costs $5");
+        assert_eq!(plain("$1.2\\overline{35}$ and $0.\\overline{23}$"), "1.2(35) and 0.(23)");
+        assert!(right_one("solve question 7", "7. Find") && !right_one("solve question 7", "6. Find") && right_one("solve this", "6. Find"));
+        assert_eq!(picked("6. Find a\n7. Find b\nand c\n8. If", 7).as_deref(), Some("7. Find b\nand c"));
+        assert_eq!(unstuck(&format!("a = ({}", "_".repeat(90))), "a = (_ …");
+        assert!(stuck(&"__ + ".repeat(20)) && stuck(&"So the number so far is 0.060.\n".repeat(4)) && !stuck("Step 1: Take 3 away from both sides.\nStep 2: Divide both sides by 2 now.\n"));
         let t = plain("x ^ { 2 } - 6 x + 5 = 0\n\nx ^ { 2 } - 6 x + 9 = 4\n\n( x - 3 ) ^ { 2 } = 4\n\nx - 3 = 2 or x - 3 = -2\n\nx = 5 or x = 1");
         assert!(crate::work::teach(&t).is_some_and(|s| s.title.contains("explained")), "{t}");
         assert!(plain("F ^ { 2 } = 5 x 3").contains("5 x 3"));

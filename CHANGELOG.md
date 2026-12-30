@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.5.1
+
+- Questions that ask for more than a value have methods of their own: proofs that a root is irrational, rational and irrational numbers between two numbers, repeating decimals as p/q, long division, decimal places without dividing, the number line, algebraic fractions, equations with fractions, and reasoning questions about them
+- A question that asks for a proof, a reason or numbers between is never answered with a number that merely stands in it
+- Photos: the bar over repeating digits is measured in the picture, all parts (i), (ii), … are answered, the neighbouring question is no longer taken by mistake, ₹ is read as ₹, and a page with blanks to fill in is read to the end
+- Pages with several solved sums are checked sum by sum
+- When the model goes round in circles Wren says that it couldn't solve it
+
 ## 1.5.0
 
 - Lessons in English are as complete as in Hinglish: the walk through 69 diagrams, a reason or example, a written note and an exam tip for all 134 lessons, and the lessons about India

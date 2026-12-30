@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img alt="Version 1.5.0" src="https://img.shields.io/badge/version-1.5.0-0f6157"></a>
+  <a href="CHANGELOG.md"><img alt="Version 1.5.1" src="https://img.shields.io/badge/version-1.5.1-0f6157"></a>
   <img alt="Android 9 or newer" src="https://img.shields.io/badge/Android-9%2B-0f6157">
   <img alt="Works offline" src="https://img.shields.io/badge/works-offline-0f6157">
   <a href="../../actions/workflows/test.yml"><img alt="Tests" src="https://github.com/mahinmazhar8-lang/wren/actions/workflows/test.yml/badge.svg"></a>
